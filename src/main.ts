@@ -440,7 +440,7 @@ function renderAsk() {
   app.innerHTML = `${header(sessionLabel(s))}
   <main class="play ask enter">
     ${roundBar(s, i, i + 1, { cat: q.category })}
-    <h2 class="prompt">${esc(q.prompt)}</h2>
+    <h2 class="prompt${q.prompt.length > 64 ? ' long' : ''}">${esc(q.prompt)}</h2>
     <div class="clock" aria-hidden="true">
       <div class="clock-top"><span class="clock-label">BYTECODE</span><span class="bc">25000</span></div>
       <div class="clock-row"><div class="bar"><i></i></div><span class="sec">${ROUND_SECONDS}</span></div>
