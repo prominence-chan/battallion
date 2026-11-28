@@ -1,0 +1,1472 @@
+{
+  "questions": [
+    {
+      "id": "mit-unit-types",
+      "prompt": "Name a robot or building type from any MIT Battlecode game",
+      "category": "units",
+      "blurb": "Every year the devs reinvent the army. Some names stuck around.",
+      "answers": [
+        {
+          "answer": "Soldier",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false,
+          "note": "BC2015, 2017, 2022, 2025"
+        },
+        {
+          "answer": "Archon",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false,
+          "note": "BC2016, 2017, 2022"
+        },
+        {
+          "answer": "Miner",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false,
+          "note": "BC2015, 2020, 2022"
+        },
+        {
+          "answer": "Headquarters",
+          "aliases": [
+            "HQ"
+          ],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2015, 2020, 2023"
+        },
+        {
+          "answer": "Launcher",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2015, 2023"
+        },
+        {
+          "answer": "Carrier",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Builder",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2022"
+        },
+        {
+          "answer": "Sage",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2022"
+        },
+        {
+          "answer": "Watchtower",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2022"
+        },
+        {
+          "answer": "Laboratory",
+          "aliases": [
+            "lab"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2022"
+        },
+        {
+          "answer": "Amplifier",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Booster",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Destabilizer",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Landscaper",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2020"
+        },
+        {
+          "answer": "Delivery Drone",
+          "aliases": [
+            "drone"
+          ],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2020 (also BC2015 Drone)"
+        },
+        {
+          "answer": "Refinery",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2020"
+        },
+        {
+          "answer": "Vaporator",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2020"
+        },
+        {
+          "answer": "Design School",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2020"
+        },
+        {
+          "answer": "Fulfillment Center",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2020"
+        },
+        {
+          "answer": "Net Gun",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2020"
+        },
+        {
+          "answer": "Cow",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": true,
+          "gem_reason": "A neutral cow that drifted around polluting the map. Peak Battlecode.",
+          "note": "BC2020 neutral unit"
+        },
+        {
+          "answer": "Politician",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2021"
+        },
+        {
+          "answer": "Slanderer",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2021"
+        },
+        {
+          "answer": "Muckraker",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2021"
+        },
+        {
+          "answer": "Enlightenment Center",
+          "aliases": [
+            "EC"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2021"
+        },
+        {
+          "answer": "Mopper",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2025"
+        },
+        {
+          "answer": "Splasher",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2025"
+        },
+        {
+          "answer": "Gardener",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2017"
+        },
+        {
+          "answer": "Lumberjack",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2017"
+        },
+        {
+          "answer": "Scout",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2016, 2017"
+        },
+        {
+          "answer": "Tank",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2015, 2017"
+        },
+        {
+          "answer": "Beaver",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2015"
+        },
+        {
+          "answer": "Basher",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2015"
+        },
+        {
+          "answer": "Handwash Station",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2015 building"
+        },
+        {
+          "answer": "Viper",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2016"
+        },
+        {
+          "answer": "TTM",
+          "aliases": [
+            "turret transport mode"
+          ],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2016 packed turret"
+        },
+        {
+          "answer": "Duck",
+          "aliases": [
+            "ducks"
+          ],
+          "tier": "tooclever",
+          "gem": false,
+          "note": "BC2024: the only unit was a duck"
+        }
+      ],
+      "sources": [
+        "placeholder sample data — replace with researched set"
+      ]
+    },
+    {
+      "id": "resources",
+      "prompt": "Name a resource or currency from any Battlecode year",
+      "category": "history",
+      "blurb": "Money makes the robots go round.",
+      "answers": [
+        {
+          "answer": "Soup",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false,
+          "note": "BC2020"
+        },
+        {
+          "answer": "Lead",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2022"
+        },
+        {
+          "answer": "Gold",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2022"
+        },
+        {
+          "answer": "Mana",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Adamantium",
+          "aliases": [
+            "ad"
+          ],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Elixir",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Crumbs",
+          "aliases": [
+            "crumb",
+            "bread crumbs"
+          ],
+          "tier": "plankton",
+          "gem": false,
+          "note": "BC2024"
+        },
+        {
+          "answer": "Paint",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false,
+          "note": "BC2025"
+        },
+        {
+          "answer": "Chips",
+          "aliases": [
+            "money"
+          ],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2025"
+        },
+        {
+          "answer": "Influence",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2021"
+        },
+        {
+          "answer": "Bullets",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2017"
+        },
+        {
+          "answer": "Victory Points",
+          "aliases": [
+            "vp"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2017"
+        },
+        {
+          "answer": "Parts",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2016"
+        },
+        {
+          "answer": "Ore",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2015"
+        },
+        {
+          "answer": "Supply",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2015"
+        },
+        {
+          "answer": "Karbonite",
+          "aliases": [
+            "carbonite"
+          ],
+          "tier": "deepcut",
+          "gem": true,
+          "gem_reason": "Spelled with a K, mined on Mars and Earth.",
+          "note": "BC2018 / BC2019"
+        },
+        {
+          "answer": "Fuel",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2019"
+        },
+        {
+          "answer": "Bytecode",
+          "aliases": [
+            "bytecodes"
+          ],
+          "tier": "tooclever",
+          "gem": false,
+          "note": "Not a currency... but you spend it every turn."
+        }
+      ],
+      "sources": [
+        "placeholder sample data — replace with researched set"
+      ]
+    },
+    {
+      "id": "pathfinding",
+      "prompt": "Name a pathfinding or navigation algorithm used in Battlecode",
+      "category": "algorithms",
+      "blurb": "Getting from A to B without walking into a wall for 300 rounds.",
+      "answers": [
+        {
+          "answer": "BFS",
+          "aliases": [
+            "breadth first search"
+          ],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Bug Nav",
+          "aliases": [
+            "bugnav",
+            "bug",
+            "bug navigation",
+            "bug pathing"
+          ],
+          "tier": "plankton",
+          "gem": false,
+          "note": "Wall-following classic"
+        },
+        {
+          "answer": "A*",
+          "aliases": [
+            "a star",
+            "astar"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Dijkstra",
+          "aliases": [
+            "dijkstra's",
+            "dijkstras algorithm"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Greedy",
+          "aliases": [
+            "greedy movement",
+            "greedy nav"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Bug0",
+          "aliases": [
+            "bug 0"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Bug1",
+          "aliases": [
+            "bug 1"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Bug2",
+          "aliases": [
+            "bug 2"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "DFS",
+          "aliases": [
+            "depth first search"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Flood Fill",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Unrolled BFS",
+          "aliases": [
+            "unrolled bfs",
+            "loop unrolled bfs"
+          ],
+          "tier": "deepcut",
+          "gem": true,
+          "gem_reason": "Code-generated BFS that spends bytecode like a miser.",
+          "note": "Generated straight-line code"
+        },
+        {
+          "answer": "Tangent Bug",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Jump Point Search",
+          "aliases": [
+            "jps"
+          ],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Bellman-Ford",
+          "aliases": [
+            "bellman ford"
+          ],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Potential Fields",
+          "aliases": [
+            "potential field"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Random Walk",
+          "aliases": [
+            "random movement",
+            "move randomly"
+          ],
+          "tier": "tooclever",
+          "gem": false,
+          "note": "examplefuncsplayer approved"
+        }
+      ],
+      "sources": [
+        "placeholder sample data — replace with researched set"
+      ]
+    },
+    {
+      "id": "languages",
+      "prompt": "Name a programming language you could write a Battlecode bot in",
+      "category": "history",
+      "blurb": "Java is the default. It was not always the only option.",
+      "answers": [
+        {
+          "answer": "Java",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false,
+          "note": "Most years"
+        },
+        {
+          "answer": "Python",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false,
+          "note": "BC2018, BC2019, BC2025"
+        },
+        {
+          "answer": "JavaScript",
+          "aliases": [
+            "js"
+          ],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2019"
+        },
+        {
+          "answer": "Rust",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2018"
+        },
+        {
+          "answer": "C",
+          "aliases": [],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2018"
+        },
+        {
+          "answer": "C++",
+          "aliases": [
+            "cpp"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2018"
+        },
+        {
+          "answer": "Kotlin",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "JVM language"
+        },
+        {
+          "answer": "Scala",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": true,
+          "gem_reason": "Compiles to JVM bytecode, so it technically always worked.",
+          "note": "JVM language"
+        },
+        {
+          "answer": "Java Bytecode",
+          "aliases": [
+            "bytecode",
+            "jvm bytecode"
+          ],
+          "tier": "tooclever",
+          "gem": false,
+          "note": "Handwritten bytecode is still a bot"
+        },
+        {
+          "answer": "Clojure",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "JVM language"
+        }
+      ],
+      "sources": [
+        "placeholder sample data — replace with researched set"
+      ]
+    },
+    {
+      "id": "bc2024-things",
+      "prompt": "Name a game mechanic or object from Battlecode 2024",
+      "category": "units",
+      "blurb": "Ducks, flags and a very important dam.",
+      "answers": [
+        {
+          "answer": "Duck",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Flag",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Crumbs",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Explosive Trap",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Water Trap",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Stun Trap",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Dam",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "Divided the map during setup"
+        },
+        {
+          "answer": "Setup Phase",
+          "aliases": [
+            "setup"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "First 200 rounds"
+        },
+        {
+          "answer": "Spawn Zone",
+          "aliases": [
+            "spawn"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Water",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Dig",
+          "aliases": [
+            "digging"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Fill",
+          "aliases": [
+            "filling"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Global Upgrade",
+          "aliases": [
+            "upgrade",
+            "global upgrades"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Attack Upgrade",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Healing Upgrade",
+          "aliases": [
+            "heal upgrade"
+          ],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Capturing Upgrade",
+          "aliases": [
+            "capture upgrade"
+          ],
+          "tier": "deepcut",
+          "gem": true,
+          "gem_reason": "The upgrade everyone forgot was there."
+        },
+        {
+          "answer": "Specialization",
+          "aliases": [
+            "specializations",
+            "skill level"
+          ],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "Builder/healer/attacker levels"
+        },
+        {
+          "answer": "Shared Array",
+          "aliases": [
+            "shared array comms"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "Comms"
+        }
+      ],
+      "sources": [
+        "placeholder sample data — replace with researched set"
+      ]
+    },
+    {
+      "id": "season-stages",
+      "prompt": "Name a stage or event in a Battlecode season",
+      "category": "events",
+      "blurb": "From kickoff to the final stream.",
+      "answers": [
+        {
+          "answer": "Finals",
+          "aliases": [
+            "final tournament"
+          ],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Kickoff",
+          "aliases": [],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Sprint 1",
+          "aliases": [
+            "sprint one",
+            "first sprint"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Sprint 2",
+          "aliases": [
+            "sprint two",
+            "second sprint"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Sprint",
+          "aliases": [
+            "sprint tournament"
+          ],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Scrimmage",
+          "aliases": [
+            "scrim",
+            "scrims"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Ladder",
+          "aliases": [
+            "ranked ladder"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "US Qualifier",
+          "aliases": [
+            "us qualifiers",
+            "qualifier"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "International Qualifier",
+          "aliases": [
+            "intl qualifier"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Newbie Tournament",
+          "aliases": [
+            "newbie",
+            "newbie tourney"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "High School Tournament",
+          "aliases": [
+            "high school",
+            "hs tournament"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Seeding Tournament",
+          "aliases": [
+            "seeding"
+          ],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Postmortem",
+          "aliases": [
+            "postmortems",
+            "post mortem"
+          ],
+          "tier": "deepcut",
+          "gem": true,
+          "gem_reason": "Where the real lore lives.",
+          "note": "The write-up after it all ends"
+        },
+        {
+          "answer": "Lectures",
+          "aliases": [
+            "lecture"
+          ],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Spec Release",
+          "aliases": [
+            "specs",
+            "specification"
+          ],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Balance Patch",
+          "aliases": [
+            "patch",
+            "balance changes"
+          ],
+          "tier": "tooclever",
+          "gem": false,
+          "note": "Every season has one"
+        }
+      ],
+      "sources": [
+        "placeholder sample data — replace with researched set"
+      ]
+    },
+    {
+      "id": "bytecode-tricks",
+      "prompt": "Name a trick for saving bytecode",
+      "category": "meta",
+      "blurb": "Every instruction counts.",
+      "answers": [
+        {
+          "answer": "Loop Unrolling",
+          "aliases": [
+            "unrolling",
+            "unroll loops"
+          ],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Static Variables",
+          "aliases": [
+            "static",
+            "statics",
+            "static fields"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Bit Packing",
+          "aliases": [
+            "bitpacking",
+            "bitmask",
+            "bitmasks"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Caching",
+          "aliases": [
+            "cache",
+            "memoization"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Precomputation",
+          "aliases": [
+            "precompute",
+            "lookup table",
+            "lookup tables"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Code Generation",
+          "aliases": [
+            "codegen",
+            "code gen"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "StringBuilder Tricks",
+          "aliases": [
+            "string builder",
+            "stringbuilder",
+            "string indexof"
+          ],
+          "tier": "deepcut",
+          "gem": true,
+          "gem_reason": "Abusing native String methods as a free hash set.",
+          "note": "Native string ops cost ~1 bytecode"
+        },
+        {
+          "answer": "Avoid Objects",
+          "aliases": [
+            "no objects",
+            "avoid new"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Switch Statements",
+          "aliases": [
+            "switch",
+            "tableswitch"
+          ],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Decrementing Loops",
+          "aliases": [
+            "count down loops",
+            "reverse loop"
+          ],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Local Variables",
+          "aliases": [
+            "locals"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Clock.yield Early",
+          "aliases": [
+            "yield",
+            "clock yield",
+            "do nothing"
+          ],
+          "tier": "tooclever",
+          "gem": false,
+          "note": "Zero bytecode used: technically optimal"
+        }
+      ],
+      "sources": [
+        "placeholder sample data — replace with researched set"
+      ]
+    },
+    {
+      "id": "comms-methods",
+      "prompt": "Name a way robots communicated in some Battlecode year",
+      "category": "meta",
+      "blurb": "Robots can't talk. Until they can.",
+      "answers": [
+        {
+          "answer": "Shared Array",
+          "aliases": [
+            "shared array"
+          ],
+          "tier": "plankton",
+          "gem": false,
+          "note": "BC2022, BC2023"
+        },
+        {
+          "answer": "Flags",
+          "aliases": [
+            "flag"
+          ],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2021"
+        },
+        {
+          "answer": "Blockchain",
+          "aliases": [
+            "transactions"
+          ],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2020"
+        },
+        {
+          "answer": "Broadcast",
+          "aliases": [
+            "broadcasting"
+          ],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2015-17 style"
+        },
+        {
+          "answer": "Signals",
+          "aliases": [
+            "signal",
+            "signaling"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2016"
+        },
+        {
+          "answer": "Messages",
+          "aliases": [
+            "message",
+            "send message"
+          ],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2025"
+        },
+        {
+          "answer": "Markers",
+          "aliases": [
+            "marker",
+            "paint markers"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2025"
+        },
+        {
+          "answer": "Radio",
+          "aliases": [
+            "castle talk"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2019"
+        },
+        {
+          "answer": "Islands",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Movement Patterns",
+          "aliases": [
+            "moving in patterns",
+            "positional encoding"
+          ],
+          "tier": "deepcut",
+          "gem": true,
+          "gem_reason": "If you can see it, you can read it.",
+          "note": "Encoding data in positions"
+        },
+        {
+          "answer": "Paint Patterns",
+          "aliases": [
+            "painting"
+          ],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "BC2025"
+        },
+        {
+          "answer": "Team Memory",
+          "aliases": [
+            "teammemory"
+          ],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "Persisted between matches"
+        }
+      ],
+      "sources": [
+        "placeholder sample data — replace with researched set"
+      ]
+    },
+    {
+      "id": "map-symmetry",
+      "prompt": "Name a kind of map symmetry or map feature",
+      "category": "meta",
+      "blurb": "Figuring out where the enemy spawns is half the battle.",
+      "answers": [
+        {
+          "answer": "Rotational",
+          "aliases": [
+            "rotation",
+            "rotational symmetry"
+          ],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Horizontal",
+          "aliases": [
+            "horizontal symmetry",
+            "horizontal reflection"
+          ],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Vertical",
+          "aliases": [
+            "vertical symmetry",
+            "vertical reflection"
+          ],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Diagonal",
+          "aliases": [
+            "diagonal symmetry"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Walls",
+          "aliases": [
+            "wall"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Clouds",
+          "aliases": [
+            "cloud"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Currents",
+          "aliases": [
+            "current"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Rubble",
+          "aliases": [],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2016, BC2022"
+        },
+        {
+          "answer": "Swamp",
+          "aliases": [
+            "swamps"
+          ],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Ruins",
+          "aliases": [
+            "ruin"
+          ],
+          "tier": "schooler",
+          "gem": false,
+          "note": "BC2025"
+        },
+        {
+          "answer": "Wells",
+          "aliases": [
+            "well"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Islands",
+          "aliases": [
+            "island"
+          ],
+          "tier": "rare",
+          "gem": false,
+          "note": "BC2023"
+        },
+        {
+          "answer": "Asymmetric",
+          "aliases": [
+            "no symmetry",
+            "asymmetry"
+          ],
+          "tier": "tooclever",
+          "gem": false,
+          "note": "Never allowed, technically a kind"
+        },
+        {
+          "answer": "Elevation",
+          "aliases": [
+            "height",
+            "terrain height"
+          ],
+          "tier": "deepcut",
+          "gem": true,
+          "gem_reason": "Flooding a map by the height of its dirt.",
+          "note": "BC2020 landscape"
+        }
+      ],
+      "sources": [
+        "placeholder sample data — replace with researched set"
+      ]
+    },
+    {
+      "id": "battlecode-tools",
+      "prompt": "Name a tool or file in the Battlecode dev setup",
+      "category": "lore",
+      "blurb": "Everything you touch before your bot ever moves.",
+      "answers": [
+        {
+          "answer": "Client",
+          "aliases": [
+            "visualizer",
+            "viewer"
+          ],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Gradle",
+          "aliases": [
+            "gradlew"
+          ],
+          "tier": "plankton",
+          "gem": false
+        },
+        {
+          "answer": "Scaffold",
+          "aliases": [
+            "battlecode scaffold"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Replay",
+          "aliases": [
+            "replays",
+            "replay file"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "Engine",
+          "aliases": [
+            "game engine",
+            "server"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "RobotPlayer.java",
+          "aliases": [
+            "robotplayer"
+          ],
+          "tier": "schooler",
+          "gem": false
+        },
+        {
+          "answer": "IntelliJ",
+          "aliases": [
+            "intellij idea"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "examplefuncsplayer",
+          "aliases": [
+            "example funcs player",
+            "examplefuncs"
+          ],
+          "tier": "deepcut",
+          "gem": true,
+          "gem_reason": "The bot that taught a generation to move randomly.",
+          "note": "The default sample bot"
+        },
+        {
+          "answer": "Map Editor",
+          "aliases": [
+            "mapeditor"
+          ],
+          "tier": "rare",
+          "gem": false
+        },
+        {
+          "answer": "Indicator Dots",
+          "aliases": [
+            "indicator dot",
+            "indicator lines",
+            "indicator string"
+          ],
+          "tier": "deepcut",
+          "gem": false,
+          "note": "Debug drawing"
+        },
+        {
+          "answer": "Profiler",
+          "aliases": [],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Bytecode Counter",
+          "aliases": [
+            "clock.getbytecodenum"
+          ],
+          "tier": "deepcut",
+          "gem": false
+        },
+        {
+          "answer": "Discord",
+          "aliases": [
+            "battlecode discord"
+          ],
+          "tier": "tooclever",
+          "gem": false,
+          "note": "The real dev tool"
+        }
+      ],
+      "sources": [
+        "placeholder sample data — replace with researched set"
+      ]
+    }
+  ]
+}

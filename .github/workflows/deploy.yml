@@ -1,0 +1,29 @@
+name: Deploy to AWS Amplify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::411003739891:role/battallion-gh-deploy
+          aws-region: us-east-1
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Deploy to Amplify
+        run: scripts/deploy.sh --skip-build
