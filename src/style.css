@@ -226,3 +226,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .tried { text-align: center; font-family: var(--mono); font-size: 0.85rem; min-height: 1.2em; margin: 0.4rem 0 0; }
 .tried s { opacity: 0.8; }
+.fix { text-align: center; font-family: var(--mono); font-size: 0.9rem; min-height: 1.3em; margin: 0 0 0.4rem; }
+.fix .arrow { color: var(--muted); }
+.fix b { color: var(--accent); }
