@@ -57,5 +57,7 @@ def fixups(q):
             elif al: a["answer"] = f"{al[0]} ({a['answer']})"
 for q in qs: fixups(q)
 out = root / "public" / "data" / "questions.json"
-json.dump({"questions": qs}, open(out, "w"), indent=1, ensure_ascii=False)
+# keep the frozen sets for days that already went out (run scripts/freeze_days.mjs first)
+days = json.load(open(out)).get("days", {}) if out.exists() else {}
+json.dump({"questions": qs, "days": days}, open(out, "w"), indent=1, ensure_ascii=False)
 print(len(qs), "prompts,", sum(len(q["answers"]) for q in qs), "answers ->", out)

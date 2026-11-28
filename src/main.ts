@@ -47,6 +47,8 @@ const app = document.getElementById('app')!;
 const modalRoot = document.getElementById('modal-root')!;
 let pool: Question[] = [];
 let byId = new Map<string, Question>();
+/** sets for days that already went out, frozen so growing the pool doesn't reshuffle them */
+let frozenDays: Record<string, string[]> = {};
 let session: Session | null = null;
 let timer: number | null = null;
 let keyHandler: ((e: KeyboardEvent) => void) | null = null;
@@ -342,7 +344,8 @@ function startDay(day: number, mode: Mode) {
   let p = loadProgress(day);
   let qs = p ? p.ids.map((id) => byId.get(id)) : [];
   if (!p || qs.some((q) => !q)) {
-    const chosen = questionsForDay(pool, day);
+    const frozen = frozenDays[day]?.map((id) => byId.get(id));
+    const chosen = frozen && frozen.every(Boolean) ? (frozen as Question[]) : questionsForDay(pool, day);
     p = { day, ids: chosen.map((q) => q.id), guesses: [], startedAt: null, live: mode === 'daily' };
     qs = chosen;
     saveProgress(p);
@@ -750,9 +753,10 @@ async function boot() {
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}data/questions.json`, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = (await res.json()) as { questions: Question[] };
+    const data = (await res.json()) as { questions: Question[]; days?: Record<string, string[]> };
     pool = data.questions;
     byId = new Map(pool.map((q) => [q.id, q]));
+    frozenDays = data.days ?? {};
   } catch (e) {
     app.innerHTML = `<main class="home"><section class="hero">${mark('robot')}<h1>BATTALLION</h1></section><p class="err">Couldn't load today's prompts (${esc(String(e))}). Check your connection and refresh.</p></main>`;
     return;

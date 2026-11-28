@@ -10608,5 +10608,25 @@
     "Cambridge Battlecode Discord (guild 1479274986203123883) #announcements (1479275336738013236)"
    ]
   }
- ]
+ ],
+ "days": {
+  "1": [
+   "bc-bytecode-trick",
+   "bc-strategy-archetype",
+   "mit-champion",
+   "cambc-2026a-ladder-top50",
+   "bc-micro-technique",
+   "mit-finalist-2023-2026",
+   "bc2011-component"
+  ],
+  "2": [
+   "bc-pathfinding-technique",
+   "bc2024-map",
+   "mit-game-title",
+   "bc-bot-module",
+   "bc2025-robotcontroller-method",
+   "mit-unit-any-year",
+   "bc-data-structure"
+  ]
+ }
 }

@@ -318,7 +318,7 @@ button:disabled { cursor: default; }
 .faq dt { font-weight: 700; color: var(--paper); margin-top: 12px; }
 .faq dd { margin: 2px 0 0; color: var(--dim); font-size: 0.95rem; }
 .modal-body .btn.wide { margin-top: 20px; }
-.stat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 8px; text-align: center; }
+.stat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 8px; text-align: center; }
 .stat-grid div { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; }
 .stat-grid b { font-family: var(--display); font-stretch: 115%; font-weight: 900; font-size: 1.9rem; line-height: 1; color: var(--paper); }
 .stat-grid span { font-size: 0.72rem; color: var(--dim); line-height: 1.2; }
@@ -349,14 +349,19 @@ button:disabled { cursor: default; }
   #app { padding-left: 32px; padding-right: 32px; }
   .top { padding-top: 22px; }
   .roundbar { margin-top: 18px; }
-  .prompt { margin-bottom: 28px; }
+  #app { max-width: 680px; }
+  .prompt { margin-bottom: 30px; font-size: 2.75rem; }
+  .result { padding: 32px 28px 26px; }
+  .result-emo { font-size: 4rem; }
+  .result-tier { font-size: 2.6rem; }
   .next-bar { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
 }
 @media (max-width: 420px) {
   .top:has(.sub:not(:empty)) .wm { display: none; }
   .samples li { grid-template-columns: 1fr; gap: 4px; }
   .dist-row { grid-template-columns: 22px 7.6rem 1fr 26px; gap: 8px; }
-  .stat-grid b { font-size: 1.5rem; }
+  .stat-grid { gap: 6px; }
+  .stat-grid b { font-size: 1.4rem; }
   .answer input { font-size: 1.15rem; }
   .answer .btn { min-width: 6.6em; padding: 12px 12px; }
   .archive li button { grid-template-columns: 2.6rem 1fr auto auto; gap: 8px; }
