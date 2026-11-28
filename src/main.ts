@@ -175,7 +175,7 @@ function openHelp() {
     .join('');
   openModal(
     'How to play',
-    `<p><b>${ROUNDS} prompts a day.</b> Each one asks you to name something from the world of Battlecode. You get <b>${ROUND_SECONDS} seconds</b> and <b>one answer</b> per prompt.</p>
+    `<p><b>${ROUNDS} prompts a day.</b> Each one asks you to name something from the world of Battlecode. You get <b>${ROUND_SECONDS} seconds</b> per prompt. Guess something not on the list and you can keep trying until one lands or the clock runs out.</p>
     <p>Any correct answer scores, but the <b>rarer</b> your pick, the more it's worth. The obvious answer is worth little. Go for the deep cut.</p>
     <table class="tiers">${rows}</table>
     <p class="small">Max score: ${MAX_SCORE}. A new set unlocks at midnight New York time.</p>
@@ -275,7 +275,7 @@ function goHome() {
         .map((g) => `<li><span class="emo">${GRADE_INFO[g].emoji}</span><span>${GRADE_INFO[g].points}</span></li>`)
         .join('')}
     </ol>
-    <p class="foot">${ROUNDS} prompts · ${ROUND_SECONDS}s each · one answer. <button class="link" data-act="help">How to play</button></p>
+    <p class="foot">${ROUNDS} prompts · ${ROUND_SECONDS}s each · keep guessing till one lands. <button class="link" data-act="help">How to play</button></p>
   </main>`;
   wireCommon(app);
 }
@@ -362,6 +362,7 @@ function renderAsk() {
       <input name="a" type="text" maxlength="80" placeholder="type one answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Your answer" />
       <button class="btn primary" type="submit">Lock in</button>
     </form>
+    <p class="tried muted" aria-live="polite"></p>
     <p class="secs"><span class="sec">${ROUND_SECONDS}</span>s left</p>
   </main>`;
   wireCommon(app);
@@ -372,12 +373,26 @@ function renderAsk() {
   const sec = app.querySelector<HTMLElement>('.sec')!;
   const clock = app.querySelector<HTMLElement>('.clock')!;
   input.focus();
+  const tried = app.querySelector<HTMLElement>('.tried')!;
+  const misses: string[] = [];
   let submitted = false;
   const submit = (timedOut: boolean) => {
     if (submitted) return;
+    // a wrong guess doesn't end the round: keep trying until something lands or the clock runs out
+    if (!timedOut && !matchAnswer(s.indexes[i], input.value)) {
+      const t = input.value.trim();
+      if (!misses.some((x) => x.toLowerCase() === t.toLowerCase())) misses.push(t);
+      tried.innerHTML = `not on the list: ${misses.map((x) => `<s>${esc(x)}</s>`).join(', ')}`;
+      input.value = '';
+      input.classList.remove('shake');
+      void input.offsetWidth;
+      input.classList.add('shake');
+      input.focus();
+      return;
+    }
     submitted = true;
     stopTimer();
-    grade(input.value, timedOut);
+    grade(timedOut && !input.value.trim() && misses.length ? misses[misses.length - 1] : input.value, timedOut);
   };
   app.querySelector('form')!.addEventListener('submit', (e) => {
     e.preventDefault();
