@@ -1,4 +1,4 @@
-import type { Grade } from './core.ts';
+import type { Answer, Grade } from './core.ts';
 
 const PREFIX = 'battallion:v1:';
 
@@ -9,6 +9,8 @@ export interface Guess {
   points: number;
   fuzzy: boolean; // typed text was read as a different spelling
   timedOut: boolean;
+  /** an answer the judge accepted that isn't on the list (idx stays null) */
+  extra?: Answer;
 }
 
 export interface DayProgress {

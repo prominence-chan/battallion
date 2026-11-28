@@ -1,6 +1,8 @@
 // Battallion judge front door (Lambda function URL). Public, so it rate-limits and caches in DynamoDB;
 // the actual check runs on the battallion-judge EC2 box (judge/server.py), called directly with a
-// shared secret. It only answers "does this guess map to a listed answer": {kind:'match', idx} or {kind:'none'}.
+// shared secret. It answers {kind:'match', idx} (a listed answer), {kind:'none'}, or rarely {kind:'new', answer, tier, note}
+// for a correct answer the list missed. Accepted new answers are kept per question (x:<qid>) and fed back
+// to the worker so later variants land on the same one.
 import { DynamoDBClient, UpdateItemCommand, GetItemCommand, PutItemCommand } from '@aws-sdk/client-dynamodb';
 
 const TABLE = 'battallion-judge';
@@ -11,6 +13,7 @@ const IP_MIN = Number(process.env.IP_MIN ?? 10); // judged guesses per IP per mi
 const IP_DAY = Number(process.env.IP_DAY ?? 100); // per IP per day
 const GLOBAL_DAY = Number(process.env.GLOBAL_DAY ?? 3000); // everyone, per day
 const WAIT_MS = 14000;
+const TIERS = ['schooler', 'rare', 'deepcut'];
 
 const ddb = new DynamoDBClient({ region: 'us-east-1' });
 
@@ -60,8 +63,12 @@ export const handler = async (event) => {
   const q = (await questions()).get(qid);
   if (!q) return reply(404, { error: 'unknown question' });
 
-  // answer count in the key so edits to a question's list don't serve stale verdicts
-  const key = `m:${qid}:${q.answers.length}:${norm(guess)}`;
+  // judge-accepted new answers for this question (fed back to the worker)
+  const xkey = `x:${qid}:${q.answers.length}`;
+  const xr = await ddb.send(new GetItemCommand({ TableName: TABLE, Key: { pk: { S: xkey } }, ConsistentRead: true }));
+  const extra = xr.Item?.list ? JSON.parse(xr.Item.list.S) : [];
+  // list sizes in the key so edits to a question's list (or a newly accepted answer) don't serve stale verdicts
+  const key = `m:${qid}:${q.answers.length}:${extra.length}:${norm(guess)}`;
   const hit = await cached(key);
   if (hit) return reply(200, hit);
 
@@ -76,7 +83,7 @@ export const handler = async (event) => {
     const r = await fetch(WORKER, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-judge-secret': SECRET },
-      body: JSON.stringify({ qid, guess }),
+      body: JSON.stringify({ qid, guess, extra }),
       signal: AbortSignal.timeout(WAIT_MS),
     });
     if (!r.ok) return reply(502, { error: 'judge unavailable' });
@@ -84,7 +91,17 @@ export const handler = async (event) => {
   } catch {
     return reply(504, { error: 'judge timed out' });
   }
-  const verdict = v.kind === 'match' && Number.isInteger(v.idx) ? { kind: 'match', idx: v.idx } : { kind: 'none' };
+  let verdict = { kind: 'none' };
+  if (v.kind === 'match' && Number.isInteger(v.idx)) verdict = { kind: 'match', idx: v.idx };
+  else if (v.kind === 'new' && typeof v.answer === 'string' && TIERS.includes(v.tier)) {
+    verdict = { kind: 'new', answer: v.answer.slice(0, 60), tier: v.tier, note: String(v.note ?? '').slice(0, 120) };
+    const listed = new Set(q.answers.flatMap((a) => [a.answer, ...(a.aliases ?? [])]).map(norm));
+    if (!listed.has(norm(verdict.answer)) && !extra.some((e) => norm(e.answer) === norm(verdict.answer)) && extra.length < 60) {
+      const { kind, ...e } = verdict;
+      extra.push({ ...e, guess, at: new Date().toISOString() });
+      await ddb.send(new PutItemCommand({ TableName: TABLE, Item: { pk: { S: xkey }, list: { S: JSON.stringify(extra) } } }));
+    }
+  }
   await ddb.send(new PutItemCommand({
     TableName: TABLE,
     Item: { pk: { S: key }, verdict: { S: JSON.stringify(verdict) }, ttl: { N: String(Math.floor(Date.now() / 1000) + 30 * 86400) } },
