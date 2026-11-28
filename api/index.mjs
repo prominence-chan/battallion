@@ -1,12 +1,11 @@
-// Battallion judge front door (Lambda function URL). Public, so it rate-limits and caches;
-// the actual check runs on a worker (judge/worker.py) that long-polls SQS and writes the verdict
-// to DynamoDB. It only answers "does this guess map to a listed answer": {kind:'match', idx} or {kind:'none'}.
-import { DynamoDBClient, UpdateItemCommand, GetItemCommand } from '@aws-sdk/client-dynamodb';
-import { SQSClient, SendMessageCommand } from '@aws-sdk/client-sqs';
-import { randomUUID } from 'node:crypto';
+// Battallion judge front door (Lambda function URL). Public, so it rate-limits and caches in DynamoDB;
+// the actual check runs on the battallion-judge EC2 box (judge/server.py), called directly with a
+// shared secret. It only answers "does this guess map to a listed answer": {kind:'match', idx} or {kind:'none'}.
+import { DynamoDBClient, UpdateItemCommand, GetItemCommand, PutItemCommand } from '@aws-sdk/client-dynamodb';
 
 const TABLE = 'battallion-judge';
-const QUEUE = 'https://sqs.us-east-1.amazonaws.com/411003739891/battallion-judge';
+const WORKER = process.env.WORKER_URL; // http://<eip>:8787/
+const SECRET = process.env.WORKER_SECRET;
 const DATA_URL = 'https://battallion.pantheonofducks.com/data/questions.json';
 const IP_MIN = Number(process.env.IP_MIN ?? 10); // judged guesses per IP per minute
 const IP_DAY = Number(process.env.IP_DAY ?? 100); // per IP per day
@@ -14,7 +13,6 @@ const GLOBAL_DAY = Number(process.env.GLOBAL_DAY ?? 3000); // everyone, per day
 const WAIT_MS = 14000;
 
 const ddb = new DynamoDBClient({ region: 'us-east-1' });
-const sqs = new SQSClient({ region: 'us-east-1' });
 
 let pool = null;
 let poolAt = 0;
@@ -73,12 +71,23 @@ export const handler = async (event) => {
   if ((await bump(`r:${ip}:${iso.slice(0, 10)}`, 2 * 86400)) > IP_DAY) return reply(429, { error: 'daily limit' });
   if ((await bump(`g:${iso.slice(0, 10)}`, 2 * 86400)) > GLOBAL_DAY) return reply(429, { error: 'judge is off for today' });
 
-  await sqs.send(new SendMessageCommand({ QueueUrl: QUEUE, MessageBody: JSON.stringify({ id: randomUUID(), qid, guess, key }) }));
-  const until = Date.now() + WAIT_MS;
-  while (Date.now() < until) {
-    await new Promise((r) => setTimeout(r, 350));
-    const v = await cached(key);
-    if (v) return reply(200, v);
+  let v;
+  try {
+    const r = await fetch(WORKER, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-judge-secret': SECRET },
+      body: JSON.stringify({ qid, guess }),
+      signal: AbortSignal.timeout(WAIT_MS),
+    });
+    if (!r.ok) return reply(502, { error: 'judge unavailable' });
+    v = await r.json();
+  } catch {
+    return reply(504, { error: 'judge timed out' });
   }
-  return reply(504, { error: 'judge timed out' });
+  const verdict = v.kind === 'match' && Number.isInteger(v.idx) ? { kind: 'match', idx: v.idx } : { kind: 'none' };
+  await ddb.send(new PutItemCommand({
+    TableName: TABLE,
+    Item: { pk: { S: key }, verdict: { S: JSON.stringify(verdict) }, ttl: { N: String(Math.floor(Date.now() / 1000) + 30 * 86400) } },
+  }));
+  return reply(200, verdict);
 };
