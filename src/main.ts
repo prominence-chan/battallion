@@ -175,7 +175,7 @@ function openHelp() {
     .join('');
   openModal(
     'How to play',
-    `<p><b>${ROUNDS} prompts a day.</b> Each one asks you to name something from the world of Battlecode. You get <b>${ROUND_SECONDS} seconds</b> per prompt. Guess something not on the list and you can keep trying until one lands or the clock runs out.</p>
+    `<p><b>${ROUNDS} prompts a day.</b> Each one asks you to name something from the world of Battlecode. You get <b>${ROUND_SECONDS} seconds</b> per prompt. Guess something not on the list and you can keep trying until one lands or the clock runs out. Close spellings and other names for a listed answer get autocorrected: hit Enter again to lock it in.</p>
     <p>Any correct answer scores, but the <b>rarer</b> your pick, the more it's worth. The obvious answer is worth little. Go for the deep cut.</p>
     <table class="tiers">${rows}</table>
     <p class="small">Max score: ${MAX_SCORE}. A new set unlocks at midnight New York time.</p>
@@ -337,6 +337,37 @@ function totalScore(s: Session) {
   return s.p.guesses.reduce((t, g) => t + g.points, 0);
 }
 
+// ---------- judge ----------
+
+const JUDGE_URL = 'https://q76wo44gmzyvpzvxqzsvgmzdhi0fxual.lambda-url.us-east-1.on.aws/';
+const judged = new Map<string, { idx: number | null; note?: string }>();
+
+async function judgeGuess(qid: string, guess: string): Promise<{ idx: number | null; note?: string }> {
+  const k = `${qid}\n${guess.toLowerCase()}`;
+  const hit = judged.get(k);
+  if (hit) return hit;
+  const ctl = new AbortController();
+  const t = window.setTimeout(() => ctl.abort(), 16000);
+  try {
+    const r = await fetch(JUDGE_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ qid, guess }),
+      signal: ctl.signal,
+    });
+    if (r.status === 429) return { idx: null, note: 'judge rate limited' };
+    if (!r.ok) return { idx: null, note: 'judge unavailable' };
+    const j = await r.json();
+    const out = { idx: j.kind === 'match' && Number.isInteger(j.idx) ? (j.idx as number) : null };
+    judged.set(k, out);
+    return out;
+  } catch {
+    return { idx: null, note: 'judge unavailable' };
+  } finally {
+    window.clearTimeout(t);
+  }
+}
+
 // ---------- ask ----------
 
 function renderAsk() {
@@ -347,7 +378,7 @@ function renderAsk() {
     s.p.startedAt = Date.now();
     persist();
   }
-  const deadline = s.p.startedAt + ROUND_SECONDS * 1000;
+  let deadline = s.p.startedAt + ROUND_SECONDS * 1000;
   app.innerHTML = `${header(sessionLabel(s))}
   <main class="play">
     ${progressPips(s, i)}
@@ -357,6 +388,7 @@ function renderAsk() {
       <div class="clock-row"><span>BYTECODE</span><span class="bc">25000</span></div>
       <div class="bar"><i></i></div>
     </div>
+    <p class="fix" aria-live="polite"></p>
     <form class="answer" autocomplete="off">
       <span class="caret">&gt;</span>
       <input name="a" type="text" maxlength="80" placeholder="type one answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Your answer" />
@@ -374,35 +406,64 @@ function renderAsk() {
   const clock = app.querySelector<HTMLElement>('.clock')!;
   input.focus();
   const tried = app.querySelector<HTMLElement>('.tried')!;
+  const fix = app.querySelector<HTMLElement>('.fix')!;
+  const btn = app.querySelector<HTMLButtonElement>('form button')!;
   const misses: string[] = [];
   let submitted = false;
-  const submit = (timedOut: boolean) => {
-    if (submitted) return;
-    // a wrong guess doesn't end the round: keep trying until something lands or the clock runs out
-    if (!timedOut && !matchAnswer(s.indexes[i], input.value)) {
-      const t = input.value.trim();
-      if (!misses.some((x) => x.toLowerCase() === t.toLowerCase())) misses.push(t);
-      tried.innerHTML = `not on the list: ${misses.map((x) => `<s>${esc(x)}</s>`).join(', ')}`;
-      input.value = '';
-      input.classList.remove('shake');
-      void input.offsetWidth;
-      input.classList.add('shake');
-      input.focus();
-      return;
-    }
+  let checking = false;
+  const shake = () => {
+    input.classList.remove('shake');
+    void input.offsetWidth;
+    input.classList.add('shake');
+  };
+  // show "typed -> listed name" above the box and put the listed name in it; Enter again locks it in
+  const autocorrect = (typed: string, idx: number) => {
+    const to = q.answers[idx].answer;
+    fix.innerHTML = `${esc(typed)} <span class="arrow">→</span> <b>${esc(to)}</b>`;
+    input.value = to;
+    input.focus();
+    input.select();
+  };
+  const miss = (t: string, note = '') => {
+    if (!misses.some((x) => x.toLowerCase() === t.toLowerCase())) misses.push(t);
+    tried.innerHTML = `not on the list: ${misses.map((x) => `<s>${esc(x)}</s>`).join(', ')}${note ? ` <span class="muted">(${esc(note)})</span>` : ''}`;
+    fix.textContent = '';
+    input.value = '';
+    shake();
+    input.focus();
+  };
+  const lock = (text: string, timedOut: boolean) => {
     submitted = true;
     stopTimer();
-    grade(timedOut && !input.value.trim() && misses.length ? misses[misses.length - 1] : input.value, timedOut);
+    grade(text, timedOut);
+  };
+  const submit = async (timedOut: boolean) => {
+    if (submitted || checking) return;
+    const t = input.value.trim();
+    if (timedOut) return lock(!t && misses.length ? misses[misses.length - 1] : input.value, true);
+    const m = matchAnswer(s.indexes[i], t);
+    if (m && !m.fuzzy) return lock(input.value, false);
+    if (m) return autocorrect(t, m.idx);
+    // nothing close by spelling: ask the judge whether it's one of the listed answers said differently.
+    // the clock pauses while it thinks
+    checking = true;
+    const pausedAt = Date.now();
+    input.disabled = btn.disabled = true;
+    fix.innerHTML = '<span class="muted">checking…</span>';
+    const v = await judgeGuess(q.id, t);
+    const paused = Date.now() - pausedAt;
+    deadline += paused;
+    if (s.p.startedAt !== null) s.p.startedAt += paused;
+    persist();
+    checking = false;
+    input.disabled = btn.disabled = false;
+    if (v.idx !== null) autocorrect(t, v.idx);
+    else miss(t, v.note);
   };
   app.querySelector('form')!.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!input.value.trim()) {
-      input.classList.remove('shake');
-      void input.offsetWidth;
-      input.classList.add('shake');
-      return;
-    }
-    submit(false);
+    if (!input.value.trim()) return shake();
+    void submit(false);
   });
   const tick = () => {
     const left = Math.max(0, deadline - Date.now());
@@ -412,7 +473,7 @@ function renderAsk() {
     sec.textContent = String(Math.ceil(left / 1000));
     clock.classList.toggle('warn', frac < 0.4);
     clock.classList.toggle('crit', frac < 0.2);
-    if (left <= 0) submit(true);
+    if (left <= 0 && !checking) void submit(true);
   };
   stopTimer();
   tick();

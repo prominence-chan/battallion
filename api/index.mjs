@@ -1,0 +1,84 @@
+// Battallion judge front door (Lambda function URL). Public, so it rate-limits and caches;
+// the actual check runs on a worker (judge/worker.py) that long-polls SQS and writes the verdict
+// to DynamoDB. It only answers "does this guess map to a listed answer": {kind:'match', idx} or {kind:'none'}.
+import { DynamoDBClient, UpdateItemCommand, GetItemCommand } from '@aws-sdk/client-dynamodb';
+import { SQSClient, SendMessageCommand } from '@aws-sdk/client-sqs';
+import { randomUUID } from 'node:crypto';
+
+const TABLE = 'battallion-judge';
+const QUEUE = 'https://sqs.us-east-1.amazonaws.com/411003739891/battallion-judge';
+const DATA_URL = 'https://battallion.pantheonofducks.com/data/questions.json';
+const IP_MIN = Number(process.env.IP_MIN ?? 10); // judged guesses per IP per minute
+const IP_DAY = Number(process.env.IP_DAY ?? 100); // per IP per day
+const GLOBAL_DAY = Number(process.env.GLOBAL_DAY ?? 3000); // everyone, per day
+const WAIT_MS = 14000;
+
+const ddb = new DynamoDBClient({ region: 'us-east-1' });
+const sqs = new SQSClient({ region: 'us-east-1' });
+
+let pool = null;
+let poolAt = 0;
+async function questions() {
+  if (pool && Date.now() - poolAt < 10 * 60 * 1000) return pool;
+  const r = await fetch(DATA_URL);
+  if (!r.ok) throw new Error(`data ${r.status}`);
+  pool = new Map((await r.json()).questions.map((q) => [q.id, q]));
+  poolAt = Date.now();
+  return pool;
+}
+
+const norm = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const reply = (code, body) => ({ statusCode: code, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+
+async function bump(key, ttlSec) {
+  const r = await ddb.send(
+    new UpdateItemCommand({
+      TableName: TABLE,
+      Key: { pk: { S: key } },
+      UpdateExpression: 'ADD n :one SET #t = if_not_exists(#t, :ttl)',
+      ExpressionAttributeNames: { '#t': 'ttl' },
+      ExpressionAttributeValues: { ':one': { N: '1' }, ':ttl': { N: String(Math.floor(Date.now() / 1000) + ttlSec) } },
+      ReturnValues: 'UPDATED_NEW',
+    }),
+  );
+  return Number(r.Attributes.n.N);
+}
+
+async function cached(key) {
+  const r = await ddb.send(new GetItemCommand({ TableName: TABLE, Key: { pk: { S: key } }, ConsistentRead: true }));
+  return r.Item?.verdict ? JSON.parse(r.Item.verdict.S) : null;
+}
+
+export const handler = async (event) => {
+  let body;
+  try {
+    body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, 'base64').toString() : event.body ?? '');
+  } catch {
+    return reply(400, { error: 'bad json' });
+  }
+  const qid = typeof body.qid === 'string' ? body.qid.slice(0, 80) : '';
+  const guess = typeof body.guess === 'string' ? body.guess.trim().slice(0, 80) : '';
+  if (!qid || !norm(guess)) return reply(400, { error: 'missing qid/guess' });
+  const q = (await questions()).get(qid);
+  if (!q) return reply(404, { error: 'unknown question' });
+
+  // answer count in the key so edits to a question's list don't serve stale verdicts
+  const key = `m:${qid}:${q.answers.length}:${norm(guess)}`;
+  const hit = await cached(key);
+  if (hit) return reply(200, hit);
+
+  const ip = event.requestContext?.http?.sourceIp ?? 'unknown';
+  const iso = new Date().toISOString();
+  if ((await bump(`r:${ip}:${iso.slice(0, 16)}`, 120)) > IP_MIN) return reply(429, { error: 'slow down' });
+  if ((await bump(`r:${ip}:${iso.slice(0, 10)}`, 2 * 86400)) > IP_DAY) return reply(429, { error: 'daily limit' });
+  if ((await bump(`g:${iso.slice(0, 10)}`, 2 * 86400)) > GLOBAL_DAY) return reply(429, { error: 'judge is off for today' });
+
+  await sqs.send(new SendMessageCommand({ QueueUrl: QUEUE, MessageBody: JSON.stringify({ id: randomUUID(), qid, guess, key }) }));
+  const until = Date.now() + WAIT_MS;
+  while (Date.now() < until) {
+    await new Promise((r) => setTimeout(r, 350));
+    const v = await cached(key);
+    if (v) return reply(200, v);
+  }
+  return reply(504, { error: 'judge timed out' });
+};
