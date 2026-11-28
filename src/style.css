@@ -224,3 +224,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.tried { text-align: center; font-family: var(--mono); font-size: 0.85rem; min-height: 1.2em; margin: 0.4rem 0 0; }
+.tried s { opacity: 0.8; }

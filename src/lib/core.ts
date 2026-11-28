@@ -39,7 +39,7 @@ export const GRADE_INFO: Record<Grade, GradeInfo> = {
   rare: { points: 60, name: 'Ladder Climber', emoji: '📡', desc: 'Genuinely uncommon. Few people say this.' },
   deepcut: { points: 85, name: 'Finalist', emoji: '🛰️', desc: 'Deep cut. You read the specs, the postmortems, and the changelog.' },
   gem: { points: 100, name: 'Champion', emoji: '🏆', desc: 'The hand-picked best answer (one or two per prompt).' },
-  miss: { points: 0, name: 'Bytecode Exceeded', emoji: '⬛', desc: 'Not on the list, or the clock ran out.' },
+  miss: { points: 0, name: 'Bytecode Exceeded', emoji: '⬛', desc: 'The clock ran out before you hit anything on the list. Wrong guesses just let you try again.' },
 };
 
 export const ROUNDS = 7;
