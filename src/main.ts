@@ -23,6 +23,7 @@ import {
   normalize,
 } from './lib/core.ts';
 import { Stage, rankFor, ratingFor, stageHTML } from './ladder.ts';
+import { tierIcon } from './icons.ts';
 import {
   computeStats,
   loadHistory,
@@ -73,7 +74,7 @@ const GRADE_ORDER: Grade[] = ['gem', 'deepcut', 'rare', 'schooler', 'tooclever',
 
 function badge(g: Grade, extra = ''): string {
   const i = GRADE_INFO[g];
-  return `<span class="badge g-${g} ${extra}"><span class="emo">${i.emoji}</span>${esc(i.name)}</span>`;
+  return `<span class="badge g-${g} ${extra}">${tierIcon(g)}${esc(i.name)}</span>`;
 }
 
 function fmtDate(iso: string): string {
@@ -194,6 +195,8 @@ function wireCommon(root: ParentNode = document) {
 // ---------- modals ----------
 
 function openModal(title: string, body: string, onClose?: () => void) {
+  const opener = document.activeElement as HTMLElement | null;
+  app.inert = true; // keep keyboard focus inside the dialog
   modalRoot.innerHTML = `<div class="modal-back" data-close>
     <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}">
       <div class="modal-head"><h2>${esc(title)}</h2><button class="icon" data-close aria-label="Close">✕</button></div>
@@ -201,8 +204,11 @@ function openModal(title: string, body: string, onClose?: () => void) {
     </div></div>`;
   const close = () => {
     modalRoot.innerHTML = '';
+    app.inert = false;
     document.removeEventListener('keydown', esc_);
     onClose?.();
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    else app.querySelector<HTMLElement>('input, .next, .btn.primary')?.focus({ preventScroll: true });
   };
   const esc_ = (e: KeyboardEvent) => {
     if (e.key === 'Escape') close();
@@ -221,6 +227,7 @@ function openModal(title: string, body: string, onClose?: () => void) {
     }),
   );
   modalRoot.querySelectorAll<HTMLElement>('[data-modal-close]').forEach((el) => el.addEventListener('click', close));
+  modalRoot.querySelector<HTMLElement>('.modal-head .icon')?.focus();
   return close;
 }
 
@@ -265,7 +272,7 @@ function openStats() {
   const max = Math.max(1, ...Object.values(s.gradeCounts));
   const dist = ALL_GRADES.map((g) => {
     const n = s.gradeCounts[g] ?? 0;
-    return `<div class="dist-row g-${g}"><span class="emo">${GRADE_INFO[g].emoji}</span><span class="dist-name">${esc(GRADE_INFO[g].name)}</span><span class="dist-bar"><i style="width:${(n / max) * 100}%"></i></span><span class="dist-n">${n}</span></div>`;
+    return `<div class="dist-row g-${g}">${tierIcon(g)}<span class="dist-name">${esc(GRADE_INFO[g].name)}</span><span class="dist-bar"><i style="width:${(n / max) * 100}%"></i></span><span class="dist-n">${n}</span></div>`;
   }).join('');
   const recent = s.recent.length
     ? s.recent
@@ -327,7 +334,7 @@ function goHome() {
     .map((g) => {
       const pts = GRADE_INFO[g].points;
       const at = DELAY + DUR * (1 - Math.sqrt(1 - pts / 100));
-      return `<li class="rung g-${g}" style="--p:${pts}%;--d:${at.toFixed(2)}s"><span class="r-name"><span class="emo">${GRADE_INFO[g].emoji}</span>${esc(GRADE_INFO[g].name)}</span><b>+${pts}</b></li>`;
+      return `<li class="rung g-${g}" style="--p:${pts}%;--d:${at.toFixed(2)}s"><span class="r-name">${tierIcon(g)}${esc(GRADE_INFO[g].name)}</span><b>+${pts}</b></li>`;
     })
     .join('');
   app.innerHTML = `${header()}
@@ -490,11 +497,11 @@ function renderAsk() {
         <div class="clock-top"><span class="clock-label">Bytecode budget</span><span class="sec">${ROUND_SECONDS}</span></div>
         <div class="bar"><i></i></div>
       </div>
-      <p class="fix" aria-live="polite"></p>
       <form class="answer" autocomplete="off">
         <input name="a" type="text" maxlength="80" placeholder="Type one answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Your answer" />
         <button class="btn primary" type="submit">Lock in</button>
       </form>
+      <p class="fix" aria-live="polite"></p>
       <p class="tried" aria-live="polite"></p>
     </div>
     ${stageHTML()}
@@ -592,6 +599,7 @@ function renderAsk() {
     void submit(false);
   });
   const tick = () => {
+    if (checking) return; // the clock is paused: don't drain the bar
     const left = Math.max(0, deadline - Date.now());
     const frac = left / (ROUND_SECONDS * 1000);
     bar.style.transform = `scaleX(${frac})`;
@@ -664,7 +672,7 @@ function renderReveal(i: number, animate = false) {
       <section class="readout" aria-live="polite">
         <p class="sr-only out-sr"></p>
         <div class="ro-top">
-          <span class="ro-tier"><span class="emo">${info.emoji}</span>${esc(info.name)}</span>
+          <span class="ro-tier">${tierIcon(g.grade)}${esc(info.name)}</span>
           <span class="ro-pts">+${g.points}</span>
         </div>
         <div class="ro-ans">${typed ? `“${esc(typed)}”` : '<span class="muted">No answer</span>'}${g.timedOut && typed ? '<span class="tag-sm">auto-submitted</span>' : ''}${g.extra ? '<span class="new-tag">new</span>' : ''}</div>
@@ -763,10 +771,9 @@ function climbChart(s: Session): string {
   const cols = s.p.guesses
     .map((g, k) => {
       const name = GRADE_INFO[g.grade].name;
-      return `<li class="cl-col g-${g.grade}" style="--p:${g.points}%;--i:${k}">
-        <span class="cl-stem"><span class="cl-cap"><span class="emo">${GRADE_INFO[g.grade].emoji}</span></span></span>
+      return `<li class="cl-col g-${g.grade}" style="--p:${g.points}%;--i:${k}"><a class="cl-hit" href="#round-${k + 1}" aria-label="Round ${k + 1}: ${esc(name)}, ${g.points} points. Show answers."></a>
+        <span class="cl-stem"><span class="cl-cap">${tierIcon(g.grade)}</span></span>
         <span class="cl-pts">${g.points}</span>
-        <span class="sr-only">Round ${k + 1}: ${esc(name)}, ${g.points} points.</span>
       </li>`;
     })
     .join('');
@@ -816,10 +823,10 @@ function renderResults() {
     .map((q, i) => {
       const g = s.p.guesses[i];
       const a = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
-      return `<details class="round g-${g.grade}">
+      return `<details class="round g-${g.grade}" id="round-${i + 1}">
         <summary>
           <span class="rn">${i + 1}</span>
-          <span class="rq"><span class="rp">${esc(q.prompt)}</span><span class="ra">${a ? esc(a.answer) : g.input.trim() ? `<s>${esc(g.input.trim())}</s>` : '<span class="muted">no answer</span>'}</span></span>
+          <span class="rq"><span class="rp">${esc(q.prompt)}</span><span class="ra">${a ? esc(a.answer) : g.input.trim() ? `<s>${esc(g.input.trim())}</s>` : '<span class="muted">no answer</span>'}</span><span class="rtier">${esc(GRADE_INFO[g.grade].name)}</span></span>
           <span class="rt">${badge(g.grade, 'sm')}<b>+${g.points}</b></span>
         </summary>
         ${fullList(q, g.idx, g.extra)}
@@ -867,6 +874,16 @@ function renderResults() {
   setKeys(null);
   countUp(app.querySelector<HTMLElement>('.final-score .num')!, 0, score, 1000, 200);
   app.querySelector('.share')!.addEventListener('click', () => copy(text));
+  app.querySelectorAll<HTMLAnchorElement>('.cl-hit').forEach((el) =>
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const d = app.querySelector<HTMLDetailsElement>(el.getAttribute('href')!);
+      if (!d) return;
+      d.open = true;
+      d.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      d.querySelector('summary')?.focus({ preventScroll: true });
+    }),
+  );
   window.scrollTo(0, 0);
 }
 

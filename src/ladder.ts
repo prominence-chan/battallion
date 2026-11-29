@@ -3,6 +3,7 @@
 // thresholds sit at (points before this round) + tier points; the answer chip
 // rises from your position past them and settles at its tier.
 import { GRADE_INFO, MAX_SCORE, type Grade } from './lib/core.ts';
+import { tierIcon } from './icons.ts';
 
 export const ratingFor = (score: number) => 1200 + 2 * score;
 /** Simulated rank: 0 pts -> #1001, a perfect 700 -> #1. */
@@ -68,6 +69,8 @@ export function stageHTML(): string {
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
+/** climb curve: ~120ms launch, near-linear through the crossings, soft settle */
+const climbEase = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) * 0.35 + (1 - Math.pow(1 - t, 2)) * 0.65;
 
 export class Stage {
   private el: HTMLElement;
@@ -97,14 +100,15 @@ export class Stage {
     const o = this.o;
     let h = '';
     for (const r of ROWS) {
-      h += `<div class="team${r.s <= o.before ? ' passed' : ''}" data-s="${r.s}"><span class="t-rank">#${rankFor(r.s)}</span><span class="t-name">${esc(r.name)}</span><span class="t-rt">${ratingFor(r.s)}</span></div>`;
+      const near = r.s > o.before && r.s <= o.before + 100;
+      h += `<div class="team${r.s <= o.before ? ' passed' : ''}${near ? ' near' : ''}" data-s="${r.s}"><span class="t-rank">#${rankFor(r.s)}</span><span class="t-name">${esc(r.name)}</span><span class="t-rt">${ratingFor(r.s)}</span></div>`;
     }
     h += `<div class="summit" data-s="${MAX_SCORE}"><span>#1 · top of the ladder</span></div>`;
     const showLoophole = o.mode === 'reveal' && o.grade === 'tooclever';
     for (const g of LINE_GRADES) {
       if (g === 'tooclever' && !showLoophole) continue;
       const pts = GRADE_INFO[g].points;
-      h += `<div class="th g-${g}${g === 'tooclever' ? ' alt' : ''}" data-at="${o.before + pts}"><span class="th-l"><span class="emo">${GRADE_INFO[g].emoji}</span>${esc(GRADE_INFO[g].name)}<b>+${pts}</b></span></div>`;
+      h += `<div class="th g-${g}${g === 'tooclever' ? ' alt' : ''}" data-at="${o.before + pts}"><span class="th-l">${tierIcon(g)}${esc(GRADE_INFO[g].name)}<b>+${pts}</b></span></div>`;
     }
     h += `<div class="start" data-s="${o.before}"></div>`;
     if (o.mode === 'reveal') {
@@ -212,12 +216,12 @@ export class Stage {
       this.raf = requestAnimationFrame(step);
       return;
     }
-    const dur = 650 + target * 5.5;
+    const dur = 700 + target * 9; // Champion ~1.6s, Spam Bot ~0.8s
     const start = performance.now() + delay;
     this.chip!.classList.add('rising');
     const step = (t: number) => {
       const k = Math.min(1, Math.max(0, (t - start) / dur));
-      this.gained = target * easeOut(k);
+      this.gained = target * climbEase(k);
       this.paint();
       if (g === 'tooclever') this.chip!.style.translate = `${Math.sin(k * Math.PI) * 28}px 0`;
       if (k < 1) this.raf = requestAnimationFrame(step);
