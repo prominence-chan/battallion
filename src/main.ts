@@ -232,7 +232,7 @@ function openHelp() {
       <dt>Who decides the tiers?</dt>
       <dd>Tiers are hand-graded guesses at how many Battlecode players would think of each answer. Champion picks are chosen for being satisfying to land.</dd>
       <dt>Can I replay?</dt>
-      <dd>The daily set is locked once you start: refreshing won't reroll it. Use Archive for past days or Unlimited for random practice rounds.</dd>
+      <dd>The daily set is locked once you start: refreshing won't reroll it. Use Archive for past days or Unlimited for random practice rounds drawn from prompts that already went out.</dd>
       <dt>Who's on the ladder?</dt>
       <dd>Real team names from past MIT Battlecode, Cambridge, UNSW, Florent Code League and ByteFight ladders, about half of them from deep in the rankings, shuffled into one simulated season. The ratings are made up. The landmarks aren't (much): ${LANDMARKS.map((l) => `${esc(l.name)} at ${l.rating}`).join(', ')}.</dd>
       <dt>How does score turn into rating?</dt>
@@ -358,8 +358,21 @@ function startDay(day: number, mode: Mode) {
   resume();
 }
 
+/** Prompts from days that have already gone out, so Unlimited can't be used to peek at upcoming sets. */
+function pastPool(): Question[] {
+  const seen = new Map<string, Question>();
+  for (let d = 1; d < todayNumber(); d++) {
+    const frozen = frozenDays[d]?.map((id) => byId.get(id));
+    const set = frozen && frozen.every(Boolean) ? (frozen as Question[]) : questionsForDay(pool, d);
+    for (const q of set) seen.set(q.id, q);
+  }
+  return [...seen.values()];
+}
+
 function startUnlimited() {
-  const qs = randomQuestions(pool);
+  const past = pastPool();
+  // day 1 has no past yet: fall back to today's set so the button still works
+  const qs = randomQuestions(past.length >= ROUNDS ? past : questionsForDay(pool, todayNumber()));
   session = makeSession('unlimited', qs, { day: 0, ids: qs.map((q) => q.id), guesses: [], startedAt: null, live: false });
   world.setSeed(`unlimited:${qs.map((q) => q.id).join(',')}`);
   world.setScore(0);
