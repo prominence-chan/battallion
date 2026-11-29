@@ -39,12 +39,33 @@ export const GRADE_INFO: Record<Grade, GradeInfo> = {
   rare: { points: 60, name: 'one shot', emoji: '📡', desc: 'Genuinely uncommon. Few people say this.' },
   deepcut: { points: 85, name: 'finalist', emoji: '🛰️', desc: 'Deep cut. You read the specs, the postmortems, and the changelog.' },
   gem: { points: 100, name: 'champion', emoji: '🏆', desc: 'The hand-picked best answer (one or two per prompt).' },
-  miss: { points: 0, name: 'Bytecode Exceeded', emoji: '⬛', desc: 'The clock ran out before you hit anything on the list. Wrong guesses just let you try again.' },
+  miss: { points: 0, name: 'Bytecode Exceeded', emoji: '⬛', desc: 'The clock ran out before you hit anything on the list. Wrong guesses cost a little time, then you try again.' },
 };
 
 export const ROUNDS = 7;
 export const ROUND_SECONDS = 25;
 export const MAX_SCORE = ROUNDS * GRADE_INFO.gem.points;
+
+// ---------- wrong-guess clock ----------
+// Each wrong guess in a row takes a little more off the clock, and once you've missed NO_PAUSE_AFTER
+// in a row the clock stops pausing while the judge checks, so spamming guesses can't stall a round.
+// The streak is per round: it resets when the round ends (a correct answer, or the clock).
+
+export const PENALTY_STEP_MS = 300;
+export const PENALTY_MAX_MS = 3000;
+export const NO_PAUSE_AFTER = 10;
+
+/** Time taken off the clock for the nth wrong guess in a row (n = 1 for the first). */
+export function wrongPenaltyMs(n: number): number {
+  if (!(n >= 1)) return 0;
+  return Math.min(PENALTY_MAX_MS, Math.floor(n) * PENALTY_STEP_MS);
+}
+
+/** Whether the clock pauses while the judge checks, given the wrong guesses already in a row. */
+export function judgePauses(fails: number): boolean {
+  return fails < NO_PAUSE_AFTER;
+}
+
 export const LAUNCH_DATE = '2026-11-28';
 export const SITE_URL = 'https://battallion.pantheonofducks.com';
 

@@ -413,6 +413,9 @@ button:disabled { cursor: default; }
 .timer.crit .arc { stroke: var(--warn); }
 .timer.crit .sec { color: var(--warn); }
 .timer.paused .arc { stroke: var(--you); animation: breathe 1s ease-in-out infinite alternate; }
+.timer.hit .arc { animation: pen-hit 0.6s var(--ease); }
+@keyframes pen-hit { 0%, 40% { stroke: var(--warn); } }
+.feedback .pen { color: rgba(242, 170, 148, 0.75); white-space: nowrap; }
 @keyframes breathe { to { opacity: 0.4; } }
 
 /* reveal: a compact readout panel above your row; the ladder does the talking */
