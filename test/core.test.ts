@@ -42,7 +42,7 @@ test('exact, alias, punctuation, plural', () => {
 });
 
 test('typo tolerance', () => {
-  assert.equal(m('soldeir')?.name, undefined); // transposition = 2 edits on len 7 -> reject
+  assert.equal(m('soldeir')?.name, 'Soldier'); // swapped letters count as one edit
   assert.equal(m('soldir')?.name, 'Soldier'); // 1 edit, len 7
   assert.equal(m('enlightenmint centr')?.name, 'Enlightenment Center'); // 2 edits, long
   assert.equal(m('enlitenmint centr'), null); // 3 edits
@@ -53,6 +53,33 @@ test('typo tolerance', () => {
   assert.equal(m('sag'), null); // short input: no fuzz
   assert.equal(m('xyz'), null);
   assert.equal(m(''), null);
+});
+
+test('smarter autocorrect', () => {
+  const q2: Question = {
+    id: 't2', prompt: 'p',
+    answers: [
+      { answer: 'voronoi_core', tier: 'deepcut' },
+      { answer: 'Bug Nav', aliases: ['bugnav'], tier: 'schooler' },
+      { answer: 'Unrolled BFS', tier: 'rare' },
+      { answer: 'Distributed BFS', tier: 'rare' },
+      { answer: 'Symmetry Manager', tier: 'rare' },
+      { answer: 'Spawn Manager', tier: 'rare' },
+    ],
+  };
+  const ix = buildIndex(q2);
+  const mm = (s: string) => { const r = matchAnswer(ix, s); return r ? q2.answers[r.idx].answer : null; };
+  assert.equal(mm('nav bug'), 'Bug Nav');
+  assert.equal(mm('bfs unrolled'), 'Unrolled BFS');
+  assert.equal(mm('bfs unroled'), 'Unrolled BFS');
+  assert.equal(mm('voronoi'), 'voronoi_core');
+  assert.equal(mm('voronoi core'), 'voronoi_core');
+  assert.equal(mm('VoronoiCore'), 'voronoi_core');
+  assert.equal(mm('symmetry'), 'Symmetry Manager');
+  assert.equal(mm('bfs'), null); // part of two answers: ambiguous
+  assert.equal(mm('manager'), null);
+  assert.equal(mm('bugnav algorithm'), 'Bug Nav');
+  assert.equal(mm('dijkstra'), null);
 });
 
 test('day numbers use New York date', () => {

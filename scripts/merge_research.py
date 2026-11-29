@@ -58,6 +58,10 @@ def fixups(q):
                 A.remove(many[0])
     # names with nothing typeable (emoji/hieroglyphs/CJK only) and no aliases can't be matched: drop them
     A[:] = [a for a in A if norm(a["answer"]) or any(norm(x) for x in a.get("aliases", []))]
+    # RoboCraft shouldn't sit alone in the test (tooclever) tier
+    for a in A:
+        if a["answer"] == "RoboCraft" and a["tier"] == "tooclever":
+            a["tier"] = "deepcut" if q["id"] == "mit-game-title" else "rare"
     for a in A:
         if not norm(a["answer"]):
             al = [x for x in a.get("aliases", []) if norm(x)]

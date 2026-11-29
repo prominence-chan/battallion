@@ -33,12 +33,12 @@ export interface GradeInfo {
 }
 
 export const GRADE_INFO: Record<Grade, GradeInfo> = {
-  plankton: { points: 10, name: 'Spam Bot', emoji: '🫧', desc: 'The answer the whole ladder spams first.' },
-  tooclever: { points: 15, name: 'Loophole', emoji: '🔓', desc: 'Clever: technically answers the prompt by slipping around it. Most prompts have none.' },
-  schooler: { points: 30, name: 'Scrim Regular', emoji: '🔧', desc: 'Solid. Plenty of players would get there.' },
-  rare: { points: 60, name: 'Ladder Climber', emoji: '📡', desc: 'Genuinely uncommon. Few people say this.' },
-  deepcut: { points: 85, name: 'Finalist', emoji: '🛰️', desc: 'Deep cut. You read the specs, the postmortems, and the changelog.' },
-  gem: { points: 100, name: 'Champion', emoji: '🏆', desc: 'The hand-picked best answer (one or two per prompt).' },
+  plankton: { points: 10, name: 'examplefuncsplayer', emoji: '🫧', desc: 'The answer the whole ladder spams first.' },
+  tooclever: { points: 15, name: 'test', emoji: '🔓', desc: 'Clever: technically answers the prompt by slipping around it. Most prompts have none.' },
+  schooler: { points: 30, name: 'lectureplayer', emoji: '🔧', desc: 'Solid. Plenty of players would get there.' },
+  rare: { points: 60, name: 'one shot', emoji: '📡', desc: 'Genuinely uncommon. Few people say this.' },
+  deepcut: { points: 85, name: 'finalist', emoji: '🛰️', desc: 'Deep cut. You read the specs, the postmortems, and the changelog.' },
+  gem: { points: 100, name: 'champion', emoji: '🏆', desc: 'The hand-picked best answer (one or two per prompt).' },
   miss: { points: 0, name: 'Bytecode Exceeded', emoji: '⬛', desc: 'The clock ran out before you hit anything on the list. Wrong guesses just let you try again.' },
 };
 
@@ -71,24 +71,47 @@ export function normalize(s: string): string {
   return words.join('');
 }
 
+/** Word tokens for order-insensitive matching: same cleanup as normalize, plurals dropped per word, filler words removed. */
+export function tokens(s: string): string[] {
+  const t = s
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/\+/g, ' plus ')
+    .replace(/#/g, ' sharp ')
+    // split camelCase / snake_case so "VoronoiCore" and "voronoi_core" share words
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+  return t
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w && !FILLER.has(w))
+    .map((w) => (w.length > 3 && /[^sui]s$/.test(w) ? w.slice(0, -1) : w));
+}
+const FILLER = new Set(['the', 'a', 'an', 'of', 'and']);
+
+/** Optimal-string-alignment distance (Levenshtein + adjacent swaps), capped: returns max+1 once it can't be <= max. */
 export function levenshtein(a: string, b: string, max = Infinity): number {
   if (a === b) return 0;
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  let prev = new Array(b.length + 1);
-  let cur = new Array(b.length + 1);
-  for (let j = 0; j <= b.length; j++) prev[j] = j;
+  const n = b.length;
+  let pp = new Array(n + 1).fill(0);
+  let prev = new Array(n + 1);
+  let cur = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
   for (let i = 1; i <= a.length; i++) {
     cur[0] = i;
     let rowMin = cur[0];
-    for (let j = 1; j <= b.length; j++) {
+    for (let j = 1; j <= n; j++) {
       const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
-      if (cur[j] < rowMin) rowMin = cur[j];
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a.charCodeAt(i - 1) === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) v = Math.min(v, pp[j - 2] + 1);
+      cur[j] = v;
+      if (v < rowMin) rowMin = v;
     }
     if (rowMin > max) return max + 1;
-    [prev, cur] = [cur, prev];
+    [pp, prev, cur] = [prev, cur, pp];
   }
-  return prev[b.length];
+  return prev[n];
 }
 
 /** Typo budget for a key of this length. */
@@ -104,6 +127,9 @@ interface Key {
   key: string;
   idx: number;
   canonical: boolean;
+  words: string[];
+  /** words sorted and joined: order-insensitive form */
+  bag: string;
 }
 
 export interface MatchIndex {
@@ -112,10 +138,14 @@ export interface MatchIndex {
 }
 
 export function answerKeys(a: Answer): string[] {
-  const out: string[] = [];
+  return answerForms(a).map((f) => f.key);
+}
+
+function answerForms(a: Answer): { key: string; words: string[] }[] {
+  const out: { key: string; words: string[] }[] = [];
   for (const s of [a.answer, ...(a.aliases ?? [])]) {
     const k = normalize(s);
-    if (k && !out.includes(k)) out.push(k);
+    if (k && !out.some((o) => o.key === k)) out.push({ key: k, words: tokens(s) });
   }
   return out;
 }
@@ -124,8 +154,8 @@ export function buildIndex(q: Question): MatchIndex {
   const exact = new Map<string, Key>();
   const keys: Key[] = [];
   q.answers.forEach((a, idx) => {
-    answerKeys(a).forEach((key, i) => {
-      const k: Key = { key, idx, canonical: i === 0 };
+    answerForms(a).forEach(({ key, words }, i) => {
+      const k: Key = { key, idx, canonical: i === 0, words, bag: [...words].sort().join('') };
       keys.push(k);
       const existing = exact.get(key);
       // canonical names win over aliases; otherwise first wins
@@ -143,22 +173,70 @@ export interface MatchResult {
   distance: number;
 }
 
+/** The single answer idx among hits, or null when they point at different answers. */
+function only(hits: { k: Key; d: number }[]): { k: Key; d: number } | null {
+  if (!hits.length) return null;
+  const best = Math.min(...hits.map((h) => h.d));
+  const top = hits.filter((h) => h.d === best);
+  if (new Set(top.map((h) => h.k.idx)).size > 1) return null;
+  return top.find((h) => h.k.canonical) ?? top[0];
+}
+
+/**
+ * Exact (normalized) first; then, as autocorrect suggestions, in order: same words in another order,
+ * small typos (incl. swapped letters, also on the reordered form), a part of exactly one answer's name
+ * ("voronoi" -> voronoi_core), and an answer's name plus one extra word. Anything that could mean
+ * two different answers is left alone (the judge can sort it out).
+ */
 export function matchAnswer(index: MatchIndex, input: string): MatchResult | null {
   const n = normalize(input);
   if (!n) return null;
   const hit = index.exact.get(n);
   if (hit) return { idx: hit.idx, exact: hit.canonical, fuzzy: false, distance: 0 };
+  const words = tokens(input);
+  const bag = [...words].sort().join('');
+  const fuzzy = (k: Key, d: number): MatchResult => ({ idx: k.idx, exact: false, fuzzy: true, distance: d });
+
+  // 1. reordered words ("nav bug" -> Bug Nav)
+  if (words.length > 1) {
+    const r = only(index.keys.filter((k) => k.bag === bag).map((k) => ({ k, d: 0 })));
+    if (r) return fuzzy(r.k, 0);
+  }
   if (n.length < 4) return null;
-  let best: { k: Key; d: number } | null = null;
+
+  // 2. typos, on the plain and the reordered form
+  const typos: { k: Key; d: number }[] = [];
   for (const k of index.keys) {
     const budget = Math.min(fuzzBudget(k.key.length), fuzzBudget(Math.max(n.length, 5)));
     if (budget === 0) continue;
-    const d = levenshtein(n, k.key, budget);
-    if (d > budget) continue;
-    if (!best || d < best.d || (d === best.d && k.canonical && !best.k.canonical)) best = { k, d };
+    let d = levenshtein(n, k.key, budget);
+    if (words.length > 1 && k.words.length > 1) d = Math.min(d, levenshtein(bag, k.bag, budget));
+    if (d <= budget) typos.push({ k, d });
   }
-  if (!best) return null;
-  return { idx: best.k.idx, exact: false, fuzzy: true, distance: best.d };
+  if (typos.length) {
+    const r = only(typos);
+    return r ? fuzzy(r.k, r.d) : null;
+  }
+
+  // 3. part of exactly one answer: whole words of it, or a chunk of its name (4+ chars, a decent share of it)
+  const parts = index.keys.filter((k) => {
+    if (words.length && words.every((w) => k.words.includes(w)) && words.length < k.words.length) return true;
+    return n.length >= 4 && k.key.includes(n) && n.length * 2.5 >= k.key.length;
+  });
+  if (new Set(parts.map((k) => k.idx)).size === 1) return fuzzy(parts[0], 1);
+  if (parts.length) return null;
+
+  // 4. an answer's whole name plus one extra word ("bugnav algorithm")
+  if (words.length > 1) {
+    const more = new Set<number>();
+    words.forEach((_, i) => {
+      const rest = words.filter((_, j) => j !== i);
+      const hitRest = index.exact.get(rest.join('')) ?? index.keys.find((k) => k.bag === [...rest].sort().join(''));
+      if (hitRest && rest.join('').length >= 4) more.add(hitRest.idx);
+    });
+    if (more.size === 1) return fuzzy(index.keys.find((k) => k.idx === [...more][0])!, 1);
+  }
+  return null;
 }
 
 // ---------- dates & daily selection ----------
