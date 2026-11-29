@@ -495,7 +495,7 @@ function renderAsk() {
   app.innerHTML = `<main class="screen play ask">
     ${hud(s, i, before)}
     <section class="card prompt-card reg enter-card">
-      <p class="meta"><span>Prompt ${pad2(i + 1)}<i>/${pad2(s.questions.length)}</i></span>${q.category ? `<span>${esc(catLabel(q.category))}</span>` : ''}<span class="meta-r">${esc(sessionLabel(s))}</span></p>
+      <p class="meta"><span>${q.category ? esc(catLabel(q.category)) : 'Prompt'}</span><span class="meta-r">${esc(sessionLabel(s))}</span></p>
       <h1 class="prompt${size}">${esc(q.prompt)}</h1>
       ${i === 0 ? '<p class="hint">Rarer answers climb higher.</p>' : ''}
     </section>
@@ -702,7 +702,7 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
     g.grade === 'miss'
       ? typed
         ? `Last guess: <s>${esc(typed)}</s>`
-        : 'No answer in time.'
+        : ''
       : g.extra
         ? 'New answer, accepted by the judge.'
         : g.grade === 'gem' && a && (a.gem_reason || a.note)
@@ -718,7 +718,7 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
     ${hud(s, i, animate ? before : after, animate ? i : -1)}
     <section class="readout" aria-live="polite">
       <div class="ro-panel">
-        <p class="ro-k"><span>Round ${pad2(i + 1)}<i>/${pad2(s.questions.length)}</i></span><span>${miss ? (typed ? 'no match' : 'timed out') : g.extra ? 'judge accepted' : 'locked in'}</span></p>
+        <p class="ro-k"><span>Round ${pad2(i + 1)}<i>/${pad2(s.questions.length)}</i></span><span>${esc(sessionLabel(s))}</span></p>
         ${miss ? '<p class="ro-ans miss">Time’s up</p>' : `<p class="ro-ans">“${esc(shown)}”</p>`}
         <p class="ro-tier">${tierName(g.grade)}<span class="ro-pts">+${g.points}<i> pts</i></span>${places > 0 ? `<span class="ro-up">↑${places} place${places === 1 ? '' : 's'}</span>` : miss ? '<span class="ro-up">rank held</span>' : ''}</p>
         ${why ? `<p class="ro-why">${miss ? why : esc(why)}</p>` : ''}
@@ -819,7 +819,7 @@ function climbChart(s: Session): string {
   const top = Math.max(...ratings);
   const hi = Math.max(lo + 500, Math.ceil((top + 60) / 500) * 500);
   const step = hi - lo <= 2500 ? 500 : 1000;
-  const x = (k: number) => 3 + (k / n) * 94;
+  const x = (k: number) => (100 * (k + 0.5)) / (n + 1);
   const y = (r: number) => (1 - (r - lo) / (hi - lo)) * 100;
   const f = (v: number) => v.toFixed(2);
   let grid = '';
@@ -850,7 +850,7 @@ function climbChart(s: Session): string {
   const cols = s.p.guesses
     .map((g, k) => {
       c += g.points;
-      return `<a class="c-col" href="#round-${k + 1}" style="left:${f(x(k + 1))}%;width:${f(94 / n)}%" aria-label="Round ${k + 1}: ${esc(GRADE_INFO[g.grade].name)}, ${g.points} points, rating ${ratings[k + 1]}, rank ${rankFor(c)}. Show answers."><span class="c-x">R${k + 1}</span><span class="c-p g-${g.grade}">+${g.points}</span></a>`;
+      return `<a class="c-col" href="#round-${k + 1}" style="left:${f(x(k + 1))}%;width:${f(100 / (n + 1))}%" aria-label="Round ${k + 1}: ${esc(GRADE_INFO[g.grade].name)}, ${g.points} points, rating ${ratings[k + 1]}, rank ${rankFor(c)}. Show answers."><span class="c-x">R${k + 1}</span><span class="c-p g-${g.grade}">+${g.points}</span></a>`;
     })
     .join('');
   return `<figure class="chart">
@@ -908,7 +908,7 @@ function renderResults() {
           <span class="rd-x" aria-hidden="true"></span>
         </summary>
         <div class="rd-body">
-          ${note && g.grade !== 'gem' ? `<p class="rd-note"><b>${a ? esc(a.answer) : ''}</b> ${esc(note)}</p>` : ''}
+          ${note && g.grade !== 'gem' ? `<p class="rd-note">${esc(note)}</p>` : ''}
           ${q.blurb ? `<p class="blurb">${esc(q.blurb)}</p>` : ''}
           ${fullList(q, g)}
           <p class="count">${q.answers.length} accepted answers</p>
@@ -947,7 +947,7 @@ function renderResults() {
     </section>
     <section class="block">
       <h2 class="sect"><span class="sn">02</span>Round log<span class="sr">select a round for every answer</span></h2>
-      <div class="rl-head" aria-hidden="true"><span>Rnd</span><span>Your answer</span><span>Tier</span><span>Pts</span><span>Rank</span><span></span></div>
+      <div class="rl-head" aria-hidden="true"><span>Rnd</span><span>Your answer</span><span>Tier</span><span>Pts</span><span>Rank Δ</span><span></span></div>
       <div class="rounds">${rows}</div>
     </section>
     <footer class="foot">
