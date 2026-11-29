@@ -215,7 +215,7 @@ export class World {
         row = el(
           'div',
           `row${lm}`,
-          `<span class="r-rank">#${rank}</span><span class="r-name"><span class="r-team">${landmark ? escHtml(landmark.name) : ''}</span><span class="r-tag">${landmark ? escHtml(landmark.tag) : ''}</span></span><span class="r-rt">${Math.round(rating)}</span>`,
+          `<span class="r-rank">#${rank}</span><span class="r-name"><span class="r-team">${landmark ? escHtml(landmark.name) : ''}</span><span class="r-tag">${landmark ? escHtml(landmark.tag) : ''}</span></span><span class="r-rt">${Math.round(rating)}</span>${landmark ? `<span class="r-note" aria-hidden="true">${escHtml(landmark.caption)}</span>` : ''}`,
         );
       }
       if (landmark) row.title = landmark.caption;
@@ -256,7 +256,7 @@ export class World {
       rf.appendChild(t);
       this.pins.push({ s: scoreAt(l.rating), el: t });
       if (l.kind === 'mark') {
-        const m = el('div', `mark lm-${l.id}`, `<span class="mk-l"><span>${escHtml(l.name)}<i>${l.rating}</i></span></span>`);
+        const m = el('div', `mark lm-${l.id}`, `<span class="mk-l"><span>${escHtml(l.name)}<i>${l.rating}</i></span></span><span class="mk-note" aria-hidden="true">${escHtml(l.caption)}</span>`);
         this.rowsEl.appendChild(m);
         this.pins.push({ s: scoreAt(l.rating), el: m, mark: l });
       }
