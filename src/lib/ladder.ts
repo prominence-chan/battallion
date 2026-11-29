@@ -124,8 +124,6 @@ export interface Landmark {
   /** subtle tag in the competition column */
   tag: string;
   kind: LandmarkKind;
-  /** public handles of the team's members, as the competition site lists them (empty: unknown) */
-  members?: string[];
 }
 
 /**
@@ -134,16 +132,16 @@ export interface Landmark {
  */
 export const LANDMARKS: Landmark[] = [
   { id: 'test', rating: 4481, name: 'test', tag: 'exploit', kind: 'team', caption: 'test is the best. Highest recorded elo, via exploiting the engine.' },
-  { id: 'pantheon', rating: 3201, name: 'Pantheon', tag: 'cambc ’26', kind: 'team', members: ['alext', 'SkyeNXT', 'HerbertTheBird', 'osteo'], caption: 'Highest elo reached at the end of any battlecode. Back-to-back cambc champions.' },
-  { id: 'ifish', rating: 3026, name: 'Intercontinental Fish', tag: 'cambc ’26', kind: 'team', members: ['Carlos', 'Bishoprunner', 'Shepherd'], caption: 'cambc Autumn\'s #1 seed going into Finals, and the last wall before Pantheon.' },
-  { id: 'caterpillow', rating: 2095, name: 'subscribe to caterpillow', tag: 'MIT ’26', kind: 'team', members: ['awu', 'caterpillow', 'lmkae', 'horiseun'], caption: 'You better be subscribed. MIT Battlecode 2026 champions.' },
-  { id: 'chad-gdp', rating: 2705, name: 'chad gdp', tag: 'UNSW ’26', kind: 'team', members: ['jih', 'nih'], caption: 'Won the UNSW Grand Final 8-5 over aAah. This is them at their peak.' },
-  { id: 'smite', rating: 2438, name: 'smite', tag: 'MIT ’22', kind: 'team', members: ['fractal1729', 'mvpatel2000', 'niksar'], caption: 'Top of the 2022 MIT ladder: the highest MIT ladder score on record.' },
-  { id: 'better-efp', rating: 1877, name: 'betterexamplefuncsplayer', tag: 'MIT ’25', kind: 'team', members: ['Automaton9', 'Gavdingo', 'louis-max'], caption: 'examplefuncsplayer with one more if statement. Peaked here after a thousand ranked games and never let anyone forget it.' },
-  { id: 'lectureplayer', rating: 1538, name: 'lectureplayer', tag: 'MIT ’24', kind: 'team', members: ['dquach'], caption: 'The bot from the lectures. Sits just above the starting line, smugly.' },
+  { id: 'pantheon', rating: 3201, name: 'Pantheon', tag: 'cambc ’26', kind: 'team', caption: 'Highest elo reached at the end of any battlecode. Back-to-back cambc champions.' },
+  { id: 'ifish', rating: 3026, name: 'Intercontinental Fish', tag: 'cambc ’26', kind: 'team', caption: 'cambc Autumn\'s #1 seed going into Finals, and the last wall before Pantheon.' },
+  { id: 'caterpillow', rating: 2095, name: 'subscribe to caterpillow', tag: 'MIT ’26', kind: 'team', caption: 'You better be subscribed. MIT Battlecode 2026 champions.' },
+  { id: 'chad-gdp', rating: 2705, name: 'chad gdp', tag: 'UNSW ’26', kind: 'team', caption: 'Won the UNSW Grand Final 8-5 over aAah. This is them at their peak.' },
+  { id: 'smite', rating: 2438, name: 'smite', tag: 'MIT ’22', kind: 'team', caption: 'Top of the 2022 MIT ladder: the highest MIT ladder score on record.' },
+  { id: 'better-efp', rating: 1877, name: 'betterexamplefuncsplayer', tag: 'MIT ’25', kind: 'team', caption: 'examplefuncsplayer with one more if statement. Peaked here after a thousand ranked games and never let anyone forget it.' },
+  { id: 'lectureplayer', rating: 1538, name: 'lectureplayer', tag: 'MIT ’24', kind: 'team', caption: 'The bot from the lectures. Sits just above the starting line, smugly.' },
   { id: 'cambc-start', rating: 1500, name: 'Starting rating', tag: '', kind: 'mark', caption: 'Every new cambc team starts at 1500. So does nearly every other ladder. Everything below this is losing to bots.' },
-  { id: 'dev-test', rating: 1250, name: 'dev_test', tag: 'ByteFight ’26', kind: 'team', members: ['henry_real', 'jae', 'Roopjeet'], caption: 'ByteFight\'s TA test bot. Never once cracked 1500.' },
-  { id: 'examplefuncsplayer', rating: 1173, name: 'examplefuncsplayer', tag: 'reference', kind: 'team', members: ['teh devs'], caption: 'MIT\'s reference player: moves randomly, sometimes wins. Ended 2023 at 1173.' },
+  { id: 'dev-test', rating: 1250, name: 'dev_test', tag: 'ByteFight ’26', kind: 'team', caption: 'ByteFight\'s TA test bot. Never once cracked 1500.' },
+  { id: 'examplefuncsplayer', rating: 1173, name: 'examplefuncsplayer', tag: 'reference', kind: 'team', caption: 'MIT\'s reference player: moves randomly, sometimes wins. Ended 2023 at 1173.' },
 ];
 
 // ---------- interpolation ----------

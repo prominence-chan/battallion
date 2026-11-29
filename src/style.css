@@ -108,11 +108,6 @@ button:disabled { cursor: default; }
 .row .r-tag { flex: none; font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: 0; opacity: 0.62; }
 .row .r-rank, .row .r-rt { font-family: var(--mono); font-size: 12.5px; letter-spacing: -0.01em; }
 .row .r-tag:empty { display: none; }
-/* landmark members: small and quiet, right-aligned against the rating. Zero basis, so they only take the room the
-   team name and tag leave over (ellipsis when that runs out); the name never gives way to them */
-.row .r-team { flex: 0 1 auto; }
-.row .r-mem { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: 0; opacity: 0.5; }
-.row.lm.near .r-mem, .row.lm.passing .r-mem { opacity: 0.62; }
 .row .r-rank { opacity: 0.9; }
 .row::after { content: ''; position: absolute; top: -0.5px; left: 50%; width: 100vw; height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(160, 182, 212, 0.045) 34%, rgba(160, 182, 212, 0.045) 66%, transparent); }
 .row.mid { color: rgba(184, 198, 218, 0.5); }
@@ -587,7 +582,6 @@ button:disabled { cursor: default; }
 .tier-list .tl-d { grid-column: 1 / -1; }
 .tier-list li:first-child { border-top: 0; }
 .tier-list .tl-name { font-weight: 600; color: var(--text); }
-.tier-list .tl-mem { margin-left: 8px; color: var(--dim); font-family: var(--mono); font-size: 11px; font-weight: 400; }
 .tl-pts { color: var(--dim); font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; font-size: 12px; }
 .tl-d { font-size: 13.5px; }
 .faq dt { margin-top: 16px; color: var(--text); font-weight: 600; }
