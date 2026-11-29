@@ -62,8 +62,8 @@ export interface StageOpts {
 export function stageHTML(): string {
   return `<section class="stage" aria-hidden="true">
     <div class="viewport"><div class="world"></div></div>
-    <div class="hud"><span class="hud-k">Simulated ladder</span><span class="hud-r"><b class="rank">#1001</b><span class="rating">1200</span></span></div>
-    <div class="rail"><span class="rail-top">#1</span><div class="rail-track"><div class="rail-segs"></div><div class="rail-you"><span>you</span></div></div><span class="rail-bot">0</span></div>
+    <div class="hud"><span class="hud-k">Simulated ladder</span><span class="hud-r"><span class="delta"></span><b class="rank">#1001</b><span class="rating">1200</span></span></div>
+    <div class="rail"><span class="rail-top">#1</span><div class="rail-track"><div class="rail-segs"></div><div class="rail-you"><span>you</span></div></div><span class="rail-bot">pts</span></div>
   </section>`;
 }
 
@@ -183,6 +183,8 @@ export class Stage {
     const you = this.el.querySelector<HTMLElement>('.rail-you')!;
     you.style.bottom = `${now * this.railPpp}px`;
     this.el.querySelector('.rank')!.textContent = `#${rankFor(now)}`;
+    const up = rankFor(o.before) - rankFor(now);
+    this.el.querySelector('.delta')!.textContent = up > 0 ? `▲${up}` : '';
     this.el.querySelector('.rating')!.textContent = String(Math.round(ratingFor(now)));
     for (const l of this.lines) {
       if (!l.hit && now >= l.at - 0.01 && this.gained > 0) {
