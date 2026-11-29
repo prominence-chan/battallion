@@ -658,13 +658,6 @@ function grade(input: string, timedOut: boolean, extra?: { typed: string; a: Ans
 
 // ---------- reveal ----------
 
-function answerNote(q: Question, g: Guess): string {
-  const a: Answer | null = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
-  if (!a) return '';
-  if (g.grade === 'gem') return a.gem_reason || a.note || '';
-  return a.note ?? '';
-}
-
 /** Your answer text flies from the input into your row on the ladder. */
 function launch(from: DOMRect | undefined, text: string): boolean {
   if (!from || !text || reducedMotion()) return false;
@@ -796,18 +789,18 @@ function fullList(q: Question, g: Guess): string {
   const groups = GRADE_ORDER.map((gr) => {
     const add = extra && extra.tier === gr ? `<li class="you" title="${esc(extra.note ?? '')}">${esc(extra.answer)}<span class="new">new</span></li>` : '';
     const inTier = q.answers.map((a, idx) => ({ a, idx })).filter(({ a }) => gradeOf(a) === gr);
-    const reasoned = gr === 'gem' ? inTier.filter(({ a }) => a.gem_reason || a.note) : [];
+    if (!inTier.length && !add) return '';
+    // the notes live in tooltips: the open round is a dense board of chips, not a page of prose
     const items =
       add +
       inTier
-        .filter((x) => !reasoned.includes(x))
-        .map(({ a, idx }) => `<li class="${idx === hitIdx ? 'you' : ''}"${a.note ? ` title="${esc(a.note)}"` : ''}>${esc(a.answer)}</li>`)
+        .map(({ a, idx }) => {
+          const tip = gr === 'gem' ? a.gem_reason || a.note : a.note;
+          return `<li${idx === hitIdx ? ' class="you"' : ''}${tip ? ` title="${esc(tip)}"` : ''}>${esc(a.answer)}</li>`;
+        })
         .join('');
-    const why = reasoned
-      .map(({ a, idx }) => `<p class="why"><b class="${idx === hitIdx ? 'you' : ''}">${esc(a.answer)}</b> ${esc(a.gem_reason || a.note || '')}</p>`)
-      .join('');
-    if (!items && !why) return '';
-    return `<div class="tier g-${gr}"><h4>${tierName(gr)}<span class="pts">${GRADE_INFO[gr].points}</span></h4>${items ? `<ul>${items}</ul>` : ''}${why}</div>`;
+    const n = inTier.length + (add ? 1 : 0);
+    return `<div class="tier g-${gr}"><h4>${tierName(gr)}<span class="tc">${n}</span><span class="pts">${GRADE_INFO[gr].points} pts</span></h4><ul>${items}</ul></div>`;
   }).join('');
   return `<div class="tiers">${groups}</div>`;
 }
@@ -896,7 +889,6 @@ function renderResults() {
     .map((q, i) => {
       const g = s.p.guesses[i];
       const a = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
-      const note = answerNote(q, g);
       const mine = a
         ? esc(a.answer)
         : g.input.trim()
@@ -907,17 +899,15 @@ function renderResults() {
       return `<details class="round g-${g.grade}" id="round-${i + 1}">
         <summary>
           <span class="rd-n">${pad2(i + 1)}</span>
-          <span class="rd-main"><span class="rd-a">${mine}</span><span class="rd-q">${esc(q.prompt)}</span></span>
+          <span class="rd-a">${mine}</span>
           <span class="rd-t">${tierName(g.grade)}</span>
           <span class="rd-pts">+${g.points}</span>
           <span class="rd-d${places > 0 ? ' up' : ''}" aria-label="${places > 0 ? `${places} places up` : 'rank held'}">${delta(places)}</span>
           <span class="rd-x" aria-hidden="true"></span>
         </summary>
         <div class="rd-body">
-          ${note && g.grade !== 'gem' ? `<p class="rd-note">${esc(note)}</p>` : ''}
-          ${q.blurb ? `<p class="blurb">${esc(q.blurb)}</p>` : ''}
+          <p class="rd-q">${esc(q.prompt)}<span class="count">${q.answers.length} accepted</span></p>
           ${fullList(q, g)}
-          <p class="count">${q.answers.length} accepted answers</p>
         </div>
       </details>`;
     })
@@ -952,7 +942,7 @@ function renderResults() {
       ${climbChart(s)}
     </section>
     <section class="block">
-      <h2 class="sect"><span class="sn">02</span>Round log<span class="sr">select a round for every answer</span></h2>
+      <h2 class="sect"><span class="sn">02</span>Round log</h2>
       <div class="rl-head" aria-hidden="true"><span>Rnd</span><span>Your answer</span><span>Tier</span><span>Pts</span><span>Rank Δ</span><span></span></div>
       <div class="rounds">${rows}</div>
     </section>
