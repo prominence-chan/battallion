@@ -6,7 +6,7 @@ import {
   MAX_SCORE,
   ROUNDS,
   ROUND_SECONDS,
-  TIERS,
+  BANDS,
   bandFor,
   buildIndex,
   dateForDay,
@@ -22,6 +22,7 @@ import {
   type Question,
   normalize,
 } from './lib/core.ts';
+import { Stage, rankFor, ratingFor, stageHTML } from './ladder.ts';
 import {
   computeStats,
   loadHistory,
@@ -52,6 +53,16 @@ let frozenDays: Record<string, string[]> = {};
 let session: Session | null = null;
 let timer: number | null = null;
 let keyHandler: ((e: KeyboardEvent) => void) | null = null;
+let stage: Stage | null = null;
+
+const CATEGORY_LABELS: Record<string, string> = {
+  cross: 'Cross-competition',
+  cambc: 'Cambridge BC',
+  fcl: 'FCL',
+  unsw: 'UNSW',
+  bytefight: 'Bytefight',
+};
+const catLabel = (c?: string) => (c ? (CATEGORY_LABELS[c] ?? c.charAt(0).toUpperCase() + c.slice(1)) : '');
 
 // ---------- helpers ----------
 
@@ -84,6 +95,11 @@ function setKeys(h: ((e: KeyboardEvent) => void) | null) {
 function stopTimer() {
   if (timer !== null) clearInterval(timer);
   timer = null;
+}
+
+function dropStage() {
+  stage?.destroy();
+  stage = null;
 }
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -295,6 +311,7 @@ function openArchive() {
 
 function goHome() {
   stopTimer();
+  dropStage();
   setKeys(null);
   session = null;
   const today = todayNumber();
@@ -302,10 +319,15 @@ function goHome() {
   const done = prog && prog.guesses.length >= prog.ids.length;
   const label = done ? 'See today’s results' : prog && (prog.guesses.length || prog.startedAt) ? `Resume (${prog.guesses.length}/${ROUNDS})` : `Play #${Math.max(today, 1)}`;
   const s = computeStats(today);
-  const ladder = (['plankton', 'schooler', 'rare', 'deepcut', 'gem'] as Grade[])
+  const hist = loadHistory()[today];
+  // the demo chip climbs with an ease-out-quad; each rung lights as it passes
+  const DUR = 2.2;
+  const DELAY = 0.7;
+  const rungs = (['plankton', 'schooler', 'rare', 'deepcut', 'gem'] as Grade[])
     .map((g) => {
       const pts = GRADE_INFO[g].points;
-      return `<li class="g-${g}" style="--h:${34 + pts * 0.66}%" title="${esc(GRADE_INFO[g].name)}"><span class="emo">${GRADE_INFO[g].emoji}</span><b>${pts}</b></li>`;
+      const at = DELAY + DUR * (1 - Math.sqrt(1 - pts / 100));
+      return `<li class="rung g-${g}" style="--p:${pts}%;--d:${at.toFixed(2)}s"><span class="r-name"><span class="emo">${GRADE_INFO[g].emoji}</span>${esc(GRADE_INFO[g].name)}</span><b>+${pts}</b></li>`;
     })
     .join('');
   app.innerHTML = `${header()}
@@ -313,20 +335,30 @@ function goHome() {
     <section class="hero">
       ${mark('robot')}
       <h1>BATTALLION</h1>
-      <p class="tag">Name the Battlecode answer <em>nobody else</em> would.</p>
+      <p class="tag">Seven Battlecode prompts a day. Name the answer <em>nobody else</em> would, and climb the ladder.</p>
+      <p class="day"><b>#${today}</b><i></i><span>${fmtDate(dateForDay(today))}</span>${s.streak ? `<i></i><span class="streak">🔥 ${s.streak} day streak</span>` : ''}${hist ? `<i></i><span>${hist.score} pts</span>` : ''}</p>
+      <div class="actions">
+        <button class="btn primary big" data-act="daily">${label}<span class="kbd" aria-hidden="true">↵</span></button>
+        <button class="btn" data-act="unlimited">Unlimited</button>
+        <button class="btn" data-act="archive">Archive</button>
+      </div>
     </section>
-    <p class="day"><b>#${today}</b><i></i><span>${fmtDate(dateForDay(today))}</span>${s.streak ? `<i></i><span class="streak">🔥 ${s.streak} day streak</span>` : ''}</p>
-    <div class="actions">
-      <button class="btn primary big" data-act="daily">${label}</button>
-      <button class="btn" data-act="unlimited">Unlimited</button>
-      <button class="btn" data-act="archive">Archive</button>
-    </div>
-    <figure class="ladder">
-      <ol aria-label="Points by tier">${ladder}</ol>
-      <p>Rarer answer, more points.<button class="link" data-act="help">How to play</button></p>
+    <figure class="demo" aria-label="Rarer answers climb higher: ${(['plankton', 'schooler', 'rare', 'deepcut', 'gem'] as Grade[]).map((g) => `${GRADE_INFO[g].name} ${GRADE_INFO[g].points}`).join(', ')}">
+      <div class="demo-head"><span>The ladder</span><span>${ROUNDS} × ${ROUND_SECONDS}s</span></div>
+      <div class="demo-track" aria-hidden="true">
+        <ol>${rungs}</ol>
+        <div class="demo-chip" style="--dur:${DUR}s;--delay:${DELAY}s"><span>“your answer”</span></div>
+      </div>
+      <figcaption>Rarer answer, higher climb. A perfect day reaches <b>#1</b>. <button class="link" data-act="help">How to play</button></figcaption>
     </figure>
   </main>`;
   wireCommon(app);
+  setKeys((e) => {
+    if (e.key === 'Enter' && !e.repeat && !modalRoot.innerHTML && !(e.target instanceof HTMLButtonElement)) {
+      e.preventDefault();
+      startDay(todayNumber(), 'daily');
+    }
+  });
 }
 
 // ---------- sessions ----------
@@ -378,17 +410,27 @@ function roundBar(s: Session, current: number, round: number, opts: { cat?: stri
   for (let i = 0; i < s.questions.length; i++) {
     const g = s.p.guesses[i];
     pips += g
-      ? `<span class="pip g-${g.grade} ${i === opts.landed ? 'land' : ''}" title="${esc(GRADE_INFO[g.grade].name)}"></span>`
+      ? `<span class="pip g-${g.grade} ${i === opts.landed ? 'pend' : ''}" title="${esc(GRADE_INFO[g.grade].name)}"></span>`
       : `<span class="pip ${i === current ? 'cur' : ''}"></span>`;
   }
   return `<div class="roundbar">
-    <div class="rb-row"><span>Round ${round}/${s.questions.length}</span>${opts.cat ? `<span class="cat">${esc(opts.cat)}</span>` : ''}<span class="score"><span class="pts-n">${opts.score ?? totalScore(s)}</span> pts</span></div>
+    <div class="rb-row"><span>Round ${round}/${s.questions.length}</span>${opts.cat ? `<span class="cat">${esc(catLabel(opts.cat))}</span>` : ''}<span class="score"><span class="pts-n">${opts.score ?? totalScore(s)}</span><span class="of">/${MAX_SCORE}</span></span></div>
     <div class="pips" role="img" aria-label="${s.p.guesses.length} of ${s.questions.length} rounds played">${pips}</div>
   </div>`;
 }
 
-function totalScore(s: Session) {
-  return s.p.guesses.reduce((t, g) => t + g.points, 0);
+function totalScore(s: Session, upTo = s.p.guesses.length) {
+  return s.p.guesses.slice(0, upTo).reduce((t, g) => t + g.points, 0);
+}
+
+function segmentsBefore(s: Session, i: number) {
+  return s.p.guesses.slice(0, i).map((g) => ({ grade: g.grade, points: g.points }));
+}
+
+/** Answer quality as a plain sentence for screen readers. */
+function outcomeText(g: Guess): string {
+  const info = GRADE_INFO[g.grade];
+  return g.grade === 'miss' ? `${info.name}. No points.` : `${info.name}. Plus ${g.points} points.`;
 }
 
 // ---------- judge ----------
@@ -437,26 +479,37 @@ function renderAsk() {
     persist();
   }
   let deadline = s.p.startedAt + ROUND_SECONDS * 1000;
+  dropStage();
+  const before = totalScore(s);
   app.innerHTML = `${header(sessionLabel(s))}
-  <main class="play ask enter">
-    ${roundBar(s, i, i + 1, { cat: q.category })}
-    <h2 class="prompt${q.prompt.length > 64 ? ' long' : ''}">${esc(q.prompt)}</h2>
-    <div class="clock" aria-hidden="true">
-      <div class="clock-top"><span class="clock-label">BYTECODE</span><span class="bc">25000</span></div>
-      <div class="clock-row"><div class="bar"><i></i></div><span class="sec">${ROUND_SECONDS}</span></div>
+  <main class="play ask">
+    <div class="panel">
+      ${roundBar(s, i, i + 1, { cat: q.category })}
+      <h2 class="prompt${q.prompt.length > 64 ? ' long' : ''}${q.prompt.length > 110 ? ' xlong' : ''}">${esc(q.prompt)}</h2>
+      <div class="clock" aria-hidden="true">
+        <div class="clock-top"><span class="clock-label">Bytecode budget</span><span class="sec">${ROUND_SECONDS}</span></div>
+        <div class="bar"><i></i></div>
+      </div>
+      <p class="fix" aria-live="polite"></p>
+      <form class="answer" autocomplete="off">
+        <input name="a" type="text" maxlength="80" placeholder="Type one answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Your answer" />
+        <button class="btn primary" type="submit">Lock in</button>
+      </form>
+      <p class="tried" aria-live="polite"></p>
     </div>
-    <p class="fix" aria-live="polite"></p>
-    <form class="answer" autocomplete="off">
-      <input name="a" type="text" maxlength="80" placeholder="Type an answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Your answer" />
-      <button class="btn primary" type="submit">Lock in</button>
-    </form>
-    <p class="tried" aria-live="polite"></p>
+    ${stageHTML()}
   </main>`;
+  stage = new Stage(app.querySelector<HTMLElement>('.stage')!, {
+    before,
+    segments: segmentsBefore(s, i),
+    mode: 'ask',
+    panFrom: i > 0 ? totalScore(s, i - 1) : undefined,
+  });
+  requestAnimationFrame(() => stage?.pan());
   wireCommon(app);
   setKeys(null);
   const input = app.querySelector<HTMLInputElement>('input')!;
   const bar = app.querySelector<HTMLElement>('.bar i')!;
-  const bc = app.querySelector<HTMLElement>('.bc')!;
   const sec = app.querySelector<HTMLElement>('.sec')!;
   const clock = app.querySelector<HTMLElement>('.clock')!;
   input.focus();
@@ -518,7 +571,7 @@ function renderAsk() {
     btn.textContent = 'Checking…';
     fix.textContent = '';
     clock.classList.add('paused');
-    clockLabel.textContent = 'PAUSED · JUDGE CHECKING';
+    clockLabel.textContent = 'Paused · judge checking';
     const v = await judgeGuess(q.id, t);
     const paused = Date.now() - pausedAt;
     deadline += paused;
@@ -528,7 +581,7 @@ function renderAsk() {
     input.disabled = btn.disabled = false;
     btn.textContent = 'Lock in';
     clock.classList.remove('paused');
-    clockLabel.textContent = 'BYTECODE';
+    clockLabel.textContent = 'Bytecode budget';
     if (v.idx !== null) autocorrect(t, v.idx);
     else if (v.extra) autocorrect(t, v.extra);
     else miss(t, v.note);
@@ -542,7 +595,6 @@ function renderAsk() {
     const left = Math.max(0, deadline - Date.now());
     const frac = left / (ROUND_SECONDS * 1000);
     bar.style.transform = `scaleX(${frac})`;
-    bc.textContent = String(Math.round(frac * 25000)).padStart(5, '0');
     const secs = String(Math.ceil(left / 1000));
     clock.classList.toggle('warn', frac < 0.4);
     clock.classList.toggle('crit', frac < 0.2);
@@ -581,90 +633,103 @@ function grade(input: string, timedOut: boolean, extra?: { typed: string; a: Ans
   if (s.p.guesses.length >= s.questions.length && s.mode !== 'unlimited') {
     recordResult({ day: s.p.day, score: totalScore(s), grades: s.p.guesses.map((x) => x.grade), live: s.p.live });
   }
-  renderReveal(i);
+  renderReveal(i, true);
 }
 
 // ---------- reveal ----------
 
-function samplesByTier(q: Question, exclude: number | null, per = 3): string {
-  const rows: string[] = [];
-  for (const t of [...TIERS].reverse()) {
-    const list = q.answers
-      .map((a, idx) => ({ a, idx }))
-      .filter(({ a, idx }) => !a.gem && a.tier === t && idx !== exclude);
-    if (!list.length) continue;
-    const shown = list.slice(0, per).map(({ a }) => esc(a.answer));
-    const more = list.length > per ? `<span class="more">+${list.length - per}</span>` : '';
-    rows.push(`<li>${badge(t, 'sm')}<span class="names">${shown.join(' · ')}${more}</span></li>`);
-  }
-  return `<ul class="samples">${rows.join('')}</ul>`;
+function revealNote(q: Question, g: Guess): string {
+  const a: Answer | null = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
+  if (!a) return g.input.trim() ? 'Not on the list.' : g.timedOut ? 'Time ran out.' : 'No answer.';
+  if (g.grade === 'gem') return a.gem_reason || a.note || 'A champion pick: the answer we hoped someone would find.';
+  return a.note ?? '';
 }
 
-function gemCards(q: Question, hitIdx: number | null): string {
-  return q.answers
-    .map((a, idx) => ({ a, idx }))
-    .filter(({ a }) => a.gem)
-    .map(
-      ({ a, idx }) => `<div class="gem-card ${idx === hitIdx ? 'hit' : ''}">
-        <div class="gem-name"><span class="emo">${GRADE_INFO.gem.emoji}</span>${esc(a.answer)}${idx === hitIdx ? '<span class="you">you!</span>' : ''}</div>
-        ${a.gem_reason ? `<p>${esc(a.gem_reason)}</p>` : a.note ? `<p>${esc(a.note)}</p>` : ''}
-      </div>`,
-    )
-    .join('');
-}
-
-function renderReveal(i: number) {
+function renderReveal(i: number, animate = false) {
   const s = session!;
+  dropStage();
   const q = s.questions[i];
   const g = s.p.guesses[i];
   const a: Answer | null = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
   const info = GRADE_INFO[g.grade];
   const last = i >= s.questions.length - 1;
-  let detail = '';
-  if (!a) detail = g.input.trim() ? 'Not on the list.' : g.timedOut ? 'Time ran out.' : 'No answer.';
-  // a champion's reason already sits on its champion card below
-  else if (g.grade !== 'gem' && a.note) detail = esc(a.note);
-  const total = totalScore(s);
-  const gems = q.answers.filter((x) => x.gem).length;
+  const before = totalScore(s, i);
+  const typed = g.input.trim();
+  const note = revealNote(q, g);
   app.innerHTML = `${header(sessionLabel(s))}
-  <main class="play reveal">
-    ${roundBar(s, i + 1, i + 1, { score: total - g.points, landed: i })}
-    <h2 class="prompt sm">${esc(q.prompt)}</h2>
-    <section class="result g-${g.grade}" aria-live="polite">
-      <div class="result-ans">${g.input.trim() ? `“${esc(g.input.trim())}”` : '<span class="muted">No answer</span>'}${g.timedOut && g.input.trim() ? '<span class="auto">auto-submitted</span>' : ''}</div>
-      ${a && g.fuzzy ? `<div class="read-as">read as <b>${esc(a.answer)}</b></div>` : ''}
-      <div class="stamp"><span class="result-emo emo">${info.emoji}</span><span class="result-tier">${esc(info.name)}</span></div>
-      <div class="result-pts">+<span class="n">${g.points}</span></div>
-      ${detail ? `<p class="detail">${detail}</p>` : ''}
-    </section>
-    ${q.blurb ? `<p class="blurb">${esc(q.blurb)}</p>` : ''}
-    <h3 class="sect">Champion pick${gems > 1 ? 's' : ''}</h3>
-    ${gemCards(q, g.grade === 'gem' ? g.idx : null)}
-    <h3 class="sect">Some other answers</h3>
-    ${samplesByTier(q, g.idx)}
-    <div class="next-bar"><button class="btn primary big wide next">${last ? 'See results' : 'Next prompt'}<span class="kbd" aria-hidden="true">↵</span></button></div>
+  <main class="play reveal g-${g.grade}">
+    <div class="panel">
+      ${roundBar(s, -1, i + 1, { cat: q.category, score: before, landed: i })}
+      <h2 class="prompt sm">${esc(q.prompt)}</h2>
+      <section class="readout" aria-live="polite">
+        <p class="sr-only out-sr"></p>
+        <div class="ro-top">
+          <span class="ro-tier"><span class="emo">${info.emoji}</span>${esc(info.name)}</span>
+          <span class="ro-pts">+${g.points}</span>
+        </div>
+        <div class="ro-ans">${typed ? `“${esc(typed)}”` : '<span class="muted">No answer</span>'}${g.timedOut && typed ? '<span class="tag-sm">auto-submitted</span>' : ''}${g.extra ? '<span class="new-tag">new</span>' : ''}</div>
+        ${a && g.fuzzy ? `<div class="read-as">read as <b>${esc(a.answer)}</b></div>` : ''}
+        ${note ? `<p class="detail">${esc(note)}</p>` : ''}
+      </section>
+      <div class="next-bar"><button class="btn primary big wide next">${last ? 'See results' : 'Next prompt'}<span class="kbd" aria-hidden="true">↵</span></button></div>
+    </div>
+    ${stageHTML()}
   </main>`;
-  const card = app.querySelector<HTMLElement>('.result')!;
-  if (g.grade === 'gem') sparks(card, 18);
-  else if (g.grade === 'deepcut') sparks(card, 10);
-  countUp(card.querySelector<HTMLElement>('.result-pts .n')!, 0, g.points, 520, 400);
-  countUp(app.querySelector<HTMLElement>('.rb-row .pts-n')!, total - g.points, total, 600, 750);
   wireCommon(app);
-  const next = () => (last ? renderResults() : renderAsk());
-  app.querySelector('.next')!.addEventListener('click', next);
+  const main = app.querySelector<HTMLElement>('main')!;
+  const ptsEl = app.querySelector<HTMLElement>('.rb-row .pts-n')!;
+  const stageEl = app.querySelector<HTMLElement>('.stage')!;
+  const nextBtn = app.querySelector<HTMLButtonElement>('.next')!;
+  stage = new Stage(stageEl, {
+    before,
+    segments: segmentsBefore(s, i),
+    mode: 'reveal',
+    grade: g.grade,
+    points: g.points,
+    label: typed || (a?.answer ?? ''),
+    onTick: (n) => {
+      if (ptsEl.textContent !== String(n)) ptsEl.textContent = String(n);
+    },
+    onLand: () => {
+      main.classList.add('landed');
+      app.querySelector('.pip.pend')?.classList.replace('pend', 'land');
+      app.querySelector<HTMLElement>('.out-sr')!.textContent = outcomeText(g);
+      const chip = stageEl.querySelector<HTMLElement>('.chip');
+      if (chip && animate && !reducedMotion()) {
+        if (g.grade === 'gem') sparks(chip, 18);
+        else if (g.grade === 'deepcut') sparks(chip, 10);
+      }
+    },
+  });
+  let leaving = false;
+  const next = () => {
+    if (leaving) return;
+    // first press during the climb just lands it
+    if (stage && !stage.finished) return stage.finish();
+    leaving = true;
+    if (last) renderResults();
+    else renderAsk();
+  };
+  nextBtn.addEventListener('click', next);
+  // a held Enter auto-repeats clicks on a focused button: don't let it skip rounds
+  nextBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.repeat) e.preventDefault();
+  });
   const shownAt = Date.now();
   setKeys((e) => {
-    if (e.key === 'Enter' && Date.now() - shownAt > 400 && !modalRoot.innerHTML) {
-      e.preventDefault();
-      next();
-    }
+    if (e.key !== 'Enter' || e.repeat || modalRoot.innerHTML || Date.now() - shownAt < 400) return;
+    if (e.target instanceof HTMLButtonElement) return; // the button's own click handles it
+    e.preventDefault();
+    next();
   });
   window.scrollTo(0, 0);
+  stage.climb(animate);
+  nextBtn.focus({ preventScroll: true });
 }
 
 // ---------- results ----------
 
-function fullList(q: Question, hitIdx: number | null, n: number, extra?: Answer): string {
+function fullList(q: Question, hitIdx: number | null, extra?: Answer): string {
   const groups = GRADE_ORDER.map((gr) => {
     const add = extra && extra.tier === gr ? `<li class="hit" title="${esc(extra.note ?? '')}">${esc(extra.answer)} <span class="new-tag">new</span></li>` : '';
     const items = add + q.answers
@@ -672,13 +737,76 @@ function fullList(q: Question, hitIdx: number | null, n: number, extra?: Answer)
       .filter(({ a }) => gradeOf(a) === gr)
       .map(({ a, idx }) => `<li class="${idx === hitIdx ? 'hit' : ''}" ${a.note ? `title="${esc(a.note)}"` : ''}>${esc(a.answer)}</li>`)
       .join('');
-    return items ? `<div class="group"><div class="ghead">${badge(gr, 'sm')}<span class="pts">${GRADE_INFO[gr].points}</span></div><ul>${items}</ul></div>` : '';
+    return items ? `<div class="group g-${gr}"><div class="ghead">${badge(gr, 'sm')}<span class="pts">+${GRADE_INFO[gr].points}</span></div><ul>${items}</ul></div>` : '';
   }).join('');
-  return `<div class="full"><p class="small">${n} accepted answers</p>${groups}</div>`;
+  const gems = q.answers
+    .map((a, idx) => ({ a, idx }))
+    .filter(({ a }) => a.gem && (a.gem_reason || a.note))
+    .map(({ a, idx }) => `<li class="${idx === hitIdx ? 'hit' : ''}"><b>${esc(a.answer)}</b>${idx === hitIdx ? '<span class="you">you</span>' : ''}<span>${esc(a.gem_reason || a.note || '')}</span></li>`)
+    .join('');
+  return `<div class="full">
+    ${q.blurb ? `<p class="blurb">${esc(q.blurb)}</p>` : ''}
+    ${gems ? `<ul class="gem-why">${gems}</ul>` : ''}
+    ${groups}
+    <p class="small">${q.answers.length} accepted answers</p>
+  </div>`;
+}
+
+const LINE_PTS: Grade[] = ['plankton', 'schooler', 'rare', 'deepcut', 'gem'];
+
+/** Seven columns on a shared 0-100 scale, plus a cumulative step strip toward 700. */
+function climbChart(s: Session): string {
+  const n = s.questions.length;
+  const lines = LINE_PTS.map(
+    (g) => `<div class="cl-line g-${g}" style="--p:${GRADE_INFO[g].points}%"><span>${GRADE_INFO[g].points}</span></div>`,
+  ).join('');
+  const cols = s.p.guesses
+    .map((g, k) => {
+      const name = GRADE_INFO[g.grade].name;
+      return `<li class="cl-col g-${g.grade}" style="--p:${g.points}%;--i:${k}">
+        <span class="cl-stem"><span class="cl-cap"><span class="emo">${GRADE_INFO[g.grade].emoji}</span></span></span>
+        <span class="cl-pts">${g.points}</span>
+        <span class="sr-only">Round ${k + 1}: ${esc(name)}, ${g.points} points.</span>
+      </li>`;
+    })
+    .join('');
+  const xs = Array.from({ length: n }, (_, k) => `<span>${k + 1}</span>`).join('');
+  // cumulative strip: steps at each round, ending at the total
+  let cum = 0;
+  let d = 'M0 54';
+  const W = 700;
+  s.p.guesses.forEach((g, k) => {
+    const x0 = (k / n) * W;
+    const x1 = ((k + 1) / n) * W;
+    cum += g.points;
+    const y = 54 - (cum / MAX_SCORE) * 50;
+    d += ` L${x0.toFixed(1)} ${y.toFixed(1)} L${x1.toFixed(1)} ${y.toFixed(1)}`;
+  });
+  return `<figure class="climb">
+    <div class="cl-plot">
+      ${lines}
+      <ol class="cl-cols">${cols}</ol>
+    </div>
+    <div class="cl-x" aria-hidden="true">${xs}</div>
+    <div class="cl-cum" aria-hidden="true">
+      <svg viewBox="0 0 ${W} 56" preserveAspectRatio="none"><path class="cum-top" d="M0 4 H${W}"/><path class="cum-area" d="${d} L${W} 54 Z"/><path class="cum-line" d="${d}"/></svg>
+      <span class="cum-l">Season climb</span><span class="cum-r">${cum} / ${MAX_SCORE}</span>
+    </div>
+  </figure>`;
+}
+
+function bandTable(score: number): string {
+  return `<ol class="bands">${BANDS.map((b, j) => {
+    const hi = j === 0 ? MAX_SCORE : BANDS[j - 1].min - 5;
+    const range = b.min === hi ? `${hi}` : `${b.min}–${hi}`;
+    const cur = bandFor(score) === b;
+    return `<li class="${cur ? 'cur' : ''}"><span class="b-range">${range}</span><span class="b-txt"><b>${esc(b.title)}</b> ${esc(b.line)}</span>${cur ? '<span class="you">you</span>' : ''}</li>`;
+  }).join('')}</ol>`;
 }
 
 function renderResults() {
   stopTimer();
+  dropStage();
   const s = session!;
   const score = totalScore(s);
   const band = bandFor(score);
@@ -690,31 +818,44 @@ function renderResults() {
       const a = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
       return `<details class="round g-${g.grade}">
         <summary>
-          <span class="emo">${GRADE_INFO[g.grade].emoji}</span>
+          <span class="rn">${i + 1}</span>
           <span class="rq"><span class="rp">${esc(q.prompt)}</span><span class="ra">${a ? esc(a.answer) : g.input.trim() ? `<s>${esc(g.input.trim())}</s>` : '<span class="muted">no answer</span>'}</span></span>
-          <b>${g.points}</b>
+          <span class="rt">${badge(g.grade, 'sm')}<b>+${g.points}</b></span>
         </summary>
-        ${fullList(q, g.idx, q.answers.length, g.extra)}
+        ${fullList(q, g.idx, g.extra)}
       </details>`;
     })
     .join('');
-  const tiles = s.p.guesses
-    .map((g, k) => `<span class="tile g-${g.grade}" style="--i:${k}" title="${esc(GRADE_INFO[g.grade].name)}"><span class="emo">${GRADE_INFO[g.grade].emoji}</span><b>${g.points}</b></span>`)
-    .join('');
   const when = s.mode === 'unlimited' ? 'Unlimited' : `#${s.p.day} · ${fmtDate(dateForDay(s.p.day))}`;
+  const rank = rankFor(score);
   app.innerHTML = `${header(sessionLabel(s))}
   <main class="results enter">
     <section class="final">
       <div class="final-label">${mark('logo')}Battallion ${esc(when)}</div>
-      <div class="final-score" aria-label="${score} of ${MAX_SCORE}"><span class="num">${score}</span><span class="of">/ ${MAX_SCORE}</span></div>
+      <div class="final-row">
+        <div class="final-score" aria-label="${score} of ${MAX_SCORE} points"><span class="num">${score}</span><span class="of">/ ${MAX_SCORE}</span></div>
+        <div class="final-rank${rank === 1 ? ' top' : ''}"><b>#${rank}</b><span>rating ${ratingFor(score)}</span><span class="muted">simulated ladder</span></div>
+      </div>
       <div class="band">${esc(band.title)}</div>
       <p class="band-line">${esc(band.line)}</p>
-      <div class="tiles" role="img" aria-label="${esc(grades.map((g) => GRADE_INFO[g].name).join(', '))}">${tiles}</div>
-      <button class="btn primary big share">Copy result</button>
+      <div class="share-row">
+        <button class="btn primary big share">Copy result</button>
+        <span class="share-emos" aria-hidden="true">${grades.map((g) => GRADE_INFO[g].emoji).join('')}</span>
+      </div>
       <pre class="share-preview" hidden>${esc(text)}</pre>
     </section>
-    <h3 class="sect">Every answer</h3>
-    <div class="rounds">${rows}</div>
+    <section class="card">
+      <h3 class="sect">Climb log <span>higher = rarer</span></h3>
+      ${climbChart(s)}
+    </section>
+    <section class="card">
+      <h3 class="sect">Standings</h3>
+      ${bandTable(score)}
+    </section>
+    <section class="answers">
+      <h3 class="sect">Every answer <span>tap a round for the full list</span></h3>
+      <div class="rounds">${rows}</div>
+    </section>
     <div class="actions">
       ${s.mode === 'unlimited' ? '<button class="btn primary" data-act="unlimited">Another round</button>' : '<button class="btn" data-act="unlimited">Unlimited</button>'}
       <button class="btn" data-act="archive">Archive</button>
