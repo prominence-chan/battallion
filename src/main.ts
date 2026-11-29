@@ -1,5 +1,4 @@
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/jetbrains-mono/index.css';
+import '@fontsource-variable/inter';
 import './style.css';
 import {
   GRADE_INFO,
@@ -22,8 +21,7 @@ import {
   type Question,
   normalize,
 } from './lib/core.ts';
-import { Stage, rankFor, ratingFor, stageHTML } from './ladder.ts';
-import { tierIcon } from './icons.ts';
+import { World, rankFor, ratingFor } from './world.ts';
 import {
   computeStats,
   loadHistory,
@@ -47,6 +45,9 @@ interface Session {
 
 const app = document.getElementById('app')!;
 const modalRoot = document.getElementById('modal-root')!;
+const world = new World();
+document.body.prepend(world.root);
+
 let pool: Question[] = [];
 let byId = new Map<string, Question>();
 /** sets for days that already went out, frozen so growing the pool doesn't reshuffle them */
@@ -54,7 +55,6 @@ let frozenDays: Record<string, string[]> = {};
 let session: Session | null = null;
 let timer: number | null = null;
 let keyHandler: ((e: KeyboardEvent) => void) | null = null;
-let stage: Stage | null = null;
 
 const CATEGORY_LABELS: Record<string, string> = {
   cross: 'Cross-competition',
@@ -71,11 +71,12 @@ const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 const GRADE_ORDER: Grade[] = ['gem', 'deepcut', 'rare', 'schooler', 'tooclever', 'plankton'];
+const ALL_GRADES: Grade[] = ['gem', 'deepcut', 'rare', 'schooler', 'tooclever', 'plankton', 'miss'];
 
-function badge(g: Grade, extra = ''): string {
-  const i = GRADE_INFO[g];
-  return `<span class="badge g-${g} ${extra}">${tierIcon(g)}${esc(i.name)}</span>`;
-}
+/** tier name as coloured text: the only tier marker in the UI */
+const tierName = (g: Grade, cls = '') => `<span class="tn g-${g} ${cls}">${esc(GRADE_INFO[g].name)}</span>`;
+/** a row of small dots, one per round, coloured by tier */
+const dots = (grades: Grade[]) => `<span class="dots" aria-hidden="true">${grades.map((g) => `<i class="g-${g}"></i>`).join('')}</span>`;
 
 function fmtDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number);
@@ -98,14 +99,8 @@ function stopTimer() {
   timer = null;
 }
 
-function dropStage() {
-  stage?.destroy();
-  stage = null;
-}
-
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Count a number up in place (the user asked for it; reduced motion shows the final value at once). */
 function countUp(el: HTMLElement, from: number, to: number, ms: number, delay = 0) {
   el.textContent = String(reducedMotion() ? to : from);
   if (reducedMotion() || from === to) return;
@@ -119,23 +114,6 @@ function countUp(el: HTMLElement, from: number, to: number, ms: number, delay = 
   requestAnimationFrame(step);
 }
 
-/** A burst of square "sparks" from the tier stamp: champion and finalist reveals only. */
-function sparks(host: HTMLElement, n: number) {
-  if (reducedMotion()) return;
-  for (let k = 0; k < n; k++) {
-    const sp = document.createElement('i');
-    sp.className = 'spark';
-    sp.setAttribute('aria-hidden', 'true');
-    const ang = (k / n) * Math.PI * 2 + Math.random() * 0.4;
-    const dist = 90 + Math.random() * 90;
-    sp.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
-    sp.style.setProperty('--dy', `${Math.sin(ang) * dist * 0.7}px`);
-    sp.style.setProperty('--r', `${Math.round(Math.random() * 360)}deg`);
-    sp.style.animationDelay = `${0.3 + Math.random() * 0.08}s`;
-    host.appendChild(sp);
-  }
-}
-
 function toast(msg: string) {
   const t = document.createElement('div');
   t.className = 'toast';
@@ -145,61 +123,33 @@ function toast(msg: string) {
   setTimeout(() => t.remove(), 2100);
 }
 
-// The mark: a bot head whose eyes are the two teams, red and blue.
-function mark(cls: string): string {
-  return `<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true">
-    <path d="M60 32V15" stroke="var(--paper)" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="60" cy="12" r="7" fill="var(--gold)"/>
-    <rect x="6" y="52" width="12" height="24" rx="5" fill="var(--paper-edge)"/>
-    <rect x="102" y="52" width="12" height="24" rx="5" fill="var(--paper-edge)"/>
-    <rect x="16" y="30" width="88" height="68" rx="22" fill="var(--paper)"/>
-    <rect x="26" y="44" width="68" height="30" rx="15" fill="var(--ink)"/>
-    <g class="eyes"><rect x="38" y="52" width="14" height="14" rx="4" fill="var(--red)"/><rect x="68" y="52" width="14" height="14" rx="4" fill="var(--blue)"/></g>
-    <rect x="44" y="82" width="8" height="6" rx="2" fill="var(--paper-edge)"/><rect x="56" y="82" width="8" height="6" rx="2" fill="var(--paper-edge)"/><rect x="68" y="82" width="8" height="6" rx="2" fill="var(--paper-edge)"/>
-  </svg>`;
-}
-
-function header(sub = ''): string {
-  return `<header class="top">
-    <button class="brand" data-act="home" aria-label="Battallion home">
-      ${mark('logo')}
-      <span class="wm">BATTALLION</span>
-    </button>
-    <span class="sub">${sub}</span>
-    <nav>
-      <button class="icon" data-act="help" aria-label="How to play" title="How to play">?</button>
-      <button class="icon" data-act="archive" aria-label="Archive" title="Archive">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 10h18M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      </button>
-      <button class="icon" data-act="stats" aria-label="Stats" title="Stats">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V4M19 20v-5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-      </button>
-    </nav>
-  </header>`;
-}
+const ICON_MENU = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const ICON_CLOSE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 
 function wireCommon(root: ParentNode = document) {
   root.querySelectorAll<HTMLElement>('[data-act]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const act = el.dataset.act!;
-      if (act === 'home') goHome();
-      else if (act === 'help') openHelp();
-      else if (act === 'stats') openStats();
-      else if (act === 'archive') openArchive();
-      else if (act === 'unlimited') startUnlimited();
-      else if (act === 'daily') startDay(todayNumber(), 'daily');
-    });
+    el.addEventListener('click', () => act(el.dataset.act!));
   });
+}
+
+function act(a: string) {
+  if (a === 'home') goHome();
+  else if (a === 'help') openHelp();
+  else if (a === 'stats') openStats();
+  else if (a === 'archive') openArchive();
+  else if (a === 'unlimited') startUnlimited();
+  else if (a === 'daily') startDay(todayNumber(), 'daily');
+  else if (a === 'menu') openMenu();
 }
 
 // ---------- modals ----------
 
-function openModal(title: string, body: string, onClose?: () => void) {
+function openModal(title: string, body: string, onClose?: () => void, cls = '') {
   const opener = document.activeElement as HTMLElement | null;
   app.inert = true; // keep keyboard focus inside the dialog
   modalRoot.innerHTML = `<div class="modal-back" data-close>
-    <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}">
-      <div class="modal-head"><h2>${esc(title)}</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+    <div class="modal ${cls}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+      <div class="modal-head"><h2>${esc(title)}</h2><button class="icon-btn" data-close aria-label="Close">${ICON_CLOSE}</button></div>
       <div class="modal-body">${body}</div>
     </div></div>`;
   const close = () => {
@@ -216,7 +166,7 @@ function openModal(title: string, body: string, onClose?: () => void) {
   document.addEventListener('keydown', esc_);
   modalRoot.querySelectorAll<HTMLElement>('[data-close]').forEach((el) =>
     el.addEventListener('click', (e) => {
-      if (e.target === el) close();
+      if (e.target === el || el.classList.contains('icon-btn')) close();
     }),
   );
   modalRoot.querySelector('.modal-body')?.querySelectorAll<HTMLElement>('[data-day]').forEach((el) =>
@@ -227,25 +177,45 @@ function openModal(title: string, body: string, onClose?: () => void) {
     }),
   );
   modalRoot.querySelectorAll<HTMLElement>('[data-modal-close]').forEach((el) => el.addEventListener('click', close));
-  modalRoot.querySelector<HTMLElement>('.modal-head .icon')?.focus();
+  modalRoot.querySelector('.modal-body')?.querySelectorAll<HTMLElement>('[data-go]').forEach((el) =>
+    el.addEventListener('click', () => {
+      close();
+      act(el.dataset.go!);
+    }),
+  );
+  modalRoot.querySelector<HTMLElement>('.modal-head .icon-btn')?.focus();
   return close;
 }
 
-const ALL_GRADES: Grade[] = ['gem', 'deepcut', 'rare', 'schooler', 'tooclever', 'plankton', 'miss'];
+function openMenu() {
+  const inGame = session && session.p.guesses.length < session.questions.length;
+  openModal(
+    'Menu',
+    `<nav class="menu">
+      <button data-go="home">Home${inGame ? '<span>your progress is saved</span>' : ''}</button>
+      <button data-go="help">How to play</button>
+      <button data-go="stats">Stats</button>
+      <button data-go="archive">Archive</button>
+      <button data-go="unlimited">Unlimited</button>
+    </nav>`,
+    undefined,
+    'narrow',
+  );
+}
 
 function openHelp() {
   const rows = ALL_GRADES.map(
-    (g) => `<li class="g-${g}">${badge(g)}<span class="pts">${GRADE_INFO[g].points}</span><span class="d">${esc(GRADE_INFO[g].desc)}</span></li>`,
+    (g) => `<li><span class="tl-name">${tierName(g)}</span><span class="tl-pts">${GRADE_INFO[g].points} pts</span><span class="tl-d">${esc(GRADE_INFO[g].desc)}</span></li>`,
   ).join('');
   openModal(
     'How to play',
     `<ol class="rules">
-      <li><span><b>${ROUNDS} prompts a day,</b> each about the world of Battlecode. Type one answer.</span></li>
-      <li><span><b>${ROUND_SECONDS} seconds each.</b> Not on the list? Keep trying until one lands or the clock runs out. Close spellings get autocorrected: hit Enter again to lock it in.</span></li>
-      <li><span><b>Rarer scores more.</b> The obvious answer is worth little. Go for the deep cut.</span></li>
+      <li><b>${ROUNDS} prompts a day,</b> each about the world of Battlecode. Type one answer.</li>
+      <li><b>${ROUND_SECONDS} seconds each.</b> Not on the list? Keep trying until one lands or the clock runs out. Close spellings get autocorrected: press Enter again to lock it in.</li>
+      <li><b>Rarer scores more.</b> Every point climbs you up a simulated ladder. A perfect day ends at #1.</li>
     </ol>
     <h3>Tiers</h3>
-    <ul class="tiers">${rows}</ul>
+    <ul class="tier-list">${rows}</ul>
     <p class="small">Max score ${MAX_SCORE}. A new set unlocks at midnight New York time.</p>
     <h3>FAQ</h3>
     <dl class="faq">
@@ -254,15 +224,17 @@ function openHelp() {
       <dt>What's a Loophole?</dt>
       <dd>A clever answer that technically gets around the question: correct on a technicality. It scores a little, and most prompts don't have one.</dd>
       <dt>My answer is right but not on the list?</dt>
-      <dd>Guesses that don't match get sent to an AI judge. Very occasionally, if it's sure the answer is correct, it accepts it as <b>new</b> and grades how obscure it is.</dd>
+      <dd>Guesses that don't match get sent to an AI judge. Very occasionally, if it's sure the answer is correct, it accepts it as new and grades how obscure it is.</dd>
       <dt>Who decides the tiers?</dt>
       <dd>Tiers are hand-graded guesses at how many Battlecode players would think of each answer. Champion picks are chosen for being satisfying to land.</dd>
       <dt>Can I replay?</dt>
-      <dd>The daily set is locked once you start: refreshing won't reroll it. Use <b>Archive</b> for past days or <b>Unlimited</b> for random practice rounds.</dd>
+      <dd>The daily set is locked once you start: refreshing won't reroll it. Use Archive for past days or Unlimited for random practice rounds.</dd>
+      <dt>Who's on the ladder?</dt>
+      <dd>Nobody real. The leaderboard behind the game is simulated: your score maps to a rank between #1001 and #1.</dd>
       <dt>Is my data sent anywhere?</dt>
       <dd>Progress and stats live in your browser's local storage. Guesses that aren't close to a listed answer are sent to the judge to check.</dd>
     </dl>
-    <button class="btn primary big wide" data-modal-close>Got it</button>`,
+    <button class="btn primary wide" data-modal-close>Got it</button>`,
     markHelpSeen,
   );
 }
@@ -272,15 +244,10 @@ function openStats() {
   const max = Math.max(1, ...Object.values(s.gradeCounts));
   const dist = ALL_GRADES.map((g) => {
     const n = s.gradeCounts[g] ?? 0;
-    return `<div class="dist-row g-${g}">${tierIcon(g)}<span class="dist-name">${esc(GRADE_INFO[g].name)}</span><span class="dist-bar"><i style="width:${(n / max) * 100}%"></i></span><span class="dist-n">${n}</span></div>`;
+    return `<li>${tierName(g)}<span class="bar g-${g}"><i style="width:${(n / max) * 100}%"></i></span><span class="n">${n}</span></li>`;
   }).join('');
   const recent = s.recent.length
-    ? s.recent
-        .map(
-          (e) =>
-            `<li><span>#${e.day}</span><span class="emos">${e.grades.map((g) => GRADE_INFO[g].emoji).join('')}</span><b>${e.score}</b></li>`,
-        )
-        .join('')
+    ? s.recent.map((e) => `<li><span class="d">#${e.day}</span>${dots(e.grades)}<b>${e.score}</b></li>`).join('')
     : '<li class="muted">No games yet.</li>';
   openModal(
     'Stats',
@@ -291,9 +258,9 @@ function openStats() {
       <div><b>${s.streak}</b><span>Streak</span></div>
       <div><b>${s.maxStreak}</b><span>Max streak</span></div>
     </div>
-    <h3>Answers by tier</h3><div class="dist">${dist}</div>
+    <h3>Answers by tier</h3><ul class="dist">${dist}</ul>
     <h3>Recent</h3><ul class="recent">${recent}</ul>
-    <p class="small">Streaks count daily sets finished from the Play button. Archive and Unlimited games don't count toward streaks.</p>`,
+    <p class="small">Streaks count daily sets finished from the Play button. Archive and Unlimited games don't count.</p>`,
   );
 }
 
@@ -305,11 +272,11 @@ function openArchive() {
     const e = h[d];
     const prog = e ? null : loadProgress(d);
     const status = e
-      ? `<span class="emos">${e.grades.map((g) => GRADE_INFO[g].emoji).join('')}</span><b>${e.score}</b>`
+      ? `${dots(e.grades)}<b>${e.score}</b>`
       : prog && prog.guesses.length
         ? `<span class="muted">${prog.guesses.length}/${ROUNDS} played</span>`
         : `<span class="muted">${d === today ? 'Today' : 'Unplayed'}</span>`;
-    items += `<li class="${d === today ? 'today' : ''}"><button data-day="${d}"><span class="dnum">#${d}</span><span class="ddate">${fmtDate(dateForDay(d))}</span>${status}</button></li>`;
+    items += `<li><button data-day="${d}"><span class="dnum">#${d}</span><span class="ddate">${fmtDate(dateForDay(d))}</span>${status}</button></li>`;
   }
   openModal('Archive', `<ul class="archive">${items}</ul>`);
 }
@@ -318,46 +285,35 @@ function openArchive() {
 
 function goHome() {
   stopTimer();
-  dropStage();
   setKeys(null);
   session = null;
   const today = todayNumber();
   const prog = loadProgress(today);
   const done = prog && prog.guesses.length >= prog.ids.length;
-  const label = done ? 'See today’s results' : prog && (prog.guesses.length || prog.startedAt) ? `Resume (${prog.guesses.length}/${ROUNDS})` : `Play #${Math.max(today, 1)}`;
+  const label = done
+    ? 'See today’s results'
+    : prog && (prog.guesses.length || prog.startedAt)
+      ? `Resume · ${prog.guesses.length}/${ROUNDS}`
+      : `Play #${Math.max(today, 1)}`;
   const s = computeStats(today);
-  const hist = loadHistory()[today];
-  // the demo chip climbs with an ease-out-quad; each rung lights as it passes
-  const DUR = 2.2;
-  const DELAY = 0.7;
-  const rungs = (['plankton', 'schooler', 'rare', 'deepcut', 'gem'] as Grade[])
-    .map((g) => {
-      const pts = GRADE_INFO[g].points;
-      const at = DELAY + DUR * (1 - Math.sqrt(1 - pts / 100));
-      return `<li class="rung g-${g}" style="--p:${pts}%;--d:${at.toFixed(2)}s"><span class="r-name">${tierIcon(g)}${esc(GRADE_INFO[g].name)}</span><b>+${pts}</b></li>`;
-    })
-    .join('');
-  app.innerHTML = `${header()}
-  <main class="home enter">
+  const score = prog ? prog.guesses.reduce((t, g) => t + g.points, 0) : 0;
+  world.setMode('home');
+  world.setScore(score);
+  world.setAnswer('');
+  world.setLines(done ? null : score);
+  app.innerHTML = `<main class="screen home enter">
     <section class="hero">
-      ${mark('robot')}
-      <h1>BATTALLION</h1>
-      <p class="tag">Seven Battlecode prompts a day. Name the answer <em>nobody else</em> would, and climb the ladder.</p>
-      <p class="day"><b>#${today}</b><i></i><span>${fmtDate(dateForDay(today))}</span>${s.streak ? `<i></i><span class="streak">🔥 ${s.streak} day streak</span>` : ''}${hist ? `<i></i><span>${hist.score} pts</span>` : ''}</p>
-      <div class="actions">
-        <button class="btn primary big" data-act="daily">${label}<span class="kbd" aria-hidden="true">↵</span></button>
-        <button class="btn" data-act="unlimited">Unlimited</button>
-        <button class="btn" data-act="archive">Archive</button>
-      </div>
+      <p class="eyebrow"><span>#${today}</span><span>${fmtDate(dateForDay(today))}</span>${s.streak ? `<span>${s.streak}-day streak</span>` : ''}</p>
+      <h1 class="wordmark">Battallion</h1>
+      <p class="tag">Seven Battlecode prompts a day. The rarer your answer, the higher you climb.</p>
+      <button class="btn primary big" data-act="daily">${label}</button>
+      <nav class="links">
+        <button data-act="unlimited">Unlimited</button>
+        <button data-act="archive">Archive</button>
+        <button data-act="stats">Stats</button>
+        <button data-act="help">How to play</button>
+      </nav>
     </section>
-    <figure class="demo" aria-label="Rarer answers climb higher: ${(['plankton', 'schooler', 'rare', 'deepcut', 'gem'] as Grade[]).map((g) => `${GRADE_INFO[g].name} ${GRADE_INFO[g].points}`).join(', ')}">
-      <div class="demo-head"><span>The ladder</span><span>${ROUNDS} × ${ROUND_SECONDS}s</span></div>
-      <div class="demo-track" aria-hidden="true">
-        <ol>${rungs}</ol>
-        <div class="demo-chip" style="--dur:${DUR}s;--delay:${DELAY}s"><span>“your answer”</span></div>
-      </div>
-      <figcaption>Rarer answer, higher climb. A perfect day reaches <b>#1</b>. <button class="link" data-act="help">How to play</button></figcaption>
-    </figure>
   </main>`;
   wireCommon(app);
   setKeys((e) => {
@@ -390,12 +346,14 @@ function startDay(day: number, mode: Mode) {
     saveProgress(p);
   }
   session = makeSession(mode, qs as Question[], p);
+  world.setScore(totalScore(session));
   resume();
 }
 
 function startUnlimited() {
   const qs = randomQuestions(pool);
   session = makeSession('unlimited', qs, { day: 0, ids: qs.map((q) => q.id), guesses: [], startedAt: null, live: false });
+  world.setScore(0);
   resume();
 }
 
@@ -411,33 +369,32 @@ function sessionLabel(s: Session): string {
   return s.mode === 'unlimited' ? 'Unlimited' : `#${s.p.day}`;
 }
 
-/** Round counter, category, score and the seven round pips. `landed` marks a pip that just got its tier. */
-function roundBar(s: Session, current: number, round: number, opts: { cat?: string; score?: number; landed?: number } = {}): string {
-  let pips = '';
-  for (let i = 0; i < s.questions.length; i++) {
-    const g = s.p.guesses[i];
-    pips += g
-      ? `<span class="pip g-${g.grade} ${i === opts.landed ? 'pend' : ''}" title="${esc(GRADE_INFO[g.grade].name)}"></span>`
-      : `<span class="pip ${i === current ? 'cur' : ''}"></span>`;
-  }
-  return `<div class="roundbar">
-    <div class="rb-row"><span>Round ${round}/${s.questions.length}</span>${opts.cat ? `<span class="cat">${esc(catLabel(opts.cat))}</span>` : ''}<span class="score"><span class="pts-n">${opts.score ?? totalScore(s)}</span><span class="of">/${MAX_SCORE}</span></span></div>
-    <div class="pips" role="img" aria-label="${s.p.guesses.length} of ${s.questions.length} rounds played">${pips}</div>
-  </div>`;
-}
-
 function totalScore(s: Session, upTo = s.p.guesses.length) {
   return s.p.guesses.slice(0, upTo).reduce((t, g) => t + g.points, 0);
 }
 
-function segmentsBefore(s: Session, i: number) {
-  return s.p.guesses.slice(0, i).map((g) => ({ grade: g.grade, points: g.points }));
+/** Slim top HUD: menu, rank, round pips, score. `pending` is a round whose pip waits for its landing. */
+function hud(s: Session, round: number, score: number, pending = -1): string {
+  let pips = '';
+  for (let i = 0; i < s.questions.length; i++) {
+    const g = s.p.guesses[i];
+    pips += g && i !== pending ? `<i class="g-${g.grade}"></i>` : `<i class="${i === round ? 'cur' : ''}"></i>`;
+  }
+  return `<header class="hud">
+    <button class="icon-btn" data-act="menu" aria-label="Menu">${ICON_MENU}</button>
+    <div class="hud-stat"><span class="k">Rank</span><b class="h-rank">#${rankFor(score)}</b></div>
+    <div class="hud-mid"><div class="pips" role="img" aria-label="Round ${round + 1} of ${s.questions.length}">${pips}</div><span class="k">${s.mode === 'unlimited' ? 'Unlimited · ' : ''}${round + 1} / ${s.questions.length}</span></div>
+    <div class="hud-stat right"><span class="k">Points</span><b class="h-score">${score}</b></div>
+  </header>`;
 }
 
-/** Answer quality as a plain sentence for screen readers. */
-function outcomeText(g: Guess): string {
-  const info = GRADE_INFO[g.grade];
-  return g.grade === 'miss' ? `${info.name}. No points.` : `${info.name}. Plus ${g.points} points.`;
+function paintHud(score: number, rank = rankFor(score)) {
+  const r = app.querySelector<HTMLElement>('.h-rank');
+  const sc = app.querySelector<HTMLElement>('.h-score');
+  const rs = `#${rank}`;
+  const ss = String(Math.round(score));
+  if (r && r.textContent !== rs) r.textContent = rs;
+  if (sc && sc.textContent !== ss) sc.textContent = ss;
 }
 
 // ---------- judge ----------
@@ -477,6 +434,8 @@ async function judgeGuess(qid: string, guess: string): Promise<Verdict> {
 
 // ---------- ask ----------
 
+const RING = 2 * Math.PI * 19;
+
 function renderAsk() {
   const s = session!;
   const i = s.p.guesses.length;
@@ -486,45 +445,42 @@ function renderAsk() {
     persist();
   }
   let deadline = s.p.startedAt + ROUND_SECONDS * 1000;
-  dropStage();
   const before = totalScore(s);
-  app.innerHTML = `${header(sessionLabel(s))}
-  <main class="play ask">
-    <div class="panel">
-      ${roundBar(s, i, i + 1, { cat: q.category })}
-      <h2 class="prompt${q.prompt.length > 64 ? ' long' : ''}${q.prompt.length > 110 ? ' xlong' : ''}">${esc(q.prompt)}</h2>
-      <div class="clock" aria-hidden="true">
-        <div class="clock-top"><span class="clock-label">Bytecode budget</span><span class="sec">${ROUND_SECONDS}</span></div>
-        <div class="bar"><i></i></div>
-      </div>
+  world.setMode('play');
+  world.setAnswer('');
+  world.setLines(before);
+  const size = q.prompt.length > 110 ? ' xlong' : q.prompt.length > 64 ? ' long' : '';
+  app.innerHTML = `<main class="screen play ask">
+    ${hud(s, i, before)}
+    <section class="card prompt-card enter-card">
+      ${q.category ? `<p class="meta">${esc(catLabel(q.category))}</p>` : ''}
+      <h1 class="prompt${size}">${esc(q.prompt)}</h1>
+      ${i === 0 ? '<p class="hint">Rarer answers climb higher.</p>' : ''}
+    </section>
+    <div class="fill"></div>
+    <footer class="dock">
+      <div class="feedback" aria-live="polite"><p class="fix"></p><p class="tried"></p></div>
       <form class="answer" autocomplete="off">
+        <div class="timer" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="19"/><circle class="arc" cx="22" cy="22" r="19" stroke-dasharray="${RING.toFixed(2)}"/></svg>
+          <span class="sec">${ROUND_SECONDS}</span>
+        </div>
         <input name="a" type="text" maxlength="80" placeholder="Type one answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Your answer" />
-        <button class="btn primary" type="submit">Lock in</button>
+        <button class="btn primary submit" type="submit">Submit</button>
       </form>
-      <p class="fix" aria-live="polite"></p>
-      <p class="tried" aria-live="polite"></p>
-    </div>
-    ${stageHTML()}
+    </footer>
   </main>`;
-  stage = new Stage(app.querySelector<HTMLElement>('.stage')!, {
-    before,
-    segments: segmentsBefore(s, i),
-    mode: 'ask',
-    panFrom: i > 0 ? totalScore(s, i - 1) : undefined,
-  });
-  requestAnimationFrame(() => stage?.pan());
   wireCommon(app);
   setKeys(null);
   const input = app.querySelector<HTMLInputElement>('input')!;
-  const bar = app.querySelector<HTMLElement>('.bar i')!;
+  const arc = app.querySelector<SVGCircleElement>('.timer .arc')!;
   const sec = app.querySelector<HTMLElement>('.sec')!;
-  const clock = app.querySelector<HTMLElement>('.clock')!;
-  input.focus();
+  const clock = app.querySelector<HTMLElement>('.timer')!;
+  input.focus({ preventScroll: true });
   const tried = app.querySelector<HTMLElement>('.tried')!;
   const fix = app.querySelector<HTMLElement>('.fix')!;
   const btn = app.querySelector<HTMLButtonElement>('form button')!;
   const form = app.querySelector<HTMLFormElement>('form')!;
-  const clockLabel = app.querySelector<HTMLElement>('.clock-label')!;
   const misses: string[] = [];
   let submitted = false;
   let checking = false;
@@ -541,26 +497,34 @@ function renderAsk() {
   const autocorrect = (typed: string, idx: number | Answer) => {
     const to = typeof idx === 'number' ? q.answers[idx].answer : idx.answer;
     pendingNew = typeof idx === 'number' ? null : { typed, a: idx };
-    const tag = pendingNew ? '<span class="new-tag">new</span>' : '';
-    fix.innerHTML = `<span class="fix-pill"><span class="from">${esc(typed)}</span><span class="arrow">→</span><b>${esc(to)}</b>${tag}<span class="kbd" aria-hidden="true">↵</span></span>`;
+    fix.innerHTML = `Did you mean <b>${esc(to)}</b>?${pendingNew ? ' <span class="new">New answer, accepted by the judge.</span>' : ''} <span class="k">Enter to lock it in</span>`;
     input.value = to;
+    syncFilled();
     input.focus();
     input.select();
   };
-  const miss = (t: string, note = '') => {
+  const miss = (t: string) => {
     if (!misses.some((x) => x.toLowerCase() === t.toLowerCase())) misses.push(t);
-    const newest = misses.findIndex((x) => x.toLowerCase() === t.toLowerCase());
-    tried.innerHTML = `<span class="tl">Not on the list</span>${misses.map((x, k) => `<s class="${k === newest ? 'new' : ''}">${esc(x)}</s>`).join('')}${note ? `<span class="note">(${esc(note)})</span>` : ''}`;
+    tried.innerHTML = `Not on the list: ${misses.map((x) => `<s>${esc(x)}</s>`).join(', ')}`;
     fix.textContent = '';
     input.value = '';
+    syncFilled();
     shake();
+    input.focus();
+  };
+  // the judge couldn't be reached: that's not a wrong answer, so don't strike it
+  const unchecked = (t: string, note: string) => {
+    fix.innerHTML = `Couldn’t check <b>${esc(t)}</b> (${esc(note)}). Try another answer.`;
+    input.value = '';
+    syncFilled();
     input.focus();
   };
   const lock = (text: string, timedOut: boolean) => {
     submitted = true;
     stopTimer();
     const extra = pendingNew && normalize(text) === normalize(pendingNew.a.answer) ? pendingNew : null;
-    grade(text, timedOut, extra ?? undefined);
+    const from = input.getBoundingClientRect();
+    grade(text, timedOut, extra ?? undefined, from);
   };
   const submit = async (timedOut: boolean) => {
     if (submitted || checking) return;
@@ -575,10 +539,9 @@ function renderAsk() {
     checking = true;
     const pausedAt = Date.now();
     input.disabled = btn.disabled = true;
-    btn.textContent = 'Checking…';
-    fix.textContent = '';
+    btn.textContent = 'Checking';
+    fix.innerHTML = '<span class="k">Checking with the judge · clock paused</span>';
     clock.classList.add('paused');
-    clockLabel.textContent = 'Paused · judge checking';
     const v = await judgeGuess(q.id, t);
     const paused = Date.now() - pausedAt;
     deadline += paused;
@@ -586,32 +549,29 @@ function renderAsk() {
     persist();
     checking = false;
     input.disabled = btn.disabled = false;
-    btn.textContent = 'Lock in';
+    btn.textContent = 'Submit';
+    fix.textContent = '';
     clock.classList.remove('paused');
-    clockLabel.textContent = 'Bytecode budget';
     if (v.idx !== null) autocorrect(t, v.idx);
     else if (v.extra) autocorrect(t, v.extra);
-    else miss(t, v.note);
+    else if (v.note) unchecked(t, v.note);
+    else miss(t);
   };
+  const syncFilled = () => form.classList.toggle('filled', input.value.trim().length > 0);
+  input.addEventListener('input', syncFilled);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!input.value.trim()) return shake();
     void submit(false);
   });
   const tick = () => {
-    if (checking) return; // the clock is paused: don't drain the bar
+    if (checking) return; // the clock is paused: don't drain the ring
     const left = Math.max(0, deadline - Date.now());
     const frac = left / (ROUND_SECONDS * 1000);
-    bar.style.transform = `scaleX(${frac})`;
+    arc.style.strokeDashoffset = String(RING * (1 - frac));
     const secs = String(Math.ceil(left / 1000));
-    clock.classList.toggle('warn', frac < 0.4);
-    clock.classList.toggle('crit', frac < 0.2);
-    if (sec.textContent !== secs) {
-      sec.textContent = secs;
-      sec.classList.remove('tick');
-      void sec.offsetWidth;
-      sec.classList.add('tick');
-    }
+    clock.classList.toggle('crit', left <= 5000);
+    if (sec.textContent !== secs) sec.textContent = secs;
     if (left <= 0 && !checking) void submit(true);
   };
   stopTimer();
@@ -619,7 +579,7 @@ function renderAsk() {
   if (!submitted) timer = window.setInterval(tick, 100);
 }
 
-function grade(input: string, timedOut: boolean, extra?: { typed: string; a: Answer }) {
+function grade(input: string, timedOut: boolean, extra?: { typed: string; a: Answer }, from?: DOMRect) {
   const s = session!;
   const i = s.p.guesses.length;
   const q = s.questions[i];
@@ -641,21 +601,10 @@ function grade(input: string, timedOut: boolean, extra?: { typed: string; a: Ans
   if (s.p.guesses.length >= s.questions.length && s.mode !== 'unlimited') {
     recordResult({ day: s.p.day, score: totalScore(s), grades: s.p.guesses.map((x) => x.grade), live: s.p.live });
   }
-  renderReveal(i, true);
+  renderReveal(i, true, from);
 }
 
 // ---------- reveal ----------
-
-/** One short line per tier on the reveal. The answer's own note waits for the results screen. */
-const TIER_LINE: Record<Grade, string> = {
-  gem: 'The pick we hoped someone would find.',
-  deepcut: 'Deep cut. You read the postmortems.',
-  rare: 'Genuinely uncommon. Nice pull.',
-  schooler: 'Solid. Plenty of players get there.',
-  tooclever: 'Correct on a technicality.',
-  plankton: 'The first thing the whole ladder says.',
-  miss: 'Bytecode exceeded. Nothing scored.',
-};
 
 function answerNote(q: Question, g: Guess): string {
   const a: Answer | null = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
@@ -664,76 +613,105 @@ function answerNote(q: Question, g: Guess): string {
   return a.note ?? '';
 }
 
-function renderReveal(i: number, animate = false) {
+/** Your answer text flies from the input into your row on the ladder. */
+function launch(from: DOMRect | undefined, text: string): boolean {
+  if (!from || !text || reducedMotion()) return false;
+  const to = world.answerRect();
+  const f = document.createElement('div');
+  f.className = 'launch';
+  f.textContent = `“${text}”`;
+  f.style.left = `${from.left + 16}px`;
+  f.style.top = `${from.top + from.height / 2 - 11}px`;
+  document.body.appendChild(f);
+  const dx = to.left - (from.left + 16);
+  const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+  world.root.classList.add('ans-hidden');
+  const a = f.animate(
+    [
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx * 0.4}px, ${dy * 0.55 - 30}px) scale(0.95)`, opacity: 1, offset: 0.5 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.82)`, opacity: 1 },
+    ],
+    { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' },
+  );
+  a.onfinish = () => {
+    world.root.classList.remove('ans-hidden');
+    f.remove();
+  };
+  return true;
+}
+
+function renderReveal(i: number, animate = false, from?: DOMRect) {
   const s = session!;
-  dropStage();
   const q = s.questions[i];
   const g = s.p.guesses[i];
   const a: Answer | null = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
   const info = GRADE_INFO[g.grade];
   const last = i >= s.questions.length - 1;
   const before = totalScore(s, i);
-  const typed = g.input.trim();
   const after = before + g.points;
-  const r0 = rankFor(before);
-  const r1 = rankFor(after);
-  const up = r0 - r1;
-  const why = g.grade === 'miss' ? (typed ? 'Not on the list.' : g.timedOut ? 'Time ran out.' : 'No answer.') : TIER_LINE[g.grade];
-  app.innerHTML = `${header(sessionLabel(s))}
-  <main class="play reveal g-${g.grade}">
-    <div class="panel">
-      ${roundBar(s, -1, i + 1, { cat: q.category, score: before, landed: i })}
-      <h2 class="prompt sm">${esc(q.prompt)}</h2>
-      <section class="readout" aria-live="polite">
-        <p class="sr-only out-sr"></p>
-        <div class="ro-top">
-          <span class="ro-tier">${tierIcon(g.grade)}${esc(info.name)}</span>
-          <span class="ro-pts">+${g.points}</span>
-        </div>
-        <div class="ro-ans">${typed ? `${g.grade === 'miss' ? '<span class="ro-k">Last guess</span>' : ''}“${esc(typed)}”` : '<span class="muted">No answer</span>'}${g.timedOut && typed ? '<span class="tag-sm">auto-submitted</span>' : ''}${g.extra ? '<span class="new-tag">new</span>' : ''}</div>
-        ${a && g.fuzzy ? `<div class="read-as">read as <b>${esc(a.answer)}</b></div>` : ''}
-        <p class="detail">${esc(why)}</p>
-        <p class="ro-rank${r1 === 1 ? ' top' : ''}">${up > 0 ? `<span class="rr-from">#${r0}</span><span class="rr-arrow" aria-hidden="true">→</span><b>#${r1}</b><span class="rr-up">▲ ${up} place${up === 1 ? '' : 's'}</span>` : `<span class="rr-hold">Rank held at</span><b>#${r1}</b>`}<span class="rr-to">${r1 === 1 ? 'top of the ladder' : last ? 'final rank' : `${MAX_SCORE - after} pts to #1`}</span></p>
-      </section>
-      <div class="next-bar"><button class="btn primary big wide next"${animate ? ' data-skip' : ''}><span class="next-l">${animate ? 'Skip climb' : last ? 'See results' : 'Next prompt'}</span><span class="kbd" aria-hidden="true">↵</span></button></div>
-    </div>
-    ${stageHTML()}
+  const typed = g.input.trim();
+  const shown = typed || (a?.answer ?? '');
+  const why =
+    g.grade === 'miss'
+      ? typed
+        ? g.timedOut
+          ? 'Time ran out. Not on the list.'
+          : 'Not on the list.'
+        : 'Time ran out.'
+      : g.extra
+        ? 'New answer, accepted by the judge.'
+        : a && g.fuzzy
+          ? `Read as ${a.answer}.`
+          : '';
+  const places = rankFor(before) - rankFor(after);
+  const miss = g.grade === 'miss';
+  world.setMode('play');
+  if (!animate) world.setLines(before);
+  app.innerHTML = `<main class="screen play reveal g-${g.grade}">
+    ${hud(s, i, animate ? before : after, animate ? i : -1)}
+    <section class="readout" aria-live="polite">
+      ${miss ? `<p class="ro-ans miss">${typed ? `<s>${esc(typed)}</s>` : 'No answer'}</p>` : `<p class="ro-ans">“${esc(shown)}”</p>`}
+      <p class="ro-tier">${tierName(g.grade)}<span class="ro-pts">+${g.points}</span>${places > 0 ? `<span class="ro-up">${places} place${places === 1 ? '' : 's'} up</span>` : miss ? '<span class="ro-up">rank held</span>' : ''}</p>
+      ${why ? `<p class="ro-why">${esc(why)}</p>` : ''}
+      <p class="sr-only">${esc(info.name)}. ${g.points ? `Plus ${g.points} points.` : 'No points.'} Rank ${rankFor(after)}.</p>
+    </section>
+    <div class="fill"></div>
+    <footer class="dock">
+      <button class="btn next${animate ? ' ghost' : ' primary'}"><span class="next-l">${animate ? 'Skip' : last ? 'See results' : 'Next prompt'}</span><span class="kbd" aria-hidden="true">↵</span></button>
+    </footer>
   </main>`;
   wireCommon(app);
   const main = app.querySelector<HTMLElement>('main')!;
-  const ptsEl = app.querySelector<HTMLElement>('.rb-row .pts-n')!;
-  const stageEl = app.querySelector<HTMLElement>('.stage')!;
   const nextBtn = app.querySelector<HTMLButtonElement>('.next')!;
-  stage = new Stage(stageEl, {
-    before,
-    segments: segmentsBefore(s, i),
-    mode: 'reveal',
-    grade: g.grade,
-    points: g.points,
-    label: typed || (a?.answer ?? ''),
-    onTick: (n) => {
-      if (ptsEl.textContent !== String(n)) ptsEl.textContent = String(n);
-    },
-    onLand: () => {
-      if (nextBtn.hasAttribute('data-skip')) {
-        nextBtn.removeAttribute('data-skip');
-        nextBtn.querySelector('.next-l')!.textContent = last ? 'See results' : 'Next prompt';
-      }
-      main.classList.add('landed');
-      app.querySelector('.pip.pend')?.classList.replace('pend', 'land');
-      app.querySelector<HTMLElement>('.out-sr')!.textContent = outcomeText(g);
-      const chip = stageEl.querySelector<HTMLElement>('.chip');
-      if (chip && animate && !reducedMotion()) {
-        if (g.grade === 'gem') sparks(chip, 18);
-        else if (g.grade === 'deepcut') sparks(chip, 10);
-      }
-    },
-  });
+  world.setAnswer(miss ? '' : shown);
+  const landed = () => {
+    main.classList.add('landed');
+    nextBtn.classList.remove('ghost');
+    nextBtn.classList.add('primary');
+    nextBtn.querySelector('.next-l')!.textContent = last ? 'See results' : 'Next prompt';
+    const pip = app.querySelectorAll<HTMLElement>('.pips i')[i];
+    if (pip) {
+      pip.className = `g-${g.grade} pop`;
+    }
+    paintHud(after);
+  };
+  if (animate) {
+    const flying = launch(from, miss ? '' : shown);
+    world.climb(before, after, g.grade, {
+      delay: flying ? 420 : 160,
+      onTick: paintHud,
+      onLand: landed,
+    });
+  } else {
+    world.setScore(after);
+    main.classList.add('landed', 'instant');
+  }
   let leaving = false;
   const next = () => {
     if (leaving) return;
     // first press during the climb just lands it
-    if (stage && !stage.finished) return stage.finish();
+    if (world.busy) return world.finish();
     leaving = true;
     if (last) renderResults();
     else renderAsk();
@@ -751,7 +729,6 @@ function renderReveal(i: number, animate = false) {
     next();
   });
   window.scrollTo(0, 0);
-  stage.climb(animate);
   nextBtn.focus({ preventScroll: true });
 }
 
@@ -760,73 +737,59 @@ function renderReveal(i: number, animate = false) {
 function fullList(q: Question, g: Guess): string {
   const hitIdx = g.idx;
   const extra = g.extra;
-  const note = g.grade !== 'gem' ? answerNote(q, g) : '';
-  const mine = g.idx !== null ? q.answers[g.idx] : (extra ?? null);
   const groups = GRADE_ORDER.map((gr) => {
-    const add = extra && extra.tier === gr ? `<li class="hit" title="${esc(extra.note ?? '')}">${esc(extra.answer)} <span class="new-tag">new</span></li>` : '';
-    const items = add + q.answers
-      .map((a, idx) => ({ a, idx }))
-      .filter(({ a }) => gradeOf(a) === gr)
-      .map(({ a, idx }) => `<li class="${idx === hitIdx ? 'hit' : ''}" ${a.note ? `title="${esc(a.note)}"` : ''}>${esc(a.answer)}</li>`)
+    const add = extra && extra.tier === gr ? `<li class="you" title="${esc(extra.note ?? '')}">${esc(extra.answer)}<span class="new">new</span></li>` : '';
+    const inTier = q.answers.map((a, idx) => ({ a, idx })).filter(({ a }) => gradeOf(a) === gr);
+    const reasoned = gr === 'gem' ? inTier.filter(({ a }) => a.gem_reason || a.note) : [];
+    const items =
+      add +
+      inTier
+        .filter((x) => !reasoned.includes(x))
+        .map(({ a, idx }) => `<li class="${idx === hitIdx ? 'you' : ''}"${a.note ? ` title="${esc(a.note)}"` : ''}>${esc(a.answer)}</li>`)
+        .join('');
+    const why = reasoned
+      .map(({ a, idx }) => `<p class="why"><b class="${idx === hitIdx ? 'you' : ''}">${esc(a.answer)}</b> ${esc(a.gem_reason || a.note || '')}</p>`)
       .join('');
-    return items ? `<div class="group g-${gr}"><div class="ghead">${badge(gr, 'sm')}<span class="pts">+${GRADE_INFO[gr].points}</span></div><ul>${items}</ul></div>` : '';
+    if (!items && !why) return '';
+    return `<div class="tier"><h4>${tierName(gr)}<span class="pts">${GRADE_INFO[gr].points}</span></h4>${items ? `<ul>${items}</ul>` : ''}${why}</div>`;
   }).join('');
-  const gems = q.answers
-    .map((a, idx) => ({ a, idx }))
-    .filter(({ a }) => a.gem && (a.gem_reason || a.note))
-    .map(({ a, idx }) => `<li class="${idx === hitIdx ? 'hit' : ''}"><b>${esc(a.answer)}</b>${idx === hitIdx ? '<span class="you">you</span>' : ''}<span>${esc(a.gem_reason || a.note || '')}</span></li>`)
-    .join('');
-  return `<div class="full">
-    ${q.blurb ? `<p class="blurb">${esc(q.blurb)}</p>` : ''}
-    ${mine && note ? `<p class="mine g-${g.grade}"><b>${esc(mine.answer)}</b><span class="you">you</span><span>${esc(note)}</span></p>` : ''}
-    ${gems ? `<ul class="gem-why">${gems}</ul>` : ''}
-    ${groups}
-    <p class="small">${q.answers.length} accepted answers</p>
-  </div>`;
+  return `<div class="tiers">${groups}</div>`;
 }
 
-const LINE_PTS: Grade[] = ['plankton', 'schooler', 'rare', 'deepcut', 'gem'];
-
-/** Seven columns on a shared 0-100 scale, plus a cumulative step strip toward 700. */
+/** Rank after each round on the ladder's own scale: #1001 at the bottom, #1 at the top. */
 function climbChart(s: Session): string {
   const n = s.questions.length;
-  const lines = LINE_PTS.map(
-    (g) => `<div class="cl-line g-${g}" style="--p:${GRADE_INFO[g].points}%"><span>${GRADE_INFO[g].points}</span></div>`,
-  ).join('');
-  const cols = s.p.guesses
-    .map((g, k) => {
-      const name = GRADE_INFO[g.grade].name;
-      return `<li class="cl-col g-${g.grade}" style="--p:${g.points}%;--i:${k}"><a class="cl-hit" href="#round-${k + 1}" aria-label="Round ${k + 1}: ${esc(name)}, ${g.points} points. Show answers."></a>
-        <span class="cl-stem"><span class="cl-cap">${tierIcon(g.grade)}</span></span>
-        <span class="cl-pts">${g.points}</span>
-      </li>`;
-    })
-    .join('');
-  const xs = Array.from({ length: n }, (_, k) => `<span>${k + 1}</span>`).join('');
-  // cumulative strip: steps at each round, ending at the total
+  // plot coordinates in percent; the svg stretches, labels are html so they don't
+  const x = (k: number) => 4 + (k / n) * 92;
+  const y = (score: number) => 4 + (1 - world.ladderPos(score)) * 92;
+  const seat = (r: number) => MAX_SCORE * (1 - Math.sqrt((r - 1) / 1000));
+  const grid = [1001, 500, 200, 50, 1]
+    .map((r) => {
+      const yy = y(r === 1001 ? 0 : seat(r));
+      return { r, yy };
+    });
   let cum = 0;
-  let d = 'M0 54';
-  const W = 700;
-  const ranks: string[] = [];
+  let d = `M${x(0)} ${y(0).toFixed(2)}`;
+  const pts: string[] = [];
+  const cols: string[] = [];
   s.p.guesses.forEach((g, k) => {
-    const x0 = (k / n) * W;
-    const x1 = ((k + 1) / n) * W;
     cum += g.points;
-    const y = 54 - (cum / MAX_SCORE) * 50;
-    d += ` L${x0.toFixed(1)} ${y.toFixed(1)} L${x1.toFixed(1)} ${y.toFixed(1)}`;
-    ranks.push(`<span class="${k === n - 1 ? 'last' : ''}">#${rankFor(cum)}</span>`);
+    const xx = x(k + 1);
+    const yy = y(cum);
+    d += ` L${xx.toFixed(2)} ${yy.toFixed(2)}`;
+    pts.push(`<i class="c-dot g-${g.grade}" style="left:${xx.toFixed(2)}%;top:${yy.toFixed(2)}%"></i>`);
+    cols.push(
+      `<a class="c-col" href="#round-${k + 1}" style="left:${xx.toFixed(2)}%" aria-label="Round ${k + 1}: ${esc(GRADE_INFO[g.grade].name)}, ${g.points} points, rank ${rankFor(cum)}. Show answers."><span class="c-x">${k + 1}</span><span class="c-p g-${g.grade}">+${g.points}</span></a>`,
+    );
   });
-  return `<figure class="climb">
-    <div class="cl-plot">
-      ${lines}
-      <ol class="cl-cols">${cols}</ol>
+  return `<figure class="chart">
+    <div class="chart-plot">
+      ${grid.map((g) => `<span class="c-grid" style="top:${g.yy.toFixed(2)}%"><span>#${g.r}</span></span>`).join('')}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="c-line" d="${d}" pathLength="1"/></svg>
+      <i class="c-dot start" style="left:${x(0)}%;top:${y(0).toFixed(2)}%"></i>
+      ${pts.join('')}
     </div>
-    <div class="cl-x" aria-hidden="true">${xs}</div>
-    <div class="cl-ranks" aria-hidden="true"><span class="cl-rk">Rank</span>${ranks.join('')}</div>
-    <div class="cl-cum" aria-hidden="true">
-      <svg viewBox="0 0 ${W} 56" preserveAspectRatio="none"><path class="cum-top" d="M0 4 H${W}"/><path class="cum-area" d="${d} L${W} 54 Z"/><path class="cum-line" d="${d}"/></svg>
-      <span class="cum-l">Cumulative · #${rankFor(0)} → #${rankFor(cum)}</span><span class="cum-r">${cum} / ${MAX_SCORE}</span>
-    </div>
+    <div class="chart-x">${cols.join('')}</div>
   </figure>`;
 }
 
@@ -836,85 +799,88 @@ function bandRange(b: (typeof BANDS)[number]): string {
   return b.min === hi ? `${hi}` : `${b.min}–${hi}`;
 }
 
-function bandTable(score: number): string {
-  return `<ol class="bands">${BANDS.map((b) => {
-    const range = bandRange(b);
-    const cur = bandFor(score) === b;
-    return `<li class="${cur ? 'cur' : ''}"><span class="b-range">${range}</span><span class="b-txt"><b>${esc(b.title)}</b> ${esc(b.line)}</span>${cur ? '<span class="you">you</span>' : ''}</li>`;
-  }).join('')}</ol>`;
-}
-
 function renderResults() {
   stopTimer();
-  dropStage();
   const s = session!;
   const score = totalScore(s);
   const band = bandFor(score);
   const grades = s.p.guesses.map((g) => g.grade);
   const text = shareText(sessionLabel(s), score, grades);
+  world.setMode('results');
+  world.setLines(null);
+  world.setScore(score);
+  world.setAnswer('');
   const rows = s.questions
     .map((q, i) => {
       const g = s.p.guesses[i];
       const a = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
-      return `<details class="round g-${g.grade}" id="round-${i + 1}" open>
-        <summary>
-          <span class="rn">${i + 1}</span>
-          <span class="rq"><span class="rp">${esc(q.prompt)}</span><span class="ra">${a ? esc(a.answer) : g.input.trim() ? `<s>${esc(g.input.trim())}</s>` : '<span class="muted">no answer</span>'}</span><span class="rtier">${esc(GRADE_INFO[g.grade].name)}</span></span>
-          <span class="rt">${badge(g.grade, 'sm')}<b>+${g.points}</b></span>
-        </summary>
+      const note = answerNote(q, g);
+      const mine = a
+        ? esc(a.answer)
+        : g.input.trim()
+          ? `<s>${esc(g.input.trim())}</s>`
+          : '<span class="muted">No answer</span>';
+      return `<section class="round" id="round-${i + 1}" tabindex="-1">
+        <header>
+          <span class="rd-n">${i + 1}</span>
+          <div class="rd-main">
+            <p class="rd-q">${esc(q.prompt)}</p>
+            <p class="rd-a"><span class="mine">${mine}</span>${tierName(g.grade)}</p>
+            ${note && g.grade !== 'gem' ? `<p class="rd-note">${esc(note)}</p>` : ''}
+          </div>
+          <span class="rd-pts g-${g.grade}">+${g.points}</span>
+        </header>
+        ${q.blurb ? `<p class="blurb">${esc(q.blurb)}</p>` : ''}
         ${fullList(q, g)}
-      </details>`;
+        <p class="count">${q.answers.length} accepted answers</p>
+      </section>`;
     })
     .join('');
   const when = s.mode === 'unlimited' ? 'Unlimited' : `#${s.p.day} · ${fmtDate(dateForDay(s.p.day))}`;
   const rank = rankFor(score);
-  app.innerHTML = `${header(sessionLabel(s))}
-  <main class="results enter">
-    <section class="final">
-      <div class="final-label">${mark('logo')}Battallion ${esc(when)}</div>
-      <div class="final-row">
-        <div class="final-score" aria-label="${score} of ${MAX_SCORE} points"><span class="num">${score}</span><span class="of">/ ${MAX_SCORE}</span></div>
-        <div class="final-rank${rank === 1 ? ' top' : ''}"><b>#${rank}</b><span>climbed ${rankFor(0) - rank} places · rating ${ratingFor(score)}</span><span class="muted">simulated ladder</span></div>
+  app.innerHTML = `<main class="screen results enter">
+    <header class="topbar">
+      <button class="brand" data-act="home" aria-label="Battallion home">Battallion</button>
+      <button class="icon-btn" data-act="menu" aria-label="Menu">${ICON_MENU}</button>
+    </header>
+    <section class="summary">
+      <p class="eyebrow"><span>${esc(when)}</span><span>Complete</span></p>
+      <div class="big-row">
+        <p class="big-score" aria-label="${score} of ${MAX_SCORE} points"><span class="num">${score}</span><span class="of">/ ${MAX_SCORE}</span></p>
+        <p class="big-rank${rank === 1 ? ' top' : ''}"><span class="num">#${rank}</span><span class="of">final rank</span></p>
       </div>
-      <div class="band">${esc(band.title)}<span class="band-range">${bandRange(band)} pts</span></div>
-      <p class="band-line">${esc(band.line)}</p>
+      <p class="sub">#${rankFor(0)} → #${rank} · ${rankFor(0) - rank} places climbed · rating ${ratingFor(score)}</p>
+      <div class="band"><p><b>${esc(band.title)}</b> <span class="range">${bandRange(band)} pts</span></p><p class="band-line">${esc(band.line)}</p></div>
       <div class="share-row">
-        <button class="btn primary big share">Copy result</button>
-        <span class="share-emos" aria-hidden="true">${grades.map((g) => GRADE_INFO[g].emoji).join('')}</span>
+        <button class="btn primary share">Copy result</button>
+        ${s.mode === 'unlimited' ? '<button class="btn" data-act="unlimited">Play again</button>' : '<button class="btn" data-act="unlimited">Unlimited</button>'}
       </div>
       <pre class="share-preview" hidden>${esc(text)}</pre>
     </section>
-    <section class="card climb-card">
-      <h3 class="sect">Points by round <span>higher = rarer</span></h3>
+    <section class="block">
+      <h2 class="sect">The climb</h2>
       ${climbChart(s)}
     </section>
-    <section class="card bands-card">
-      <h3 class="sect">Standings</h3>
-      ${bandTable(score)}
-    </section>
-    <section class="answers">
-      <h3 class="sect">Every answer <span>by tier, round by round</span></h3>
+    <section class="block">
+      <h2 class="sect">Every answer</h2>
       <div class="rounds">${rows}</div>
     </section>
-    <div class="actions">
-      ${s.mode === 'unlimited' ? '<button class="btn primary" data-act="unlimited">Another round</button>' : '<button class="btn" data-act="unlimited">Unlimited</button>'}
-      <button class="btn" data-act="archive">Archive</button>
-      <button class="btn" data-act="stats">Stats</button>
-    </div>
-    ${s.mode !== 'unlimited' ? '<p class="foot">Next set at midnight New York time.</p>' : ''}
+    <footer class="foot">
+      <nav class="links"><button data-act="archive">Archive</button><button data-act="stats">Stats</button><button data-act="help">How to play</button></nav>
+      ${s.mode !== 'unlimited' ? '<p>Next set at midnight New York time.</p>' : ''}
+    </footer>
   </main>`;
   wireCommon(app);
   setKeys(null);
-  countUp(app.querySelector<HTMLElement>('.final-score .num')!, 0, score, 1000, 200);
+  countUp(app.querySelector<HTMLElement>('.big-score .num')!, 0, score, 900, 150);
   app.querySelector('.share')!.addEventListener('click', () => copy(text));
-  app.querySelectorAll<HTMLAnchorElement>('.cl-hit').forEach((el) =>
+  app.querySelectorAll<HTMLAnchorElement>('.c-col').forEach((el) =>
     el.addEventListener('click', (e) => {
       e.preventDefault();
-      const d = app.querySelector<HTMLDetailsElement>(el.getAttribute('href')!);
+      const d = app.querySelector<HTMLElement>(el.getAttribute('href')!);
       if (!d) return;
-      d.open = true;
       d.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-      d.querySelector('summary')?.focus({ preventScroll: true });
+      d.focus({ preventScroll: true });
     }),
   );
   window.scrollTo(0, 0);
@@ -949,7 +915,7 @@ async function boot() {
     byId = new Map(pool.map((q) => [q.id, q]));
     frozenDays = data.days ?? {};
   } catch (e) {
-    app.innerHTML = `<main class="home"><section class="hero">${mark('robot')}<h1>BATTALLION</h1></section><p class="err">Couldn't load today's prompts (${esc(String(e))}). Check your connection and refresh.</p></main>`;
+    app.innerHTML = `<main class="screen home"><section class="hero"><h1 class="wordmark">Battallion</h1><p class="err">Couldn't load today's prompts (${esc(String(e))}). Check your connection and refresh.</p></section></main>`;
     return;
   }
   // a refresh mid-game drops you straight back in (the clock kept running)
