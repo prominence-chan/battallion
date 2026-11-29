@@ -90,7 +90,7 @@ button:disabled { cursor: default; }
 .lm-lectureplayer { --lc: var(--t-schooler); }
 .lm-examplefuncsplayer { --lc: var(--t-plankton); }
 .lm-cambc-start { --lc: var(--dim); }
-.lm-ifish, .lm-chad-gdp, .lm-smite { --lc: #d6deea; }
+.lm-ifish, .lm-chad-gdp, .lm-smite, .lm-caterpillow { --lc: #d6deea; }
 .lm-better-efp { --lc: var(--t-schooler); }
 .lm-dev-test { --lc: var(--t-plankton); }
 

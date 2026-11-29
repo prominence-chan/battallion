@@ -15,14 +15,20 @@ export const MAX_POINTS = 700;
  * around Pantheon (3201); the last stretch to 4481 needs champion picks.
  */
 export const SCORE_CURVE: [score: number, rating: number][] = [
-  [0, 1000],
-  [35, 1170],
-  [80, 1360],
-  [150, 1620],
-  [240, 1960],
-  [340, 2350],
-  [440, 2780],
-  [540, 3201], // Pantheon: six finalists and a lectureplayer (four finalists + three one-shots is #3)
+  [0, 700],
+  [30, 860],
+  [70, 1030],
+  [110, 1173], // examplefuncsplayer: about two lectureplayer answers in
+  [150, 1250], // dev_test
+  [205, 1420],
+  [240, 1500], // the 1500 start line
+  [260, 1538], // lectureplayer
+  [310, 1800],
+  [370, 2150],
+  [430, 2560],
+  [470, 2840],
+  [505, 3010],
+  [540, 3201], // Pantheon: six finalists and a lectureplayer
   [600, 3480],
   [640, 3720],
   [670, 3980],
@@ -37,7 +43,7 @@ export const SCORE_CURVE: [score: number, rating: number][] = [
 export const RANK_CURVE: [rating: number, above: number][] = [
   [3201, 1], // Pantheon is #2
   [3099, 2],
-  [3034, 3], // Intercontinental Fish #4
+  [3026, 3], // Intercontinental Fish #4
   [2960, 4],
   [2800, 6],
   [2600, 11],
@@ -55,11 +61,12 @@ export const RANK_CURVE: [rating: number, above: number][] = [
   [900, 1290],
   [800, 1360],
   [650, 1420],
+  [500, 1470],
 ];
 
 export const TOP_RATING = 4481;
 /** lowest rating the ladder draws (rivals continue below a fresh start) */
-export const FLOOR_RATING = 700;
+export const FLOOR_RATING = 560;
 /** minimum rating between two drawn rows (deep ranks get sampled, the summit is every rank) */
 export const ROW_GAP = 15;
 /** rating between the empty rungs drawn in the void above Pantheon */
@@ -85,8 +92,9 @@ export interface Landmark {
  */
 export const LANDMARKS: Landmark[] = [
   { id: 'test', rating: 4481, name: 'test', tag: 'exploit', kind: 'team', caption: 'test is the best. Highest recorded elo, via exploiting the engine.' },
-  { id: 'pantheon', rating: 3201, name: 'Pantheon', tag: 'cambc ’26', kind: 'team', caption: 'Highest elo reached in any battlecode. Back-to-back cambc champions.' },
-  { id: 'ifish', rating: 3034, name: 'Intercontinental Fish', tag: 'cambc ’26', kind: 'team', caption: 'cambc Autumn\'s #1 seed going into Finals, and the last wall before Pantheon.' },
+  { id: 'pantheon', rating: 3201, name: 'Pantheon', tag: 'cambc ’26', kind: 'team', caption: 'Highest elo reached at the end of any battlecode. Back-to-back cambc champions.' },
+  { id: 'ifish', rating: 3026, name: 'Intercontinental Fish', tag: 'cambc ’26', kind: 'team', caption: 'cambc Autumn\'s #1 seed going into Finals, and the last wall before Pantheon.' },
+  { id: 'caterpillow', rating: 2610, name: 'subscribe to caterpillow', tag: 'cambc ’26', kind: 'team', caption: 'MIT 2026 champions. This is them in their worst year: #10 on the cambc Autumn ladder.' },
   { id: 'chad-gdp', rating: 2705, name: 'chad gdp', tag: 'UNSW ’26', kind: 'team', caption: 'Won the UNSW Grand Final 8-5 over aAah. This is them at their peak.' },
   { id: 'smite', rating: 2438, name: 'smite', tag: 'MIT ’22', kind: 'team', caption: 'Top of the 2022 MIT ladder: the highest MIT ladder score on record.' },
   { id: 'better-efp', rating: 1877, name: 'betterexamplefuncsplayer', tag: 'MIT ’25', kind: 'team', caption: 'examplefuncsplayer with one more if statement. Peaked here after a thousand ranked games and never let anyone forget it.' },

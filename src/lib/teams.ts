@@ -121,7 +121,10 @@ export function dealNames(ranks: number[], teams: Team[], seed: string, reserved
     return t ? { name: t.name, tag: tagFor(t), top50: t.top50 } : fill();
   };
   // the top of the ladder gets the recognisable names: champions, finalists, top-15 ladder teams
-  return ranks.map((rank, i) =>
-    rank <= TOP_SEATS && famous.length ? take(famous, top) : isDeep.has(i) ? take(deep, top) : take(top.length ? top : famous, deep),
-  );
+  // the closer to the top, the likelier a recognisable name: always inside the top 50, fading out by ~#1000
+  const fameOdds = (rank: number) => (rank <= TOP_SEATS ? 1 : Math.max(0, 1 - Math.log(rank / TOP_SEATS) / Math.log(20)));
+  return ranks.map((rank, i) => {
+    if (famous.length && r() < fameOdds(rank) && (rank <= TOP_SEATS || !isDeep.has(i))) return take(famous, top);
+    return isDeep.has(i) ? take(deep, top) : take(top.length ? top : famous, deep);
+  });
 }
