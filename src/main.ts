@@ -774,7 +774,7 @@ function climbChart(s: Session): string {
   // gridlines at a few ranks, and the two summit landmarks by name
   const grid = [
     { label: `#${rankFor(0)}`, yy: y(0) },
-    ...[100, 10].map((r) => ({ label: `#${r}`, yy: y(scoreAt(ratingOfRank(r))) })),
+    { label: "#100", yy: y(scoreAt(ratingOfRank(100))) },
     { label: 'Pantheon', yy: y(scoreAt(3201)) },
     { label: 'test', yy: y(MAX_SCORE) },
   ];
