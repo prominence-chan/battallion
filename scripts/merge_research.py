@@ -3,12 +3,12 @@ import json, re, unicodedata, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 R = root / "research"
 DROP = {"mit-bc25-finalists", "mit-bc26-finalists"}  # covered by mit-finalist-2023-2026
-KEEP_DESPITE_LUNA = {("mit-resource-any-year", "Bytecodes")}  # intentional loophole answer
+KEEP_DESPITE_LUNA = {("mit-resource-any-year", "Bytecodes"), ("cross-tournament-stage", "Postmortem")}  # intentional loophole answer
 def norm(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]", "", s)
 qs, seen = [], set()
-for f in ["mit_history", "algorithms_meta", "cambc_lore"]:
+for f in ["mit_history", "algorithms_meta", "cambc_lore", "cross_comp", "other_comps"]:
     d = json.load(open(R / f"{f}.json"))
     fix = json.load(open(R / f"luna_{f}.json")) if (R / f"luna_{f}.json").exists() else {}
     byid = {q["id"]: q for q in d["questions"]}
@@ -50,6 +50,14 @@ def fixups(q):
         for a in A:
             if a["answer"].startswith("Circular linked list"):
                 a["aliases"] = [x for x in a.get("aliases", []) if norm(x) != "linkedlist"]
+    if q["id"] == "unsw-2026-helper-method":
+        for base in ("get_tile", "make_move"):
+            one = [a for a in A if a["answer"] == base]; many = [a for a in A if a["answer"] == base + "s"]
+            if one and many:
+                one[0]["note"] = (one[0].get("note", "") + f" / {base}s also exists").strip(" /")
+                A.remove(many[0])
+    # names with nothing typeable (emoji/hieroglyphs/CJK only) and no aliases can't be matched: drop them
+    A[:] = [a for a in A if norm(a["answer"]) or any(norm(x) for x in a.get("aliases", []))]
     for a in A:
         if not norm(a["answer"]):
             al = [x for x in a.get("aliases", []) if norm(x)]
