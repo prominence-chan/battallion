@@ -250,7 +250,7 @@ function openHelp() {
       <dt>Who's on the ladder?</dt>
       <dd>Real team names from past MIT Battlecode, Cambridge, UNSW, Florent Code League and ByteFight ladders, about half of them from deep in the rankings, shuffled into one simulated season. The ratings are made up. The landmarks aren't (much): ${LANDMARKS.map((l) => `${esc(l.name)} at ${l.rating}`).join(', ')}.</dd>
       <dt>How does score turn into rating?</dt>
-      <dd>On a curve that gets steeper near the top. You start at ${ratingFor(0)} (#${rankFor(0)}). A day of mostly finalist and one-shot answers lands around Pantheon; the last thousand or so rating points need champion picks.</dd>
+      <dd>On a curve that gets steeper near the top. You start at ${ratingFor(0)} (#${rankFor(0)}). Six finalist answers (${6 * GRADE_INFO.deepcut.points} points) reach Pantheon at 3201; above that the curve stretches out, and the last thousand or so rating points need champion picks.</dd>
       <dt>Is my data sent anywhere?</dt>
       <dd>Progress and stats live in your browser's local storage. Guesses that aren't close to a listed answer are sent to the judge to check.</dd>
     </dl>
@@ -896,7 +896,7 @@ function renderResults() {
           : '<span class="muted">No answer</span>';
       const places = rankFor(run) - rankFor(run + g.points);
       run += g.points;
-      return `<details class="round g-${g.grade}" id="round-${i + 1}">
+      return `<details class="round g-${g.grade}" id="round-${i + 1}" style="--pf:${(g.points / GRADE_INFO.gem.points).toFixed(2)};--i:${i}">
         <summary>
           <span class="rd-n">${pad2(i + 1)}</span>
           <span class="rd-a">${mine}</span>

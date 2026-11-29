@@ -24,14 +24,14 @@ import {
   rankFor,
   ratingFor,
   scoreAt,
+  voidRungs,
   type Landmark,
 } from './lib/ladder.ts';
+import { VoidField } from './field.ts';
 import { dealNames, type Team } from './lib/teams.ts';
 
 export { rankFor, ratingFor };
 
-/** empty rungs drawn in the void between Pantheon and test */
-const VOID_ROWS = 18;
 const LINE_MS = 420;
 
 type Fx = 'nudge' | 'steady' | 'streak' | 'surge' | 'moment';
@@ -172,6 +172,8 @@ export class World {
   private fxTimer = 0;
   private teams: Team[] = [];
   private seed = '';
+  private field = new VoidField();
+  private pantheonJ = 0;
 
   constructor() {
     this.root = el('div', 'world');
@@ -194,7 +196,7 @@ export class World {
     this.capsEl = el('div', 'caps');
     this.plane.append(this.rulerEl, this.linesEl, this.rowsEl, this.you);
     this.shaker.append(this.plane);
-    this.root.append(this.shaker, el('div', 'speed', '<i></i>'.repeat(9)), el('div', 'scrim'), el('div', 'ruler-k', 'Rating'), this.capsEl);
+    this.root.append(this.field.el, this.shaker, el('div', 'speed', '<i></i>'.repeat(9)), el('div', 'scrim'), el('div', 'ruler-k', 'Rating'), this.capsEl);
     this.build();
     window.addEventListener('resize', () => this.resize());
     this.resize();
@@ -204,7 +206,7 @@ export class World {
     const rows = ladderRows();
     const out: { rating: number; rank: number; landmark?: Landmark; ghost?: boolean }[] = rows.slice();
     const pantheon = rows[1].rating;
-    for (let i = 1; i <= VOID_ROWS; i++) out.push({ rating: pantheon + ((TOP_RATING - pantheon) * i) / (VOID_ROWS + 1), rank: 2, ghost: true });
+    for (const r of voidRungs()) out.push({ rating: r, rank: 2, ghost: true });
     out.sort((a, b) => a.rating - b.rating);
     const frag = document.createDocumentFragment();
     this.seats = out.map(({ rating, rank, landmark, ghost }) => {
@@ -235,21 +237,27 @@ export class World {
         depth: -1,
       };
     });
+    this.pantheonJ = this.seats.findIndex((st) => st.landmark?.id === 'pantheon');
     this.rowsEl.appendChild(frag);
     this.rowsEl.appendChild(el('div', 'summit', '<span>Top of the ladder</span>'));
     // the void gets one quiet line of its own
     const voidNote = el('div', 'void-note', '<span>Nobody has been up here legitimately.</span>');
     this.rowsEl.appendChild(voidNote);
     this.pins.push({ s: scoreAt((pantheon + TOP_RATING) / 2), el: voidNote });
-    // rating ruler: a tick every 50, a label every 100 (every 250 in the void)
+    // rating ruler: a tick every 50, a label every 100 (the void is drawn compressed: a tick every 100, a label every 500)
     const rf = document.createDocumentFragment();
     for (let r = Math.ceil(FLOOR_RATING / 50) * 50; r <= TOP_RATING; r += 50) {
       const inVoid = r > pantheon;
-      const major = inVoid ? r % 250 === 0 : r % 100 === 0;
+      if (inVoid && r % 100) continue;
+      const major = inVoid ? r % 500 === 0 : r % 100 === 0;
       const t = el('div', `tick${major ? ' major' : ''}`, major ? `<span>${r}</span>` : '');
       rf.appendChild(t);
       this.pins.push({ s: scoreAt(r), el: t });
     }
+    // a scale break just above Pantheon: the void is drawn compressed
+    const brk = el('div', 'tick brk');
+    rf.appendChild(brk);
+    this.pins.push({ s: scoreAt(pantheon + 40), el: brk });
     // landmarks get a coloured tick on the ruler; marks get a rule across the ladder
     for (const l of LANDMARKS) {
       const t = el('div', `tick lm lm-${l.id}`);
@@ -805,6 +813,16 @@ export class World {
       this.dirty.clear();
       if (this.pinPassed !== this.passed) this.paintPins();
     }
+
+    // the void above Pantheon gets its telemetry field, wherever it sits on screen
+    const pj = this.pantheonJ;
+    const pSlot = this.seats[pj].passed ? pj : this.cur?.j === pj ? pj + 1 - this.swapProgress(now) : pj + 1;
+    this.field.update({
+      edge: this.anchor + this.cam - this.pxOf(pSlot) - this.P / 2,
+      off: this.anchor + this.cam,
+      inVoid: clamp(yY - pSlot, 0, 1),
+      P: this.P,
+    });
 
     // rows around you are lit, the rest of the ladder recedes (three steps)
     for (let j = 0; j < this.seats.length; j++) {

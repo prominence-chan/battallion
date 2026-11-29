@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LANDMARKS, MAX_POINTS, ladderRows, rankFor, ratingFor, scoreAt } from '../src/lib/ladder.ts';
+import { LANDMARKS, MAX_POINTS, ladderRows, rankFor, ratingFor, scoreAt, voidRungs } from '../src/lib/ladder.ts';
 import { dealNames, type Team } from '../src/lib/teams.ts';
 import { MAX_SCORE } from '../src/lib/core.ts';
 
@@ -12,7 +12,7 @@ test('score -> rating curve', () => {
   assert.ok(ratingFor(685) < 4481);
   // a day of finalist and one-shot answers lands around Pantheon
   assert.ok(Math.abs(ratingFor(4 * 85 + 3 * 60) - 3201) <= 120);
-  assert.equal(ratingFor(6 * 85 + 30), 3201);
+  assert.equal(ratingFor(6 * 85), 3201); // six finalists
   assert.ok(ratingFor(3 * 85 + 3 * 60 + 30) > 2800);
   let prev = -Infinity;
   for (let s = 0; s <= 700; s += 0.5) {
@@ -20,13 +20,14 @@ test('score -> rating curve', () => {
     assert.ok(r >= prev, `rating dips at ${s}`);
     prev = r;
   }
-  assert.ok(Math.abs(scoreAt(3201) - 540) < 0.01);
+  assert.ok(Math.abs(scoreAt(3201) - 510) < 0.01);
 });
 
 test('ranks: perfect is #1, never level with a row above you', () => {
   assert.equal(rankFor(700), 1);
   assert.ok(rankFor(4 * 85 + 3 * 60) <= 4);
-  assert.equal(rankFor(6 * 85 + 30), 2);
+  assert.equal(rankFor(6 * 85), 2);
+  assert.ok(rankFor(6 * 85 - 1) > 2);
   const rows = ladderRows();
   const ranks = rows.map((r) => r.rank);
   assert.equal(new Set(ranks).size, ranks.length, 'duplicate ranks on the ladder');
@@ -71,4 +72,14 @@ test('team names: real list, half deep, deterministic, no repeats', () => {
   ranks.forEach((r, i) => {
     if (r <= 50) assert.ok(a[i].top50, `rank ${r} got a deep team`);
   });
+});
+
+test('the void: a few rungs, wider apart the higher they go, test still needs a perfect day', () => {
+  const r = voidRungs();
+  assert.ok(r.length >= 3 && r.length <= 7, `${r.length} rungs`);
+  const pts = [3201, ...r, 4481];
+  for (let i = 1; i < pts.length; i++) assert.ok(pts[i] > pts[i - 1]);
+  for (let i = 2; i < pts.length - 1; i++) assert.ok(pts[i] - pts[i - 1] > pts[i - 1] - pts[i - 2], 'rungs should spread out going up');
+  assert.ok(ratingFor(699) < 4481);
+  assert.equal(rankFor(699), 2);
 });
