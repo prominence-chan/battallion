@@ -84,8 +84,8 @@ export interface Landmark {
  * exaggerate a little: it's flavor.
  */
 export const LANDMARKS: Landmark[] = [
-  { id: 'test', rating: 4481, name: 'test', tag: 'exploit', kind: 'team', caption: 'Highest elo ever: 4481. Reached after the competition ended, by farming an exploit nobody patched in time. Doesn\'t count, still counts.' },
-  { id: 'pantheon', rating: 3201, name: 'Pantheon', tag: 'cambc ’26', kind: 'team', caption: 'Highest elo ever reached legitimately. cambc spring champions, who rewrote a whole geometry engine from scratch on the way.' },
+  { id: 'test', rating: 4481, name: 'test', tag: 'exploit', kind: 'team', caption: 'test is the best. Highest recorded elo, via exploiting the engine.' },
+  { id: 'pantheon', rating: 3201, name: 'Pantheon', tag: 'cambc ’26', kind: 'team', caption: 'Highest elo reached in any battlecode. Back-to-back cambc champions.' },
   { id: 'ifish', rating: 3034, name: 'Intercontinental Fish', tag: 'cambc ’26', kind: 'team', caption: 'cambc Autumn\'s #1 seed going into Finals, and the last wall before Pantheon.' },
   { id: 'chad-gdp', rating: 2705, name: 'chad gdp', tag: 'UNSW ’26', kind: 'team', caption: 'Won the UNSW Grand Final 8-5 over aAah. This is them at their peak.' },
   { id: 'smite', rating: 2438, name: 'smite', tag: 'MIT ’22', kind: 'team', caption: 'Top of the 2022 MIT ladder: the highest MIT ladder score on record.' },

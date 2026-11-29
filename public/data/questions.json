@@ -21317,6 +21317,3511 @@
     "cambc CLI 5.0.1 `cambc init` SDK: sdk/python/cambc/__init__.py (PassiveType, AbilityKind, BuffTypes)",
     "sdk/python/cambc/constants.py class passive_abilities (champion-to-passive tuning constants)"
    ]
+  },
+  {
+   "id": "discord-midseason-bug-fix",
+   "prompt": "Name a bug or exploit that got patched mid-season in any battlecode-style competition",
+   "category": "events",
+   "blurb": "Two different MIT years shipped a bug where Blue always got reported as the winner. Teh devs are nothing if not consistent.",
+   "answers": [
+    {
+     "answer": "Cats getting stuck / attacking each other",
+     "aliases": [
+      "cat bug",
+      "cats stuck",
+      "cats attacking each other",
+      "cat ai bug",
+      "stuck cats",
+      "cat bugs"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "BC2026: v1.1.4 made cats stop attacking each other and stop getting stuck facing each other (MIT #announcements 2026-01-13)"
+    },
+    {
+     "answer": "Instant-action rat drop (carry/drop)",
+     "aliases": [
+      "carryrat",
+      "droprat",
+      "carry drop",
+      "rat carry exploit",
+      "teleportation hacks",
+      "rat teleport",
+      "carry cooldown"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026: dropped rats could act instantly, so a 20 action-cooldown on carryRat/dropRat was added. 'No more teleportation hacks!!' (MIT #strategies 2026-01-16)"
+    },
+    {
+     "answer": "Cheese mine spawning bug",
+     "aliases": [
+      "cheesemine bug",
+      "cheese mine bug",
+      "cheese mine spawning"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026: patched in engine v1.2.6 (MIT #announcements 2026-01-29)"
+    },
+    {
+     "answer": "Rat king attack bug",
+     "aliases": [
+      "rat king attacking bug",
+      "rat king bug",
+      "king attack bug"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026: 'Fix another rat king attacking bug (all 16 surrounding locations are attackable)' (MIT #announcements 2026-01-13)"
+    },
+    {
+     "answer": "Thrown rats picking up cheese",
+     "aliases": [
+      "thrown robot picking up cheese",
+      "flying rat cheese",
+      "thrown rat cheese"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026 v1.2.2: a thrown robot could grab cheese mid-flight (MIT #announcements 2026-01-23)"
+    },
+    {
+     "answer": "Cat facing CENTER",
+     "aliases": [
+      "cat facing center",
+      "center direction cat",
+      "direction.center cat"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026 v1.2.2: 'Prevent cat from facing CENTER direction' (MIT #announcements 2026-01-23)"
+    },
+    {
+     "answer": "Blue always reported as winner",
+     "aliases": [
+      "blue always wins",
+      "blue bug",
+      "blue always winner",
+      "always blue",
+      "wrong winner bug"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "BC2018 hotfix 0.9.1 'Fix blue bug (blue always reported winner in web UI)', and again BC2019 0.3.4 'winners being reported incorrectly (always blue for castle destruction)' (MIT #announcements 2018-01-10, 2019-01-09)",
+     "gem_reason": "The same bug hit two consecutive MIT years. Players who were there for both get a deep, satisfying 'oh no, not again'."
+    },
+    {
+     "answer": "Research applied to both teams",
+     "aliases": [
+      "research bug",
+      "shared research",
+      "bc18 research bug"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2018 0.9.3: research on one team was also applied to the other (MIT #announcements 2018-01-10)"
+    },
+    {
+     "answer": "Turn queue bug",
+     "aliases": [
+      "turn queue",
+      "bc19 turn queue bug"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2019 0.3.5 fixed an occasional bug in the turn queue, which also changed how replays played (MIT #announcements 2019-01-09)"
+    },
+    {
+     "answer": "Map generation bug",
+     "aliases": [
+      "map gen bug",
+      "mapgen bug",
+      "broken map generation"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2019: a map-generation bug forced the Seeding tournament to be rerun from the top-4 winners bracket (MIT #announcements 2019-01-21)"
+    },
+    {
+     "answer": "onTheMap returning the wrong thing",
+     "aliases": [
+      "onthemap",
+      "on the map bug",
+      "onthemap bug"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2020: 'change onTheMap to do what you expect (return true if on the map and false if not. don't ask)' (MIT #announcements, Jan 2020)"
+    },
+    {
+     "answer": "Sensing outside vision radius",
+     "aliases": [
+      "metal sensing bug",
+      "sensing outside vision",
+      "sense outside vision radius"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2022: metal sensing methods could see squares outside the vision radius (MIT #announcements 2022-01-12)"
+    },
+    {
+     "answer": "Portable Archons",
+     "aliases": [
+      "portable archon bug",
+      "archon portable bug"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2022 engine fix list: 'passive Lead increase, portable Archons, mutation tracking, Vortex anomalies' (MIT #announcements 2022-01)"
+    },
+    {
+     "answer": "Cloud sensing bug",
+     "aliases": [
+      "clouds bug",
+      "cloud bug"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2023 3.0.12: 'a fix to a cloud sensing bug' (MIT #announcements 2023-02-01)"
+    },
+    {
+     "answer": "getSpawnZoneTeam breaking change",
+     "aliases": [
+      "getspawnzoneteam",
+      "spawn zone team",
+      "v2.0.0 breaking change"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2024: v2.0.0 broke old bots; v2.0.1 restored the int return, and matches played after 2.0.0 were wiped (MIT #announcements 2024-01-17)"
+    },
+    {
+     "answer": "Towers could only attack once",
+     "aliases": [
+      "towers both attacks",
+      "tower double attack",
+      "tower attack bug"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2025: 'Towers can use both attacks per turn now (Java bug fix)' (MIT #announcements 2025-01)"
+    },
+    {
+     "answer": "Battlehack segfaults",
+     "aliases": [
+      "segfault",
+      "segmentation fault",
+      "battlehack segfault"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Battlehack 2020 v1.0.2: 'a bug fix for segmentation faults' (MIT #announcements 2020-04-17)"
+    },
+    {
+     "answer": "Glicko ladder exploits (Great Rank Reset)",
+     "aliases": [
+      "great rank reset",
+      "glicko",
+      "rank reset",
+      "elo reset",
+      "glicko exploit"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc spring: 'swapped to elo from glicko and fixed some exploits that were muddying the rank ratings'; everyone was reset to 1500 (cambc #announcements 2026-03-19)"
+    },
+    {
+     "answer": "Breach splashing targets it can't see",
+     "aliases": [
+      "breach splash",
+      "breach blind splash",
+      "breach vision bug"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: 'A breach could previously hit a target with splash that it could not see', fixed with vision r² 10→13 (cambc #potential-balance-patches 2026-03-21)"
+    },
+    {
+     "answer": "Builder bot heal radius",
+     "aliases": [
+      "builder heal",
+      "builder bot heal",
+      "heal radius fix"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: 'allow builder bot to heal in action radius instead of only on its own tile' (cambc #dev-updates 2026-03-27)"
+    },
+    {
+     "answer": "Launch-day vulnerabilities",
+     "aliases": [
+      "autumn launch delay",
+      "launch vulnerabilities",
+      "cambc launch delayed"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a launch slipped a day because 'last minute we found vulnerabilities' (cambc #announcements 2026-10-12)"
+    },
+    {
+     "answer": "Freezing your Elo with a broken bot",
+     "aliases": [
+      "elo freeze",
+      "frozen elo",
+      "invalid bot",
+      "freeze elo"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "cambc 2026a: bots broken by a patch were pulled from matchmaking, freezing their Elo; now flagged 'invalid bot' with a 24h grace period (cambc #announcements 2026-10-20)",
+     "gem_reason": "A loophole where the winning move was to not play at all. Peak ladder brain."
+    },
+    {
+     "answer": "Claude-found engine exploits",
+     "aliases": [
+      "meme tournament exploit",
+      "claude exploit",
+      "engine is cooked"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc meme tournament: an AI-found exploit, then 'it found like 10 more vulnerabilities… engine is cooked' (cambc #strategy 2026-05-09)"
+    },
+    {
+     "answer": "glacierkeep asymmetry",
+     "aliases": [
+      "glacierkeep",
+      "glacier keep"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: 'glacierkeep is now symmetric' (FCL #updates 2026-08-14)"
+    },
+    {
+     "answer": "valkyrie walls blocking builders",
+     "aliases": [
+      "valkyrie",
+      "valkyrie walls"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: moved walls on valkyrie that blocked builder bots near the core (FCL #updates 2026-08-14)"
+    },
+    {
+     "answer": "Spikes parked on the enemy Core",
+     "aliases": [
+      "spike parking",
+      "spikes on core",
+      "core spike",
+      "spike on core"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "FCL: Spikes can no longer be built on the 4x4 around an enemy Core (FCL #announcements 2026-11-15)"
+    },
+    {
+     "answer": "can_fire_from leaking hidden info",
+     "aliases": [
+      "can_fire_from",
+      "can fire from"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "FCL 2.5.3 'Fair information': can_fire_from() only counts what your unit can actually see (FCL #updates 2026-11-16)"
+    },
+    {
+     "answer": "Sequential entity IDs",
+     "aliases": [
+      "entity ids",
+      "sequential ids",
+      "predictable ids",
+      "random ids"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "FCL 2.5.3: entity ids became random instead of counting up (FCL #updates 2026-11-16)"
+    },
+    {
+     "answer": "Gunners reacting to hidden Mines",
+     "aliases": [
+      "gunners see mines",
+      "mine detection",
+      "hidden mine bug"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "FCL 2.5.3: 'Gunners no longer react to enemy Mines they shouldn't know about' (FCL #updates 2026-11-16)"
+    },
+    {
+     "answer": "exec/eval uploads",
+     "aliases": [
+      "exec",
+      "eval",
+      "exec eval ban",
+      "__import__",
+      "marshal",
+      "obfuscated bots"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL 2.5.3: uploads using exec, eval, compile, __import__, importlib, marshal or builtins are rejected (FCL #updates 2026-11-16)"
+    },
+    {
+     "answer": "Interacting across the pit",
+     "aliases": [
+      "across the pit",
+      "pit bug",
+      "island pit",
+      "void tiles"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: builders could act across the island gap; 2.5.3 made 'nothing touch across the pit', and 2.6.0 made the pit real VOID tiles (FCL #updates 2026-11-16/17)"
+    },
+    {
+     "answer": "Player A running the wrong bot",
+     "aliases": [
+      "player a bug",
+      "wrong bot in scrimmages",
+      "scrimmage bug",
+      "random bot bug"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2025: player A's bot acted randomly or ran an old submission in scrims; the ladder was paused (Bytefight #general/#announcements 2025-03-16)"
+    },
+    {
+     "answer": "Multi-move portal & trap validation",
+     "aliases": [
+      "portal validation",
+      "trap validation",
+      "multi-move bug",
+      "multi move turns",
+      "traps on multi-move turns"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2025 final client: fixed validating moves through portals and trap placement on multi-move turns (Bytefight #announcements 2025-03-28)"
+    },
+    {
+     "answer": "get_last_turn on a board copy",
+     "aliases": [
+      "get_last_turn",
+      "get last turn"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "ByteFight 2025: 'fixed bug for get_last_turn() on copy of board' (Bytefight #announcements 2025-03-28)"
+    },
+    {
+     "answer": "Player 2 regeneration",
+     "aliases": [
+      "player 2 regen",
+      "regen bug",
+      "regeneration bug",
+      "p2 regen"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2026 (Paint): 'Regeneration rates have been fixed for player 2' (Bytefight #announcements 2026-03-07)"
+    },
+    {
+     "answer": "Bots shown in the wrong colours",
+     "aliases": [
+      "wrong colors",
+      "wrong colours",
+      "bot colors bug"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "ByteFight 2026 client: 'Fix bots being wrong colors' (Bytefight #announcements 2026-03-08)"
+    }
+   ],
+   "sources": [
+    "Discord: MIT Battlecode #announcements, #strategies",
+    "Discord: Cambridge Battlecode #announcements, #dev-updates, #potential-balance-patches, #strategy",
+    "Discord: Florent Code League #updates, #announcements",
+    "Discord: Bytefight @ GT #announcements, #general"
+   ]
+  },
+  {
+   "id": "discord-nerfed",
+   "prompt": "Name a unit, champion, building or item that got NERFED mid-season in any battlecode-style competition",
+   "category": "meta",
+   "blurb": "Heart of Ruin hit 'near 100% usage rates in top ladder' a day after release and got nerfed four times before the finals.",
+   "answers": [
+    {
+     "answer": "Heart of Ruin",
+     "aliases": [
+      "hor",
+      "heart",
+      "heart of ruin nerf"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "cambc 2026a: emergency nerf for 'near 100% usage rates in top ladder' (10-20), again that night, at Sprint 3 and at finals (cambc #announcements / #dev-updates)"
+    },
+    {
+     "answer": "Cats (BC2026)",
+     "aliases": [
+      "cat",
+      "cats",
+      "bc26 cats"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "BC2026 v1.1.4: action cooldown 15→30, health 10000→4000, scratch 50→20 'to decrease randomness' (MIT #announcements 2026-01-13)"
+    },
+    {
+     "answer": "Stellar",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a: focus 100→85 (10-19), then HP 750→650 and focus 85→70 (10-20) (cambc #dev-updates / #announcements)"
+    },
+    {
+     "answer": "Cassi",
+     "aliases": [
+      "cassi & issac",
+      "cassi and issac"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a Sprint-1 patch: HP 700→600, plus strength, focus and HP scaling cuts (cambc #dev-updates 2026-10-19)"
+    },
+    {
+     "answer": "Issac",
+     "aliases": [
+      "isaac"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a: strength scaling 4.75→3, HP scaling 95→80 (cambc #dev-updates 2026-10-19)"
+    },
+    {
+     "answer": "Vesper Vale",
+     "aliases": [
+      "vv",
+      "vesper"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a: strength 55→45 (Sprint 3), then 45→35 at finals (cambc #announcements 10-25, #dev-updates 11-04)"
+    },
+    {
+     "answer": "Hunter Emblem",
+     "aliases": [
+      "hunter"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "cambc 2026a: 100 bonus gold ('a full emblem every kill 😭') cut to 25, then settled at 50 after feedback (cambc #announcements 2026-10-25)",
+     "gem_reason": "The fastest nerf on record: 100 gold to 25 to 50 within ten minutes, plus 'my fault gng don't let me cook the balance'."
+    },
+    {
+     "answer": "Varg",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: strength 50→40 (cambc #dev-updates 2026-10-19)"
+    },
+    {
+     "answer": "Ren",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: S1 stun 1.25x→0.75x focus (cambc #announcements 2026-10-20)"
+    },
+    {
+     "answer": "Ryth",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: strength 50→45, then strength/shard 5→4.5 (cambc #dev-updates 10-19, #announcements 10-25)"
+    },
+    {
+     "answer": "Marcella",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: per-shard cuts at Sprint 3 and finals (strength/shard 4.5→3.5) (cambc #announcements 10-25, #dev-updates 11-04)"
+    },
+    {
+     "answer": "Vendetta",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a finals patch: HP 1000→900, strength 70→65 (cambc #dev-updates 2026-11-04)"
+    },
+    {
+     "answer": "Treasure Emblem",
+     "aliases": [
+      "treasure"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a: bonus gold 20%→10% (cambc #announcements 2026-10-25)"
+    },
+    {
+     "answer": "Camp rewards (Wolf/Elk/clusters)",
+     "aliases": [
+      "wolf",
+      "elk",
+      "gem cluster",
+      "gold cluster",
+      "camps"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a: Wolf gems 22→4, Elk gems 36→15, cluster HP 500→120 (cambc #dev-updates 2026-10-19)"
+    },
+    {
+     "answer": "Builder bot (cambc spring)",
+     "aliases": [
+      "builder bot",
+      "bbot",
+      "builder",
+      "builder rush"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring: self-destruct removed, cost 10→50 Ti, global 50-unit cap, to nerf rush (cambc #potential-balance-patches 2026-03-21)"
+    },
+    {
+     "answer": "Bridges",
+     "aliases": [
+      "bridge"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: 'Bridges were objectively better than conveyors', so cost 10→20 Ti and scaling 1%→5% (cambc #potential-balance-patches 2026-03-21)"
+    },
+    {
+     "answer": "Breach",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring: vision r² 13→2, attack r² 24→13 (cambc #dev-updates 2026-04-06)"
+    },
+    {
+     "answer": "Sentinel (cambc spring)",
+     "aliases": [
+      "sentinel"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: reworked to a 2-round reload with 5 ammo/shot, then 30 Ti and 10 ammo/shot (cambc #potential-balance-patches 03-21, 03-30)"
+    },
+    {
+     "answer": "Gunner (FCL)",
+     "aliases": [
+      "gunner",
+      "gunners"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "FCL: damage 10→7, cost 10→20 Ti, HP 40→25, to reduce early rushes (FCL #updates 2026-08-04)"
+    },
+    {
+     "answer": "Spike",
+     "aliases": [
+      "spike turret"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: banned from the tiles around an enemy Core (FCL #announcements 2026-11-15)"
+    },
+    {
+     "answer": "Launchers (BC2023)",
+     "aliases": [
+      "launcher",
+      "launchers"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "BC2023: 'early game launcher rushes were too strong', so damage was lowered (MIT #announcements 2023-01-24)"
+    },
+    {
+     "answer": "Wells (BC2023)",
+     "aliases": [
+      "well",
+      "wells"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2023: 'wells are nerfed (again)' (MIT #announcements 2023-01-18)"
+    },
+    {
+     "answer": "Explosive trap",
+     "aliases": [
+      "explosive traps",
+      "bomb trap"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2024 v2.0.0: trigger radius √13→√4 (MIT #announcements 2024-01-17)"
+    },
+    {
+     "answer": "Self-healing (BC2024)",
+     "aliases": [
+      "self heal",
+      "healing yourself",
+      "self-healing"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2024 v2.0.0: 'Units can no longer heal themselves' (MIT #announcements 2024-01-17)"
+    },
+    {
+     "answer": "Filling (crumb cost)",
+     "aliases": [
+      "fill",
+      "filling",
+      "water filling"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2024 v2.0.0: filling cost 20→30 crumbs, cooldown 10→30 (MIT #announcements 2024-01-17)"
+    },
+    {
+     "answer": "Defense tower",
+     "aliases": [
+      "defense towers",
+      "defence tower"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2025 v1.3.0: damage 60/65/70→40/50/60, buff +10/15/20→+5/7/9 (MIT #announcements 2025-01-08)"
+    },
+    {
+     "answer": "Tower costs (BC2025)",
+     "aliases": [
+      "towers",
+      "tower cost",
+      "paint tower",
+      "money tower"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2025 v1.3.0: tower costs 100/250/500→1000/2500/5000 chips (MIT #announcements 2025-01-08)"
+    },
+    {
+     "answer": "Muckraker buff",
+     "aliases": [
+      "muckraker",
+      "muckrakers"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2021: 'Muckraker buff exponentiation base decreased from 1.01 to 1.001' (MIT #announcements 2021-01-08)"
+    },
+    {
+     "answer": "Powerups (ByteFight Paint)",
+     "aliases": [
+      "powerup",
+      "power ups",
+      "powerups"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "ByteFight 2026: 'Powerup spawn rates have been significantly reduced' (Bytefight #announcements 2026-03-07)",
+     "gem_reason": "The only nerf in the set from Georgia Tech's ByteFight, and hardly anyone outside it would know it."
+    }
+   ],
+   "sources": [
+    "Discord: Cambridge Battlecode #announcements, #dev-updates, #potential-balance-patches",
+    "Discord: MIT Battlecode #announcements",
+    "Discord: Florent Code League #updates, #announcements",
+    "Discord: Bytefight @ GT #announcements"
+   ]
+  },
+  {
+   "id": "discord-buffed",
+   "prompt": "Name a unit, champion, building or item that got BUFFED mid-season in any battlecode-style competition",
+   "category": "meta",
+   "blurb": "'Prism to the moon!!' Willow got buffed so many times because, in a dev's words, no one was using it.",
+   "answers": [
+    {
+     "answer": "Prism",
+     "aliases": [
+      "prism rework"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "cambc 2026a: passive focus/gem 0.2→1→1.5; 'prism to the moon!!' (cambc #announcements 2026-10-20)"
+    },
+    {
+     "answer": "Willow",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a: strength 45→55, focus 105→120→140; never nerfed (cambc #dev-updates 10-19, #announcements 10-25)"
+    },
+    {
+     "answer": "Marcella",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a: new passive '2 gold per gem tributed', focus 50→60 (cambc #dev-updates 2026-10-19)"
+    },
+    {
+     "answer": "Vesper Vale",
+     "aliases": [
+      "vv",
+      "vesper"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a: passive gold 20%→33%, HP 900→1000 (before her nerfs) (cambc #dev-updates 10-19, #announcements 10-20)"
+    },
+    {
+     "answer": "Vendetta",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: HP 800→1000 (cambc #announcements 2026-10-20)"
+    },
+    {
+     "answer": "Tavi",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: HP 750→900, S2 stun 1.4x→1.6x (cambc #announcements 10-20, 10-25)"
+    },
+    {
+     "answer": "Cassi",
+     "aliases": [
+      "cassi & issac",
+      "cassi and issac"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a Sprint 3: focus 70→100 (cambc #announcements 2026-10-25)"
+    },
+    {
+     "answer": "Issac",
+     "aliases": [
+      "isaac"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a Sprint 3: strength 40→45 (cambc #announcements 2026-10-25)"
+    },
+    {
+     "answer": "Stellar",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: focus/shard 7→8.5, then focus 70→85 at finals (cambc #announcements 10-25, #dev-updates 11-04)"
+    },
+    {
+     "answer": "Ren",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: S1 stun bounced back 0.75x→1.1x (cambc #announcements 2026-10-25)"
+    },
+    {
+     "answer": "Varg",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: strength 40→45→50 (cambc #announcements 10-25, #dev-updates 11-04)"
+    },
+    {
+     "answer": "Monster Emblem",
+     "aliases": [
+      "monster"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a: camp damage 10%→15% (cambc #announcements 2026-10-25)"
+    },
+    {
+     "answer": "Skirmish Emblem",
+     "aliases": [
+      "skirmish"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a finals: champion damage 5%→10% (cambc #dev-updates 2026-11-04)"
+    },
+    {
+     "answer": "Greed Emblem",
+     "aliases": [
+      "greed"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "cambc 2026a: 'supposed to be 35 points not 40', then raised to 40 anyway at finals (cambc #dev-updates 10-25, 11-04)",
+     "gem_reason": "A typo that was 'fixed' and then patched back to the typo's value two weeks later."
+    },
+    {
+     "answer": "Kill reward",
+     "aliases": [
+      "kill gold",
+      "champion kill reward"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a: kill gold 50→100 (cambc #dev-updates 2026-10-19)"
+    },
+    {
+     "answer": "Altar locks",
+     "aliases": [
+      "altar lock",
+      "altar"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a: altar lock HP 3→5 (cambc #dev-updates 2026-10-19)"
+    },
+    {
+     "answer": "Foundry (cambc spring)",
+     "aliases": [
+      "foundry"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: Ti cost 120→40 (cambc #potential-balance-patches 2026-03-28)"
+    },
+    {
+     "answer": "Sentinel (FCL)",
+     "aliases": [
+      "sentinel",
+      "sentinels"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "FCL: HP 30→40, reload 3→2 rounds, as the 'heavy emplacement' (FCL #updates 2026-08-04)"
+    },
+    {
+     "answer": "Voltium",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: one Voltium now makes 2 ammo instead of 1 (FCL #announcements 2026-11-15)"
+    },
+    {
+     "answer": "Beacons (ByteFight Paint)",
+     "aliases": [
+      "beacon",
+      "beacons"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2026: buffed after midseason; players had argued beacons were useless (Bytefight #general 2026-03-22)"
+    },
+    {
+     "answer": "Crusaders (BC2019)",
+     "aliases": [
+      "crusader",
+      "crusaders"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2019 post-sprint: cost dropped to 15 karbonite, vision buffed to r² 49 (MIT #announcements 2019-01-17)"
+    },
+    {
+     "answer": "Castles (BC2019)",
+     "aliases": [
+      "castle",
+      "castles"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2019: 200 HP plus a 10-damage attack in r² 64 (MIT #announcements 2019-01-17)"
+    },
+    {
+     "answer": "Churches (BC2019)",
+     "aliases": [
+      "church",
+      "churches"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2019: buffed to 100 HP (MIT #announcements 2019-01-17)"
+    },
+    {
+     "answer": "Islands / anchors",
+     "aliases": [
+      "island",
+      "islands",
+      "anchor",
+      "anchors",
+      "island healing"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "BC2023: island healing 'was too weak… very few teams found advantages in capturing' (MIT #announcements 2023-01-24)"
+    },
+    {
+     "answer": "Amplifiers",
+     "aliases": [
+      "amplifier"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2023: 'amplifiers saw little use outside of the finals', so they got cheaper (MIT #announcements 2023-01-24)"
+    },
+    {
+     "answer": "Headquarters (BC2023)",
+     "aliases": [
+      "hq",
+      "hqs",
+      "headquarters",
+      "headquarter"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2023: 'HQs attack', plus HQ passive resource gain buffed (MIT #announcements 2023-01-18)"
+    },
+    {
+     "answer": "Wells (BC2023 upgrades)",
+     "aliases": [
+      "well upgrades",
+      "well conversion"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2023: Well Buffs, because upgrading and converting wells was too expensive (MIT #announcements 2023-01-24)"
+    },
+    {
+     "answer": "Soldiers (BC2025)",
+     "aliases": [
+      "soldier",
+      "soldiers"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2025 v1.3.0: soldier damage 20→50 (MIT #announcements 2025-01-08)"
+    },
+    {
+     "answer": "Splashers (BC2025)",
+     "aliases": [
+      "splasher",
+      "splashers"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2025 v1.3.0: splasher damage 50→100 (MIT #announcements 2025-01-08)"
+    },
+    {
+     "answer": "Rat king",
+     "aliases": [
+      "rat kings",
+      "king"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026 v1.2.1: max starting health 500→600 (MIT #announcements 2026-01-22)"
+    },
+    {
+     "answer": "Dirt placement",
+     "aliases": [
+      "dirt",
+      "placing dirt"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "BC2026 v1.2.1: cheese cost for placing dirt 3→0 (MIT #announcements 2026-01-22)",
+     "gem_reason": "Free dirt. A tiny line in a rats-and-cats patch note that only the BC26 diehards will have caught."
+    }
+   ],
+   "sources": [
+    "Discord: Cambridge Battlecode #announcements, #dev-updates, #potential-balance-patches",
+    "Discord: MIT Battlecode #announcements",
+    "Discord: Florent Code League #updates, #announcements",
+    "Discord: Bytefight @ GT #general"
+   ]
+  },
+  {
+   "id": "discord-map-talk",
+   "prompt": "Name a map that players complained about, joked about, or that devs added or fixed mid-season, in any battlecode Discord",
+   "category": "lore",
+   "blurb": "BC26's map list (corridorofdoomanddespair, hatefullattice, starvation...) had people asking: 'Are teh devs going through depression?'",
+   "answers": [
+    {
+     "answer": "ButtonsAndBows",
+     "aliases": [
+      "buttons and bows",
+      "buttonsandbows"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "BC2021: invalid map in the qualifying bracket; devs fixed it and re-ran all quals (the qualifier set came out identical) (MIT #announcements 2021-01-27)"
+    },
+    {
+     "answer": "Sprint 2 tunnel maps",
+     "aliases": [
+      "tunnel maps",
+      "1-wide tunnels",
+      "tunnels"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "BC2026: 'one tunnel map is fine, but surely 4 is a bit excessive'; 'tunnels also at least 2-width pls' (MIT #strategies 2026-01-19)"
+    },
+    {
+     "answer": "corridorofdoomanddespair",
+     "aliases": [
+      "corridor of doom and despair",
+      "corridorofdoom"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "BC2026 map with a bleak name; someone wanted maps introduced like dishes, with this one as 'the appetizer' (MIT #memes 2026-01-25, #ask-teh-devs)"
+    },
+    {
+     "answer": "hatefullattice",
+     "aliases": [
+      "hateful lattice"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026 map name listed in the 'are teh devs depressed' thread (MIT #memes 2026-01-25)"
+    },
+    {
+     "answer": "mercifullattice",
+     "aliases": [
+      "merciful lattice"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "BC2026: a dev's comeback to the doom-names thread: 'hey there's mercifullattice' (MIT #memes 2026-01-25)",
+     "gem_reason": "The devs' one-word defence against the depression allegations. Only people who saw it live will remember."
+    },
+    {
+     "answer": "evileye",
+     "aliases": [
+      "evil eye"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026 map name (MIT #memes, #scrimmages 2026-01)"
+    },
+    {
+     "answer": "knifefight",
+     "aliases": [
+      "knife fight"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026 map name (MIT #memes 2026-01-25)"
+    },
+    {
+     "answer": "starvation",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026 map name, fitting for a cheese economy (MIT #memes 2026-01-25)"
+    },
+    {
+     "answer": "keepout",
+     "aliases": [
+      "keep out"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026 map name (MIT #memes 2026-01-25)"
+    },
+    {
+     "answer": "jail",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026 map name (MIT #memes 2026-01-25); a 'jail' map also turns up in BC2023 throwback chat"
+    },
+    {
+     "answer": "cheeseguardians",
+     "aliases": [
+      "cheese guardians"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026: 18 cheese mines and 10 cats (MIT #strategies 2026-01-22)"
+    },
+    {
+     "answer": "TheHeist",
+     "aliases": [
+      "the heist",
+      "heist"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026: tied for the most cheese mines (18) (MIT #strategies 2026-01-22)"
+    },
+    {
+     "answer": "cattest3",
+     "aliases": [
+      "cat test 3"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026 test map with 30 cats (MIT #memes 2026-01-21)"
+    },
+    {
+     "answer": "DefaultX",
+     "aliases": [
+      "default x"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026: 'just gotta hope they run quals on DefaultX' (MIT #scrimmages 2026-01-23)"
+    },
+    {
+     "answer": "banana",
+     "aliases": [
+      "banana map"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2018: 'banana map now complies with the specs' (MIT #announcements 2018-01-16)"
+    },
+    {
+     "answer": "gemcombat",
+     "aliases": [
+      "gemcombat1",
+      "gemcombat2",
+      "gemcombat3",
+      "gemcombat4",
+      "gemcombat5",
+      "gem combat"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: part of 15 combat maps added after complaints the maps were 'too farm heavy' (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "breadcrumbs",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a anti-farm combat map (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "oasis",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a combat map (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "quarry",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a combat map (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "anvil",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a combat map (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "the_line",
+     "aliases": [
+      "the line"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a combat map (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "vault",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a combat map (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "crater",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a combat map (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "ribs",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a combat map (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "galaxy",
+     "aliases": [
+      "00galaxy"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a combat map; '00galaxy' later became the 'first win ever against the RL bot' challenge (cambc #dev-updates 10-25, #strategy 11-06)"
+    },
+    {
+     "answer": "dunes",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a combat map (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "quadrants",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a: one of the first three maps with the new Golem (cambc #dev-updates 2026-10-20)"
+    },
+    {
+     "answer": "split",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a Golem map (cambc #dev-updates 2026-10-20)"
+    },
+    {
+     "answer": "reverse_spiral",
+     "aliases": [
+      "reverse spiral"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a Golem map (cambc #dev-updates 2026-10-20)"
+    },
+    {
+     "answer": "gem_fields",
+     "aliases": [
+      "gem fields"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a ladder addition (cambc #dev-updates 2026-10-21)"
+    },
+    {
+     "answer": "gemfight",
+     "aliases": [
+      "gem fight"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a ladder addition (cambc #dev-updates 2026-10-21)"
+    },
+    {
+     "answer": "great_wall",
+     "aliases": [
+      "great wall"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a ladder addition (cambc #dev-updates 2026-10-21)"
+    },
+    {
+     "answer": "lost_world",
+     "aliases": [
+      "lost world"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a ladder addition (cambc #dev-updates 2026-10-21)"
+    },
+    {
+     "answer": "road_of_riches",
+     "aliases": [
+      "road of riches"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a ladder addition (cambc #dev-updates 2026-10-21)"
+    },
+    {
+     "answer": "collision",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: the map with an altar 'locked behind walls' (cambc #game-prediction 2026-10-18)"
+    },
+    {
+     "answer": "duels",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring finals map 'the sword one': 'i panicked so hard when i saw duels' (cambc #finalists-2026a 2026-11-10)"
+    },
+    {
+     "answer": "minimaze",
+     "aliases": [
+      "mini maze"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: 'my idea of a good map was just minimaze' (cambc #finalists-2026a 2026-11-10)"
+    },
+    {
+     "answer": "glacierkeep",
+     "aliases": [
+      "glacier keep"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: patched to be symmetric (FCL #updates 2026-08-14)"
+    },
+    {
+     "answer": "valkyrie",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: walls moved because they blocked builder bots near the core (FCL #updates 2026-08-14)"
+    },
+    {
+     "answer": "antler",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "FCL: a player's tooling 'discovered that antler is mislabeled' (FCL #memes 2026-08-13)"
+    },
+    {
+     "answer": "combustible_lemons",
+     "aliases": [
+      "combustible lemons"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "ByteFight 2025: 'what is the map combustible_lemons and should I be worried?' Dev: 'you might notice there's a lot of portals' (Bytefight #general 2025-03-10)",
+     "gem_reason": "Named after a Portal (the game) quote and literally full of portals. A ByteFight-only deep cut."
+    },
+    {
+     "answer": "spiral",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2026: big first-player advantage for domination wins; 'my bot has a bug where it almost always loses on spiral' (Bytefight #general 2026-03)"
+    }
+   ],
+   "sources": [
+    "Discord: MIT Battlecode #memes, #strategies, #scrimmages, #announcements",
+    "Discord: Cambridge Battlecode #dev-updates, #game-prediction, #finalists-2026a, #strategy",
+    "Discord: Florent Code League #updates, #memes",
+    "Discord: Bytefight @ GT #general"
+   ]
+  },
+  {
+   "id": "discord-meme",
+   "prompt": "Name a meme, running joke or catchphrase from any battlecode Discord",
+   "category": "lore",
+   "blurb": "'Engine v1.1.8 has been released! Changes include: - No cats'",
+   "answers": [
+    {
+     "answer": "Cat RNG",
+     "aliases": [
+      "cat rng",
+      "divine intervention",
+      "cats rng",
+      "cat luck"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "BC2026: early games decided by where a cat wandered; '~~cat rng~~ divine intervention' (MIT #scrimmages 2026-01-13)"
+    },
+    {
+     "answer": "prism best fih",
+     "aliases": [
+      "prism best fish"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "cambc 2026a: Pantheon's final team name, which the casters had to read out as champion (cambc #general 2026-11-18)"
+    },
+    {
+     "answer": "fih",
+     "aliases": [
+      "fish",
+      "fih eats all",
+      "fih is king",
+      "fih and chips"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "cambc: nickname for Intercontinental Fish, which swept all three 2026a sprints (cambc #general / #memes)"
+    },
+    {
+     "answer": "Engine v1.1.8: No cats",
+     "aliases": [
+      "no cats",
+      "fake patch notes",
+      "v1.1.8"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026 fake changelog: 'Changes include: - No cats' (MIT #scrimmages 2026-01-17)"
+    },
+    {
+     "answer": "Now rats can pet the cats",
+     "aliases": [
+      "pet the cats",
+      "rats can pet the cats"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026 joke spec change (MIT #scrimmages 2026-01-17)"
+    },
+    {
+     "answer": "Cats in prison",
+     "aliases": [
+      "put the cats in prison",
+      "cat prison"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026: 'every tourney match must have a map with the cats put in prison' (MIT #scrimmages 2026-01-17)"
+    },
+    {
+     "answer": "Bastet",
+     "aliases": [
+      "bastet isn't receptive to my prayers",
+      "praying to bastet"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "BC2026: praying to the cat goddess about variance; a dev replied with the 'evil falling block game' bastet (MIT #scrimmages 2026-01-17)",
+     "gem_reason": "A mythology joke that a dev answered by linking a Tetris variant. A beautiful deep cut."
+    },
+    {
+     "answer": "Coinflip tournament",
+     "aliases": [
+      "coinflip",
+      "coin flip tournament",
+      "sprint 2 decided by coinflip"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026: 'if something doesn't change quals is just gonna be a coinflip tournament' (MIT #scrimmages 2026-01-17)"
+    },
+    {
+     "answer": "Deadline extension guys",
+     "aliases": [
+      "deadline extension",
+      "extend the deadline",
+      "deadline extension tradition"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "MIT: 'this is what the older devs told us so we kept the tradition'; listed as a classic meme (MIT #ask-teh-devs 01-25, #memes 01-31 2026)"
+    },
+    {
+     "answer": "Bc26 never happened",
+     "aliases": [
+      "bc26 never happened"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Off-season denial (MIT #general 2026-05-24)"
+    },
+    {
+     "answer": "bc27 will be about zombies (trust)",
+     "aliases": [
+      "zombies trust",
+      "bc27 zombies"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Off-season prediction joke (MIT #general 2026-05-25)"
+    },
+    {
+     "answer": "go brrr",
+     "aliases": [
+      "paint go brrr",
+      "lattice go brrr"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "'paint go brrr', 'lattice go brrr' (MIT #memes 2026-01-20)"
+    },
+    {
+     "answer": "upsetCaterpillow()",
+     "aliases": [
+      "upsetcaterpillow",
+      "upset caterpillow"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026: 'dw i commented out our upsetCaterpillow() func' (MIT #ask-teh-devs 2026-01-29)"
+    },
+    {
+     "answer": "Internationals are second class citizens",
+     "aliases": [
+      "second class citizens",
+      "only 4 spots"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "MIT: only 4 international finals slots: 'internationals are second class citizens in battlecode' (MIT #ask-teh-devs 2026-02-09)"
+    },
+    {
+     "answer": "Too hosed to remember",
+     "aliases": [
+      "too hosed"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026 dev on fixing bytecode costs after the season: 'we will probably get too hosed to remember' (MIT #ask-teh-devs 2026-01-24)"
+    },
+    {
+     "answer": "Resignbot",
+     "aliases": [
+      "resign bot",
+      "losing to a resignbot"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "'when you lose to a resignbot' (MIT #memes 2026-01-31)"
+    },
+    {
+     "answer": "Spaghetti code",
+     "aliases": [
+      "feed an entire italian school",
+      "spaghetti"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "'I could feed an entire Italian school with the spaghetti in that one file' (MIT #memes 2026-01-23)"
+    },
+    {
+     "answer": "X best girl",
+     "aliases": [
+      "prism best girl",
+      "willow best girl",
+      "stellar best girl",
+      "best girl"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a: team names and debates of the form 'willow best girl' (cambc #memes 10-24, #general 11-13)"
+    },
+    {
+     "answer": "Prism to the moon",
+     "aliases": [
+      "to the moon",
+      "prism to the moon!!"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a: a dev's victory cry after Prism's second buff (cambc #announcements 2026-10-20)"
+    },
+    {
+     "answer": "my fault gng don't let me cook the balance",
+     "aliases": [
+      "don't let me cook the balance",
+      "let me cook",
+      "my fault gng"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: a dev after setting Hunter Emblem to 100 bonus gold (cambc #announcements 2026-10-25)"
+    },
+    {
+     "answer": "java lovers should switch to kotlin",
+     "aliases": [
+      "java lovers should switch to c++",
+      "switch to kotlin",
+      "java lovers"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "cambc 2026a: Kotlin was announced, then dropped over wasm issues, and the joke flipped to '…switch to c++' (cambc #dev-updates 09-19, 10-09)",
+     "gem_reason": "A two-part joke three weeks apart. You only get it if you saw both posts."
+    },
+    {
+     "answer": "lock in",
+     "aliases": [
+      "locked in",
+      "super locked in"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "The constant exhortation in cambc and FCL meme channels (cambc #memes, FCL #memes)"
+    },
+    {
+     "answer": "larp",
+     "aliases": [
+      "larp aura",
+      "no limit to the larp"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc: 'There's no limit to the larp' (cambc #memes 2026-10-24)"
+    },
+    {
+     "answer": "Elo hell",
+     "aliases": [
+      "how to get out of elo hell",
+      "undefined elo hell"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc: a chain from '2200 elo hell' all the way down to 'undefined elo hell' (cambc #memes 2026-11-03)"
+    },
+    {
+     "answer": "Integer underflow petition",
+     "aliases": [
+      "integer underflow",
+      "negative elo"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc: a team going below zero led to a 'petition to add integer underflow to the scoreboard' (cambc #memes 2026-10-20)"
+    },
+    {
+     "answer": "Who made summer time a thing",
+     "aliases": [
+      "daylight saving",
+      "dst",
+      "bst vs gmt"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring: Sprint 3 snapshot taken at 24:00 BST, not GMT: 'who made summer time a thing 💀' (cambc #announcements 2026-04-05)"
+    },
+    {
+     "answer": "Prime Varg",
+     "aliases": [
+      "prime varg",
+      "never forget"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a: 'who remembers prime varg' / 'never forget' (cambc #memes 2026-10-23)"
+    },
+    {
+     "answer": "Sneaky bush campers",
+     "aliases": [
+      "bush camping",
+      "bush campers"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a: 'Literally bush camping' as a top team's secret (cambc #memes 2026-10-17)"
+    },
+    {
+     "answer": "67 / six seven",
+     "aliases": [
+      "67",
+      "6 7",
+      "six seven",
+      "6 x 7"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Spread across every server: '6 x 7' (cambc #memes), a constant set to 67 'for fun' (MIT #general), シックスセブン (FCL #memes), a 67 gif (Bytefight #general)"
+    },
+    {
+     "answer": "Rush meta is cooked",
+     "aliases": [
+      "rush meta",
+      "this rush meta is really cooked",
+      "rushbot counter counter"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL qualifiers week: 'meta is still full of rush' (FCL #general 2026-08-23)"
+    },
+    {
+     "answer": "Pantheon capital",
+     "aliases": [
+      "everyone should buy pantheon",
+      "buy pantheon"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "FCL: 'everyone should buy pantheon rn', 'pantheon capital 🔥' (FCL #memes 2026-08)"
+    },
+    {
+     "answer": "Beacons are balanced",
+     "aliases": [
+      "balanced",
+      "beacons balanced",
+      "beacon carry"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "ByteFight 2026: dev posted 'beacons are actually :balanced: ???' after midseason; 'beacon carry 🙏' (Bytefight #general 2026-03-20)"
+    }
+   ],
+   "sources": [
+    "Discord: MIT Battlecode #memes, #scrimmages, #ask-teh-devs, #general",
+    "Discord: Cambridge Battlecode #memes, #general, #announcements, #dev-updates",
+    "Discord: Florent Code League #memes, #general",
+    "Discord: Bytefight @ GT #general"
+   ]
+  },
+  {
+   "id": "discord-tournament-mishap",
+   "prompt": "Name a tournament mishap (rerun, delay, outage or bracket bug) from any battlecode-style competition",
+   "category": "events",
+   "blurb": "cambc spring took its Sprint 3 snapshot an hour early because of British Summer Time. The streamed one became 'Sprint 2.9'.",
+   "answers": [
+    {
+     "answer": "Sprint 2.9",
+     "aliases": [
+      "sprint 3 (real)",
+      "sprint 3 real",
+      "bst snapshot",
+      "sprint 2.9 snapshot"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "cambc spring: the snapshot was taken at 24:00 BST instead of GMT, so the sprint was rerun as 'Sprint 3 (real)' (cambc #announcements 2026-04-05)"
+    },
+    {
+     "answer": "ButtonsAndBows rerun",
+     "aliases": [
+      "buttonsandbows",
+      "buttons and bows",
+      "bc21 quals rerun",
+      "invalid map rerun"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "BC2021: invalid map, so the whole US & Intl qualifying tournament was re-run; the qualifiers came out the same (MIT #announcements 2021-01-27)"
+    },
+    {
+     "answer": "BC2019 sprint bye bug",
+     "aliases": [
+      "14 bye teams",
+      "bye bug",
+      "sprint byes"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "BC2019: byes landed in upper rounds, so 14 'bye teams' reached the top 64; they awarded the top 4 instead of the top 1 (MIT #announcements 2019-01-16)",
+     "gem_reason": "A bracket so broken they handed out four first prizes. A true historical deep cut."
+    },
+    {
+     "answer": "BC2019 seeding rerun",
+     "aliases": [
+      "seeding rerun",
+      "map generation rerun",
+      "bc19 seeding"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2019: a map-generation bug meant a rerun from the top-4 winners bracket, continued the next day (MIT #announcements 2019-01-21)"
+    },
+    {
+     "answer": "BC2018 sprint delayed 24 hours",
+     "aliases": [
+      "bc18 sprint delay",
+      "sprint delayed",
+      "2018 sprint delay"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2018: sprint tournament and deadline pushed 24 hours (MIT #announcements 2018-01-16)"
+    },
+    {
+     "answer": "BC2018 high school bracket rerun",
+     "aliases": [
+      "high school rerun",
+      "hs bracket mishap"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2018: 'Due to a mishap with the tournament bracket, we needed to rerun part of the high school tournament' (MIT #announcements 2018-01-30)"
+    },
+    {
+     "answer": "Last-minute Clairvoyance stream",
+     "aliases": [
+      "clairvoyance"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2019: the sprint stream started late because devs switched last-minute to Clairvoyance, a competitor-made viewer (MIT #announcements 2019-01-16)"
+    },
+    {
+     "answer": "BC2020 replay upload script broke",
+     "aliases": [
+      "replay script broke",
+      "challonge replays"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2020 sprint: 'the script we were running broke partway through', so replay hashes were posted as a file (MIT #announcements 2020-01-14)"
+    },
+    {
+     "answer": "BC2024 v2.0.0 broke submissions",
+     "aliases": [
+      "v2.0.0",
+      "2.0.0 recompile",
+      "matches wiped"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2024: a breaking update; matches after 2.0.0 were removed and submissions recompiled (MIT #announcements 2024-01-17)"
+    },
+    {
+     "answer": "Website crash at quals",
+     "aliases": [
+      "website crashed",
+      "quals deadline extended",
+      "intl quals extension"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "BC2026: 'DId the website crash?' 'yes', and the international quals deadline was extended by an hour (MIT #ask-teh-devs 2026-01-23)"
+    },
+    {
+     "answer": "Python bots by email",
+     "aliases": [
+      "email python bots",
+      "python submissions",
+      "python upload"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "BC2026: Python submissions weren't fully open, so teams emailed bots for devs to upload by hand (MIT #ask-teh-devs 2026-01-25)"
+    },
+    {
+     "answer": "HS stream delayed",
+     "aliases": [
+      "high school stream delay",
+      "hs stream delayed"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026: 'HS stream likely delayed by at least 1 hr' (MIT #announcements 2026-01-27)"
+    },
+    {
+     "answer": "Water leak in 32-155",
+     "aliases": [
+      "water leak",
+      "32-155 leak"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "BC2026: the usual stream room 'had a water leak' (MIT #ask-teh-devs 2026-01-24)",
+     "gem_reason": "The physical world joined in on the season's misfortunes. Very few people saw that message."
+    },
+    {
+     "answer": "100-minute match timeout",
+     "aliases": [
+      "match timeout",
+      "100 minute match"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026 Sprint 2: a match hit the tournament timeout (MIT #ask-teh-devs 2026-01-24)"
+    },
+    {
+     "answer": "Scrim outage",
+     "aliases": [
+      "scrims failing",
+      "scrimmage outage",
+      "submissions frozen"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026: '50% chance of a scrim not failing', then submissions frozen and unfrozen (MIT #scrimmages / #memes 2026-01-27/28)"
+    },
+    {
+     "answer": "5 MB submission limit",
+     "aliases": [
+      "5mb",
+      "submission too big",
+      "file too large"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026: 'if it's over 5 mb it will fail' (MIT #announcements 2026-01-28)"
+    },
+    {
+     "answer": "Finals maps released late",
+     "aliases": [
+      "finals maps late",
+      "missing finals maps"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026: final-tournament maps were missing until pushed to GitHub (MIT #ask-teh-devs 2026-02-08/09)"
+    },
+    {
+     "answer": "cambc Autumn launch delayed",
+     "aliases": [
+      "launch delayed a day",
+      "autumn launch delay",
+      "vulnerabilities delay"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a: launch moved to 9am the next day over last-minute vulnerabilities (cambc #announcements 2026-10-12)"
+    },
+    {
+     "answer": "Launch-day rate limits",
+     "aliases": [
+      "rate limits",
+      "hitting rate limits"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: 'hitting rate limits! sorting now' (cambc #announcements 2026-10-13)"
+    },
+    {
+     "answer": "Finals stream audio",
+     "aliases": [
+      "audio issues",
+      "trying to fix audio"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a grand finals: 'trying to fix audio everyone sorry' (cambc #announcements 2026-11-18)"
+    },
+    {
+     "answer": "Ranks shifted up by 100",
+     "aliases": [
+      "ranks shifted",
+      "lgm added"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: 'Ranks have been shifted up by 100 (sorry), LGM added' (cambc #dev-updates 2026-04-07)"
+    },
+    {
+     "answer": "cambc intl qualifiers moved for visas",
+     "aliases": [
+      "qualifiers moved",
+      "visa delay"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: intl quals moved to 3 April 'to allow time for visa processing', buried under the April Fools post (cambc #announcements 2026-03-31)"
+    },
+    {
+     "answer": "FCL qualifier deadline shuffle",
+     "aliases": [
+      "deadline moved",
+      "aug 23",
+      "aug 24",
+      "fcl deadline"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: cutoff moved from Aug 25 to Aug 23 for accommodation booking, then pushed to Aug 24 12:00 the same day (FCL #announcements 2026-08-21)"
+    },
+    {
+     "answer": "FCL finals expanded to 32",
+     "aliases": [
+      "top 32",
+      "16 to 32",
+      "finals expanded"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "FCL: 'Instead of the top 16, the top 32 teams… will now qualify' (FCL #announcements 2026-08-18)"
+    },
+    {
+     "answer": "FCL account vs application confusion",
+     "aliases": [
+      "application status",
+      "not accepted",
+      "league.florent.vc"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: an account wasn't the same as being accepted; you needed a separate application (FCL #announcements 2026-07-29)"
+    },
+    {
+     "answer": "FCL 'new rotation is in play' mistake",
+     "aliases": [
+      "wrong rotation",
+      "new map rotation",
+      "sprint map pool"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "FCL: a reminder wrongly said the 15 new sprint maps were in ladder rotation (FCL #updates 2026-10-29)"
+    },
+    {
+     "answer": "ByteFight down from a dev bug",
+     "aliases": [
+      "bytefight down",
+      "bug i introduced"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2025: 'We were down last night bc of a bug I introduced yesterday 😔' (Bytefight #announcements 2025-03-13)"
+    },
+    {
+     "answer": "ByteFight ladder paused for wrong bots",
+     "aliases": [
+      "ladder paused",
+      "incorrect bots",
+      "stuck matches"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2025: matchmaking paused to fix incorrect bots in matches, then stuck matches rescheduled (Bytefight #announcements 2025-03-16/17)"
+    },
+    {
+     "answer": "ByteFight midseason stream issues",
+     "aliases": [
+      "hacked together a solution",
+      "stream issues"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2026: 'Apologies for stream issues, we've hacked together a solution' (Bytefight #announcements 2026-03-20)"
+    },
+    {
+     "answer": "ByteFight one-hour deadline extensions",
+     "aliases": [
+      "deadline extended",
+      "9 pm",
+      "extended by 1 hour"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "ByteFight 2026: both the midseason and final deadlines moved 8 PM→9 PM (Bytefight #announcements 2026-03-19, 04-02)"
+    },
+    {
+     "answer": "ByteFight opening-day replay bug",
+     "aliases": [
+      "client replay bug",
+      "replay bug"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2026: client bugs stopped replays on launch night (Bytefight #announcements 2026-03-06)"
+    },
+    {
+     "answer": "No Linux client",
+     "aliases": [
+      "linux client",
+      "no linux"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "ByteFight 2026: 'we have no one in our team who has a Linux and can build a Linux client' (Bytefight #announcements 2026-03-22)"
+    }
+   ],
+   "sources": [
+    "Discord: MIT Battlecode #announcements, #ask-teh-devs, #scrimmages, #memes",
+    "Discord: Cambridge Battlecode #announcements, #dev-updates",
+    "Discord: Florent Code League #announcements, #updates",
+    "Discord: Bytefight @ GT #announcements"
+   ]
+  },
+  {
+   "id": "discord-prize-perk",
+   "prompt": "Name a prize, award or perk (beyond plain placement cash) offered to competitors in any battlecode-style competition",
+   "category": "events",
+   "blurb": "The FCL finalists' poker night crowned a 'Florent Poker Night Champion Medallion' winner, from team Atlas.",
+   "answers": [
+    {
+     "answer": "Amplitude internships",
+     "aliases": [
+      "amplitude",
+      "internship at amplitude"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "MIT 2025 & 2026: every member of the winning team was offered an Amplitude internship (MIT #announcements 2026-01-30)"
+    },
+    {
+     "answer": "Engine Breaker prize",
+     "aliases": [
+      "engine breaker"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Battlehack 2020: $750 split among teams finding major engine bugs (MIT #announcements 2020-04)"
+    },
+    {
+     "answer": "L33t H4ck3r prize",
+     "aliases": [
+      "l33t h4ck3r",
+      "leet hacker",
+      "sandbox escape prize"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "Battlehack 2020: $750 for escaping the sandbox into the servers (MIT #announcements 2020-04)",
+     "gem_reason": "A prize for hacking the organisers' own servers, spelled in leetspeak. It's iconic and obscure."
+    },
+    {
+     "answer": "Best Devlog Series prize",
+     "aliases": [
+      "best devlog",
+      "devlog prize",
+      "regression games prize"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "MIT BC2023: from Regression Games, $250, later $400 and $800, plus internship interviews (MIT #announcements 2023-01)"
+    },
+    {
+     "answer": "Best Strategy Report prize",
+     "aliases": [
+      "strategy report prize",
+      "argus labs prize"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "MIT BC2023: from Argus Labs, with a swag box (MIT #announcements 2023-01)"
+    },
+    {
+     "answer": "Class credit for beating Reference Player",
+     "aliases": [
+      "reference player",
+      "iap credit",
+      "class credit",
+      "7/10 vs reference player"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "MIT IAP: win 7/10 vs 'Reference Player' to pass the class (MIT #announcements 2023-2026)"
+    },
+    {
+     "answer": "Free food",
+     "aliases": [
+      "free pizza",
+      "chipotle",
+      "burritos",
+      "dinner",
+      "free food"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "MIT lectures/AMA (Chipotle, burritos in 32-155), ByteFight finals ('free pizza', '>Free food') (MIT & Bytefight #announcements)"
+    },
+    {
+     "answer": "Estimathon prizes",
+     "aliases": [
+      "estimathon"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "MIT BC2026: 'if you won an estimathon prize, please fill out the prize form' (MIT #announcements 2026-02-11)"
+    },
+    {
+     "answer": "Postmortem prize",
+     "aliases": [
+      "postmortem",
+      "best postmortem"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc spring: 1st Pantheon, 2nd Something Else, 3rd cheesynachos (cambc #announcements 2026-05-23)"
+    },
+    {
+     "answer": "HRT office visit",
+     "aliases": [
+      "hrt",
+      "hudson river trading visit",
+      "battle it out at hrt"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a finalists: an office visit at HRT with flights and 4 nights covered (MIT #announcements cross-post 2026-09-23; cambc #finalists-announcements-2026a)"
+    },
+    {
+     "answer": "Covered travel / travel stipends",
+     "aliases": [
+      "travel stipend",
+      "flights covered",
+      "accommodation",
+      "travel"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc (flights + accommodation), UNSW (travel up to a cap), FCL (Nordic €200 / Europe €350 / world €800 stipends) (FCL #announcements 2026-08-04)"
+    },
+    {
+     "answer": "Nintendo Switch 2 giveaway",
+     "aliases": [
+      "switch 2",
+      "nintendo switch"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a opening ceremony giveaway (cambc #announcements 2026-10)"
+    },
+    {
+     "answer": "Ladder-rank Discord colours",
+     "aliases": [
+      "social hierarchy",
+      "rank colours",
+      "role colors"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring: 'We now have a social hierarchy!' Higher rank, cooler colour (cambc #announcements 2026-03-20)"
+    },
+    {
+     "answer": "Runner-up Discord role",
+     "aliases": [
+      "cambc '26 runner up",
+      "runner up role"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: a 'cambc '26 runner up' role (cambc #finalists-2026 2026-05-22)"
+    },
+    {
+     "answer": "Audeze Maxwell 2 headphones",
+     "aliases": [
+      "audeze",
+      "maxwell 2",
+      "headphones",
+      "gaming headset"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL Opening Sprint prize for each member of the winning team, Pantheon (FCL #announcements 2026-08-05/08)"
+    },
+    {
+     "answer": "reMarkable Paper Pure",
+     "aliases": [
+      "remarkable",
+      "remarkable paper"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL Gambit Sprint winner's prize (won by ph) (FCL #announcements 2026-08-15)"
+    },
+    {
+     "answer": "Claude API credits",
+     "aliases": [
+      "claude credits",
+      "claude tokens",
+      "referral credits",
+      "$25 claude"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "FCL referrals: invite 5 friends, get $25 in Claude API credits (FCL #announcements 2026-07-20)"
+    },
+    {
+     "answer": "Florent Code League Alumni membership",
+     "aliases": [
+      "fcl alumni",
+      "lifetime membership",
+      "alumni"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL finalists: lifetime membership with poker nights, founder dinners and retreats (FCL #announcements 2026-07-27)"
+    },
+    {
+     "answer": "Florent Poker Night Champion Medallion",
+     "aliases": [
+      "poker night",
+      "poker medallion",
+      "champion medallion"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "FCL finals weekend poker night hosted by a pro player; won by someone from team Atlas (FCL #announcements 2026-08-12, 08-30)",
+     "gem_reason": "A medal for poker at a bot-programming final. Pure Florent energy, and very few people outside Stockholm know it."
+    },
+    {
+     "answer": "Nordic division prizes",
+     "aliases": [
+      "best nordic student team",
+      "nordic division",
+      "nordic prize"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL split prizes into International and Nordic divisions: 'the field… is dominated by experienced battlecoders from abroad' (FCL #announcements 2026-08-10)"
+    },
+    {
+     "answer": "Best Industry Team prize",
+     "aliases": [
+      "industry team",
+      "best industry"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "FCL's original €4,000 category before the restructure (FCL #announcements 2026-07-27)"
+    },
+    {
+     "answer": "Mechanical keyboards",
+     "aliases": [
+      "qk75n",
+      "bridge75",
+      "keyboards",
+      "keyboard"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2025: QK75N (1st) and Bridge75 (2nd) keyboards (Bytefight #announcements 2025-03-07)"
+    },
+    {
+     "answer": "Commemorative plaque",
+     "aliases": [
+      "plaque"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2025 top 3 (Bytefight #announcements 2025-03-07)"
+    },
+    {
+     "answer": "Resume book",
+     "aliases": [
+      "resume book",
+      "resumes to google",
+      "upload resume"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "ByteFight top 8: resumes sent to Google, later Millennium & Palantir (Bytefight #announcements 2025-03-11, 2026-04-13)"
+    },
+    {
+     "answer": "Millennium mentoring",
+     "aliases": [
+      "millennium",
+      "1:1 mentoring",
+      "early internship applications"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2026 top 8 + midseason winner: 1:1 resume reviews and interview prep (Bytefight #announcements 2026-04-02)"
+    },
+    {
+     "answer": "Gift cards",
+     "aliases": [
+      "gift card"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "ByteFight 2026: prize money was paid as gift cards (Bytefight #announcements 2026-04-03)"
+    }
+   ],
+   "sources": [
+    "Discord: MIT Battlecode #announcements",
+    "Discord: Cambridge Battlecode #announcements, #finalists-2026",
+    "Discord: Florent Code League #announcements",
+    "Discord: Bytefight @ GT #announcements"
+   ]
+  },
+  {
+   "id": "discord-nickname",
+   "prompt": "Name a nickname or abbreviation that a battlecode Discord used for a unit, champion, team or bot",
+   "category": "lore",
+   "blurb": "Rat king, a.k.a. 'Big Bro', according to at least one BC26 codebase.",
+   "answers": [
+    {
+     "answer": "Teh Devs",
+     "aliases": [
+      "teh devs",
+      "the devs"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "The organisers, in every MIT channel and in channel names (#ask-teh-devs)"
+    },
+    {
+     "answer": "fih",
+     "aliases": [
+      "fish"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "Intercontinental Fish (cambc 2026a), and the :fih: / :pensive_fih: emoji (cambc #general/#memes)"
+    },
+    {
+     "answer": "VV",
+     "aliases": [
+      "vv"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Vesper Vale (cambc #strategy, #memes 2026-10/11)"
+    },
+    {
+     "answer": "HoR",
+     "aliases": [
+      "hor",
+      "h.o.r."
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Heart of Ruin (cambc #general 2026-11-18)"
+    },
+    {
+     "answer": "The cats",
+     "aliases": [
+      "cat twins",
+      "two cats one plan"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Cassi & Issac; the placeholder lore said 'Two cats, one plan' (cambc #strategy 10-15, #lore-discussion 09-16)"
+    },
+    {
+     "answer": "ptn",
+     "aliases": [
+      "ptn"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Pantheon: 'ptn v1 vs fih v1' (cambc #memes 2026-11-11)"
+    },
+    {
+     "answer": "T1",
+     "aliases": [
+      "t1",
+      "pantheon aka newer team"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "Official Sprint 3 results: 'Pantheon (aka newer team) (aka T1)' (cambc #announcements 2026-11-01)",
+     "gem_reason": "The organisers themselves gave a team esports-dynasty branding in an official results post."
+    },
+    {
+     "answer": "o*ford",
+     "aliases": [
+      "oford",
+      "o*ford"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring: after the April Fools 'Oxford' regex ban, the Oxford name got censored (cambc #finalists-2026 2026-05-03)"
+    },
+    {
+     "answer": "Prism best fih",
+     "aliases": [
+      "prism best fish"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Pantheon's 2026a finals name (cambc #general 2026-11-18)"
+    },
+    {
+     "answer": "bbot",
+     "aliases": [
+      "bbots"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Builder bot, cambc spring: 'why are the bbots 100m wide' (cambc #lore-discussion 2026-04-06)"
+    },
+    {
+     "answer": "Big Bro",
+     "aliases": [
+      "big bro"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "BC2026 rat king: 'i've def referred to rat king as Big Bro a few times in my code', and a dev answered 'YESSSS BIG BROOO' (MIT #strategies 2026-01-28)",
+     "gem_reason": "One player's code comment that a dev went on to celebrate in caps."
+    },
+    {
+     "answer": "Fat rats",
+     "aliases": [
+      "fat rat",
+      "big fat rat king"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026: rats carrying piles of dropped cheese (MIT #strategies / #memes 2026-01-28)"
+    },
+    {
+     "answer": "Cat magnet",
+     "aliases": [
+      "cat magnet bot"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026: a bot that attracted cats until it cut its squeaks (MIT #strategies 2026-01-15)"
+    },
+    {
+     "answer": "Ratnapping",
+     "aliases": [
+      "ratnap",
+      "ratnaps"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "BC2026: grabbing and throwing enemy rats, 'a huge part of the game' (MIT #strategies 2026-01-18)"
+    },
+    {
+     "answer": "The spin",
+     "aliases": [
+      "the sweep",
+      "spin"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026: turning in 45° steps to peek around the vision cone (MIT #strategies 2026-01-15)"
+    },
+    {
+     "answer": "Rushbot",
+     "aliases": [
+      "rush bot",
+      "rushbots",
+      "rush detector"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "FCL qualifiers: 'are people actually making rush detectors' (FCL #general 2026-08-23)"
+    },
+    {
+     "answer": "COMMNET",
+     "aliases": [
+      "doctrine update",
+      "commnet"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring: patch notes posted in-universe by 'COMMNET' as Meridian Industries 'doctrine updates' (cambc #dev-updates 2026-03-22)"
+    },
+    {
+     "answer": "Sprint 3 (real)",
+     "aliases": [
+      "sprint 3 real"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring: the rerun after the BST snapshot blunder (cambc #announcements 2026-04-05)"
+    },
+    {
+     "answer": "Red Dragon",
+     "aliases": [
+      "red dragon"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring April Fools: the anti-Blue Dragon building (cambc #announcements 2026-03-31)"
+    },
+    {
+     "answer": "HerbertFS",
+     "aliases": [
+      "herbertbfs",
+      "herbert fs"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc: joke 'O(N) pathfinding' in fake-algorithm brags (cambc #memes 2026-10-24)"
+    },
+    {
+     "answer": "Old But Gold",
+     "aliases": [
+      "obg"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026 veteran team, and the ladder's measuring stick ('Old But Gold overfit ✅') (MIT #strategies / #scrimmages 2026-01)"
+    }
+   ],
+   "sources": [
+    "Discord: Cambridge Battlecode #memes, #general, #strategy, #announcements, #dev-updates, #lore-discussion",
+    "Discord: MIT Battlecode #strategies, #scrimmages, #ask-teh-devs",
+    "Discord: Florent Code League #general"
+   ]
+  },
+  {
+   "id": "discord-ai-moment",
+   "prompt": "Name a way AI coding tools (Claude, Codex, LLMs) showed up in a battlecode Discord in 2026",
+   "category": "events",
+   "blurb": "'we gonna do interviews at the finals and everyone gonna say \"idk claude did it\" 😭'",
+   "answers": [
+    {
+     "answer": "idk claude did it",
+     "aliases": [
+      "claude did it"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "cambc dev predicting finalist interviews (cambc #general 2026-11-13)"
+    },
+    {
+     "answer": "Claude API credits for referrals",
+     "aliases": [
+      "claude credits",
+      "referral credits",
+      "claude tokens"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "FCL: invite 5 friends, get $25 of Claude API credits (FCL #announcements 2026-07-20)"
+    },
+    {
+     "answer": "Claudus Maximus",
+     "aliases": [
+      "claudus"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a team name; 4th at the finals (cambc #announcements 2026-11-18)"
+    },
+    {
+     "answer": "make no mistakes",
+     "aliases": [
+      "make me 100 more make no mistakes"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Prompt-meme: 'here are the ladder maps, make me 100 more, make no mistakes' (cambc #memes 2026-11-03)"
+    },
+    {
+     "answer": "LLMs scraping public repos",
+     "aliases": [
+      "private your repos",
+      "public repo warning",
+      "code scraping"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc: 'a few cases of LLMs scraping public repos and copying code'; make repos private (cambc #announcements 2026-11-09)"
+    },
+    {
+     "answer": "tokenmaxxing",
+     "aliases": [
+      "claudemaxing",
+      "claudemaxxing",
+      "tokenmaxing"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "'tokenmaxxing is not the strat'; 'cries in manual code whilst tm8s are claudemaxing' (cambc #memes 2026-10-20)"
+    },
+    {
+     "answer": "Claude found engine exploits",
+     "aliases": [
+      "engine is cooked",
+      "meme tournament exploit"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc meme tournament: 'it found like 10 more vulnerabilities' (cambc #strategy 2026-05-09)"
+    },
+    {
+     "answer": "Code quality tier list by Claude",
+     "aliases": [
+      "code quality tier list",
+      "tier list courtesy of claude"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring finalists' 'code quality tier list, courtesy of claude' (cambc #announcements 2026-05-02)"
+    },
+    {
+     "answer": "Codex-found Tavi shard trick",
+     "aliases": [
+      "tavi trick",
+      "buy sell shards",
+      "codex trick"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc 2026a: buy health shards and sell them instantly on spawn (cambc #strategy 2026-11-03)"
+    },
+    {
+     "answer": "$100 challenge vs subscribe to caterpillow",
+     "aliases": [
+      "caterpillow challenge",
+      "$100 challenge",
+      "beat caterpillow 10-0"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Post-BC26: $100 to anyone who beats the champion bot 10-0; frontier models overnight 'didn't find a single improvement' (MIT #general 2026-08-30)"
+    },
+    {
+     "answer": "BC27 going agentic",
+     "aliases": [
+      "full agentic",
+      "ai has taken over",
+      "agentic"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "'mitbc 2026 was purely handcoded, then ai has taken over' (MIT #general 2026-11-25/27)"
+    },
+    {
+     "answer": "AI context file / agents.md in the docs",
+     "aliases": [
+      "agents.md",
+      "ai context file",
+      "ai context"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "FCL shipped an 'AI context file' and agents.md with every rules update (FCL #updates 2026-08-04)",
+     "gem_reason": "The first battlecode-style competition to officially ship docs for your agent, not for you."
+    },
+    {
+     "answer": "AI-generated idea sketches",
+     "aliases": [
+      "ai sketches",
+      "ai generated images"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "FCL 2027 idea posts: 'The images are AI-generated sketches' (FCL #announcements 2026-09-25)"
+    },
+    {
+     "answer": "blame claude",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL meme after a bot's attack animation dealt no damage (FCL #memes 2026-08-08)"
+    },
+    {
+     "answer": "Reminding Claude that conveyors are walkable",
+     "aliases": [
+      "conveyors are walkable"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "'this is like the 6th time I've had to remind claude that conveyors are walkable' (FCL #memes 2026-08-19)"
+    },
+    {
+     "answer": "Codex 'discard the change'",
+     "aliases": [
+      "it was 4-6 and it's still 4-6",
+      "discard the change"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "'codex literally says \"it was 4-6 and it's still 4-6, discard the change\" without even looking at the game' (FCL #memes 2026-08-16)",
+     "gem_reason": "Every agent-driven bot dev has lived this. Instant recognition for the few who saw it."
+    },
+    {
+     "answer": "Python isn't programming chain",
+     "aliases": [
+      "if claude isn't programming",
+      "bits aren't programming"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "'if claude isn't programming then python isn't programming… bits aren't programming' (cambc #memes 2026-10-20)"
+    }
+   ],
+   "sources": [
+    "Discord: Cambridge Battlecode #general, #memes, #strategy, #announcements",
+    "Discord: Florent Code League #announcements, #updates, #memes",
+    "Discord: MIT Battlecode #general"
+   ]
+  },
+  {
+   "id": "discord-midseason-addition",
+   "prompt": "Name a mechanic, unit, building or method that was ADDED to a battlecode-style game after its season had already started",
+   "category": "meta",
+   "blurb": "FCL turned a finished season into a live-service game: Voltium, the Spike, Mines and floating islands, each with its own test sprint.",
+   "answers": [
+    {
+     "answer": "Heart of Ruin",
+     "aliases": [
+      "hor"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "cambc 2026a: new champion one week in (cambc #dev-updates 2026-10-19)"
+    },
+    {
+     "answer": "Golem",
+     "aliases": [
+      "golem camp"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc 2026a: new camp, 5000 HP, 120 strength, range 4 ('since when did golems have giga range') (cambc #dev-updates 10-19, #memes 10-19)"
+    },
+    {
+     "answer": "New emblems at Sprint 3",
+     "aliases": [
+      "new items",
+      "treasure emblem",
+      "monster emblem",
+      "skirmish emblem"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: 'New Items!' with the Sprint 3 patch (cambc #announcements 2026-10-25)"
+    },
+    {
+     "answer": "Draft fuel x10",
+     "aliases": [
+      "draft fuel",
+      "first turn fuel"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc 2026a: draft first-turn fuel x10 (cambc #announcements 2026-10-25)"
+    },
+    {
+     "answer": "Gunner rotation",
+     "aliases": [
+      "gunners rotate",
+      "gunner rotate"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring: 'Gunners can now rotate to any direction' (cambc #dev-updates 2026-03-31)"
+    },
+    {
+     "answer": "Builder bot attack",
+     "aliases": [
+      "builder attack",
+      "builder bots can attack"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring: builders got a weak 2 Ti for 2 damage attack when self-destruct was removed (cambc #potential-balance-patches 2026-03-21)"
+    },
+    {
+     "answer": "Global unit cap",
+     "aliases": [
+      "50 unit cap",
+      "unit cap"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc spring: 50 units per team (cambc #potential-balance-patches 2026-03-21)"
+    },
+    {
+     "answer": "Axionite to titanium conversion",
+     "aliases": [
+      "ax to ti",
+      "core conversion",
+      "convert axionite"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: convert 1 Ax to 4 Ti in the core (cambc #potential-balance-patches 2026-03-28)"
+    },
+    {
+     "answer": "Legendary Grandmaster rank",
+     "aliases": [
+      "lgm",
+      "legendary grandmaster"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring: 'LGM added'; Pantheon were the first '(real)' LGMs (cambc #dev-updates 04-07, #featured-games 04-26)"
+    },
+    {
+     "answer": "Voltium",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "FCL: rare ore near the map centre, the only source of ammo (FCL #announcements 2026-10-17)"
+    },
+    {
+     "answer": "Spike",
+     "aliases": [
+      "spike turret"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "FCL: close-range turret that hits all 8 neighbours, Cores included (FCL #announcements 2026-10-17)"
+    },
+    {
+     "answer": "Islands and the pit",
+     "aliases": [
+      "islands",
+      "floating islands",
+      "pit"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: maps split into two floating islands; wide gaps make thrown bots fall (FCL #announcements 2026-11-15)"
+    },
+    {
+     "answer": "Mine",
+     "aliases": [
+      "mines",
+      "land mine"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "FCL: invisible building that removes the first enemy to step on it (FCL #announcements 2026-11-15)"
+    },
+    {
+     "answer": "VOID tiles",
+     "aliases": [
+      "void",
+      "environment.void"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "FCL 2.6.0: the pit became real Environment.VOID tiles (FCL #updates 2026-11-17)",
+     "gem_reason": "It looks like a footnote, but it moved every coordinate on the far island. The bot-breaking detail the diehards remember."
+    },
+    {
+     "answer": "Best-of-7 ladder",
+     "aliases": [
+      "bo7",
+      "best of 7"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "FCL: ladder matches became best of 7 (FCL #announcements 2026-10-17)"
+    },
+    {
+     "answer": "Flying rats impassable",
+     "aliases": [
+      "flying rats",
+      "thrown rats collide",
+      "colliding flying rats"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2026 v1.2.2: thrown rats became impassable and colliding ones both drop (MIT #announcements 2026-01-23)"
+    },
+    {
+     "answer": "Cat traps after a backstab",
+     "aliases": [
+      "cat traps",
+      "backstab cat traps"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026 v1.2.1/1.2.2: backstabbed teams can build cat traps for 100 turns (MIT #announcements 2026-01-22/23)"
+    },
+    {
+     "answer": "Choose how much cheese to pick up",
+     "aliases": [
+      "partial cheese pickup",
+      "cheese pickup amount"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2026 v1.2.1 (MIT #announcements 2026-01-22)"
+    },
+    {
+     "answer": "Signal origin visible",
+     "aliases": [
+      "signal origin",
+      "see signal origin"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "BC2019 post-sprint: 'Robots can now see the origin location of signals' (MIT #announcements 2019-01-17)"
+    },
+    {
+     "answer": "Custom map files (.bc18t)",
+     "aliases": [
+      "bc18t",
+      "custom maps",
+      "map files"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2018: a text-editor-friendly map format released mid-season (MIT #announcements 2018-01-12)"
+    },
+    {
+     "answer": "Cloud sensing methods",
+     "aliases": [
+      "sense clouds",
+      "clouds methods"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2023 1.3.0: new methods for sensing clouds (MIT #announcements 2023-01-15)"
+    },
+    {
+     "answer": "expose()",
+     "aliases": [
+      "rc.expose",
+      "expose"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2021: new RobotController.expose(int id) (MIT #announcements 2021-01-08)"
+    },
+    {
+     "answer": "Sensing overloads (minLead)",
+     "aliases": [
+      "sensenearbylocationswithlead",
+      "minlead overload"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "BC2022: senseNearbyLocationsWithLead/Gold gained center and min-amount overloads (MIT #announcements 2022-01)"
+    },
+    {
+     "answer": "Beacons on neutral tiles",
+     "aliases": [
+      "neutral beacons",
+      "beacon placement"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2026: beacons can now be placed on neutral tiles (Bytefight #announcements 2026-03-07)"
+    },
+    {
+     "answer": "Map builder",
+     "aliases": [
+      "map editor",
+      "client 1.3.0"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "ByteFight 2026: client 1.3.0 added a map builder page (Bytefight #announcements 2026-03-12)"
+    }
+   ],
+   "sources": [
+    "Discord: Cambridge Battlecode #dev-updates, #announcements, #potential-balance-patches, #featured-games",
+    "Discord: Florent Code League #announcements, #updates",
+    "Discord: MIT Battlecode #announcements",
+    "Discord: Bytefight @ GT #announcements"
+   ]
+  },
+  {
+   "id": "discord-custom-emoji",
+   "prompt": "Name a custom emoji from an official battlecode Discord server",
+   "category": "lore",
+   "blurb": "The bunnies run MIT; the fih runs Cambridge. :bunny3: was the most-used custom emoji in the MIT dump.",
+   "answers": [
+    {
+     "answer": "bunny",
+     "aliases": [
+      "bunny1",
+      "bunny2",
+      "bunny3",
+      "bunny4",
+      "bunny5",
+      "bunny6",
+      ":bunny3:",
+      "bunnies"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "MIT server; :bunny3: is the most used, and devs sign changelogs with :bunny6: (MIT #announcements/#changelog/#general)"
+    },
+    {
+     "answer": "pensive_fih",
+     "aliases": [
+      ":pensive_fih:",
+      "pensive fih"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "cambc's most-spammed fish emoji (cambc #general/#memes)"
+    },
+    {
+     "answer": "fih",
+     "aliases": [
+      ":fih:"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc; it even shows up in the Bytefight server (cambc #general, Bytefight #general)"
+    },
+    {
+     "answer": "KEK",
+     "aliases": [
+      ":kek:"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "cambc's top laughing emoji (cambc #memes)"
+    },
+    {
+     "answer": "ryth_thumbsup",
+     "aliases": [
+      ":ryth_thumbsup:",
+      "ryth thumbs up"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Champion emoji used in cambc dev posts, e.g. the Greed Emblem typo (cambc #dev-updates 2026-10-25)"
+    },
+    {
+     "answer": "stellar_delight",
+     "aliases": [
+      ":stellar_delight:",
+      "stellar delight"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc champion emoji (cambc #announcements)"
+    },
+    {
+     "answer": "cassi_issac_sideeye",
+     "aliases": [
+      ":cassi_issac_sideeye:",
+      "cassi issac sideeye"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "cambc champion emoji (cambc #announcements)",
+     "gem_reason": "The champion pair giving the side-eye. Only people who looked closely at dev posts would know it."
+    },
+    {
+     "answer": "cat_pounce",
+     "aliases": [
+      ":cat_pounce:",
+      "cat pounce"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "MIT BC2026 cat emoji, the most used of the cat set (MIT #memes/#strategies)"
+    },
+    {
+     "answer": "cat_idle",
+     "aliases": [
+      ":cat_idle:"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "MIT BC2026 cat emoji"
+    },
+    {
+     "answer": "cat_feed",
+     "aliases": [
+      ":cat_feed:"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "MIT BC2026 cat emoji"
+    },
+    {
+     "answer": "cat_scratch",
+     "aliases": [
+      ":cat_scratch:"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "MIT BC2026 cat emoji"
+    },
+    {
+     "answer": "cheddarratking",
+     "aliases": [
+      ":cheddarratking:",
+      "cheddar rat king"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "MIT BC2026: the Cheddar team's rat king"
+    },
+    {
+     "answer": "amplifier",
+     "aliases": [
+      ":amplifier:"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "MIT BC2023 unit emoji, still used in later announcements (MIT #announcements 2023-02-01)"
+    },
+    {
+     "answer": "launcher",
+     "aliases": [
+      ":launcher:"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "MIT BC2023 unit emoji"
+    },
+    {
+     "answer": "carrier",
+     "aliases": [
+      ":carrier:"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "MIT BC2023 unit emoji: 'spinny carrier go weeeee' (MIT #general)"
+    },
+    {
+     "answer": "healer",
+     "aliases": [
+      ":healer:"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "MIT BC2018-era unit emoji (MIT #memes)"
+    },
+    {
+     "answer": "goldrune",
+     "aliases": [
+      ":goldrune:",
+      "gold rune"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "MIT server emoji"
+    },
+    {
+     "answer": "silverrune",
+     "aliases": [
+      ":silverrune:",
+      "silver rune"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "MIT server emoji"
+    },
+    {
+     "answer": "partyblob",
+     "aliases": [
+      ":partyblob:",
+      "party blob"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "MIT server emoji"
+    },
+    {
+     "answer": "woem",
+     "aliases": [
+      ":woem:"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "MIT server emoji"
+    },
+    {
+     "answer": "tower1",
+     "aliases": [
+      ":tower1:"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "MIT BC2025-era tower emoji"
+    },
+    {
+     "answer": "splitter_e_gold",
+     "aliases": [
+      ":splitter_e_gold:",
+      "splitter"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc spring building emoji (Splitter)"
+    },
+    {
+     "answer": "pensivecow",
+     "aliases": [
+      ":pensivecow:",
+      "pensive cow"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc server emoji"
+    },
+    {
+     "answer": "moyaifish",
+     "aliases": [
+      ":moyaifish:",
+      "moyai fish"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc server emoji"
+    },
+    {
+     "answer": "ferrisCluelesser",
+     "aliases": [
+      ":ferriscluelesser:",
+      "ferris clueless"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "cambc: Ferris the Rust crab, but clueless",
+     "gem_reason": "A Rust-mascot pun emoji in a server where Rust was a first-class bot language."
+    },
+    {
+     "answer": "sadge",
+     "aliases": [
+      ":sadge:"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Bytefight server: 'just a skill issue then :sadge:'"
+    },
+    {
+     "answer": "balanced",
+     "aliases": [
+      ":balanced:"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Bytefight: 'beacons are actually :balanced: ???' (Bytefight #general 2026-03-20)"
+    },
+    {
+     "answer": "cooked",
+     "aliases": [
+      ":cooked:"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Bytefight server emoji"
+    },
+    {
+     "answer": "Gobber",
+     "aliases": [
+      ":gobber:"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "FCL server emoji"
+    }
+   ],
+   "sources": [
+    "Discord: MIT Battlecode (all read channels)",
+    "Discord: Cambridge Battlecode (all read channels)",
+    "Discord: Bytefight @ GT #general",
+    "Discord: Florent Code League #general"
+   ]
+  },
+  {
+   "id": "cambc-april-fools-2026",
+   "prompt": "Name a change from Cambridge Battlecode's April Fools 'hot-fix' against Blue Dragon (spring 2026)",
+   "category": "cambc",
+   "blurb": "'Due to the continued dominance of blue dragon, we have decided to implement a hot-fix to level the playing field!' (cambc #announcements, 31 March 2026)",
+   "answers": [
+    {
+     "answer": "Red Dragon",
+     "aliases": [
+      "red dragon building"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "New 400 Ti building that one-shots the enemy core from anywhere, but only against Blue Dragon"
+    },
+    {
+     "answer": "Oxford teams ladder-banned",
+     "aliases": [
+      "oxford ban",
+      "oxford",
+      "regex ban"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "'All teams with names containing Oxford are now ladder banned to prevent espionage. Attempts to evade the regex will be punished.'"
+    },
+    {
+     "answer": "Red Dragon lootboxes",
+     "aliases": [
+      "lootboxes",
+      "lootbox"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "'Red Dragon lootboxes are now available to purchase on the platform'"
+    },
+    {
+     "answer": "Rank by Discord message count",
+     "aliases": [
+      "elo removed",
+      "message count",
+      "rank by messages"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "'We have removed elo due to complaints about unfairness… Rank will now be determined by the number of messages sent in the discord.'"
+    },
+    {
+     "answer": "Breaking up test",
+     "aliases": [
+      "break up test",
+      "antitrust",
+      "test split into 3 teams"
+     ],
+     "tier": "rare",
+     "gem": true,
+     "note": "'Due to antitrust legislation, we have been forced to break up test into 3 teams.'",
+     "gem_reason": "Antitrust action against a team called 'test'. Peak April Fools, and it helps if you knew test was a top team."
+    },
+    {
+     "answer": "Polymarket",
+     "aliases": [
+      "betting",
+      "prediction market"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "'we have introduced a polymarket to allow you to bet on the results of tournaments'"
+    },
+    {
+     "answer": "Builder bot kamikaze returns",
+     "aliases": [
+      "kamikaze",
+      "builder kamikaze",
+      "self destruct"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Brought back the self-destruct nerfed out two weeks earlier, with 50 splash in a 3x3"
+    },
+    {
+     "answer": "Lists banned",
+     "aliases": [
+      "no lists",
+      "lists are banned"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "'Lists are now banned to prevent code exfiltration'"
+    },
+    {
+     "answer": "TLE reduced to 250 microseconds",
+     "aliases": [
+      "250 microseconds",
+      "tle",
+      "time limit"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "'to improve runtime performance'"
+    },
+    {
+     "answer": "Breach accepts Ti ammo",
+     "aliases": [
+      "breach ti ammo",
+      "non-splash breach"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Breach ammo that doesn't splash"
+    },
+    {
+     "answer": "Sentinel range 10",
+     "aliases": [
+      "sentinel range"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Sentinel range increased to 10"
+    },
+    {
+     "answer": "Roads are free",
+     "aliases": [
+      "free roads",
+      "roads"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Roads cost nothing"
+    },
+    {
+     "answer": "Bridge scaling 15%",
+     "aliases": [
+      "bridge scaling",
+      "bridges"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "Bridges got even more expensive to scale",
+     "gem_reason": "The one 'serious-looking' line hidden in the joke, aimed at the real bridge meta. Only spring players would spot it."
+    },
+    {
+     "answer": "Foundry scaling 10%",
+     "aliases": [
+      "foundry scaling",
+      "foundry"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Foundry scaling reduced to 10%"
+    }
+   ],
+   "sources": [
+    "Discord: Cambridge Battlecode #announcements 2026-03-31"
+   ]
   }
  ],
  "days": {

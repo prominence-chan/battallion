@@ -671,7 +671,9 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
         : 'No answer in time.'
       : g.extra
         ? 'New answer, accepted by the judge.'
-        : a && g.fuzzy
+        : g.grade === 'gem' && a && (a.gem_reason || a.note)
+          ? `${g.fuzzy ? `Read as ${a.answer}. ` : ''}${a.gem_reason || a.note}`
+          : a && g.fuzzy
           ? `Read as ${a.answer}.`
           : '';
   const places = rankFor(before) - rankFor(after);

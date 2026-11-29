@@ -77,6 +77,16 @@ export const DEEP_SHARE = 0.5;
  * top teams; of the rest, enough get deep teams that about DEEP_SHARE of all
  * rows are deep, the deepest ranks most likely. `reserved` names never appear.
  */
+/** Champions, finalists, tournament winners and top-15 ladder teams. */
+export function isFamous(t: Team): boolean {
+  if (!t.top50) return false;
+  const p = t.place ?? '';
+  if (/CS 3600/i.test(p)) return false;
+  if (/champ|winner|won|final|1st|2nd|3rd|qualif|sprint/i.test(p)) return true;
+  const m = /#(\d+)/.exec(p);
+  return !!m && Number(m[1]) <= 15;
+}
+
 export function dealNames(ranks: number[], teams: Team[], seed: string, reserved: string[] = []): Dealt[] {
   const r = rng(hash(`battallion:teams:${seed}`));
   const taken = new Set(reserved.map((n) => n.toLowerCase()));
@@ -87,7 +97,11 @@ export function dealNames(ranks: number[], teams: Team[], seed: string, reserved
       taken.add(k);
       return true;
     });
-  const valid = teams.filter((t) => t && typeof t.name === 'string' && t.name.trim());
+  const valid = teams
+    .filter((t) => t && typeof t.name === 'string' && t.name.trim())
+    // class-ladder placements (CS 3600) aren't really "top 50": treat them as deep-ladder flavour
+    .map((t) => (t.top50 && /CS 3600/i.test(t.place ?? '') ? { ...t, top50: false } : t));
+  const famous = shuffled(uniq(valid.filter(isFamous)), r);
   const top = shuffled(uniq(valid.filter((t) => t.top50)), r);
   const deep = shuffled(uniq(valid.filter((t) => !t.top50)), r);
   const filler = shuffled(FILLER.filter((n) => !taken.has(n.toLowerCase())), r);
@@ -106,5 +120,8 @@ export function dealNames(ranks: number[], teams: Team[], seed: string, reserved
     const t = from.shift() ?? other.shift();
     return t ? { name: t.name, tag: tagFor(t), top50: t.top50 } : fill();
   };
-  return ranks.map((_, i) => (isDeep.has(i) ? take(deep, top) : take(top, deep)));
+  // the top of the ladder gets the recognisable names: champions, finalists, top-15 ladder teams
+  return ranks.map((rank, i) =>
+    rank <= TOP_SEATS && famous.length ? take(famous, top) : isDeep.has(i) ? take(deep, top) : take(top.length ? top : famous, deep),
+  );
 }
