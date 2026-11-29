@@ -10,14 +10,14 @@
 // score where your rating reaches it. Rows sit on integer slots: rivals you've
 // passed keep slot j, rivals ahead of you sit one slot up (j + 1), and you take
 // the slot between. Tier lines sit on half slots and open a small gap so their
-// label never collides with a row. Slot -> pixels goes through pxOf().
+// label never collides with a row. Slot -> pixels goes through pxOf(). Once the
+// day is done the void eases to a compressed scale so test sits on screen.
 //
 // The climb escalates with the tier you landed (CLIMB below): a nudge, a steady
 // climb, a quick streak, a surge, and for a champion pick the whole moment.
 import { GRADE_INFO, type Grade } from './lib/core.ts';
 import {
   FLOOR_RATING,
-  FOLD_ROWS,
   LANDMARKS,
   MAX_POINTS,
   TOP_RATING,
@@ -25,6 +25,7 @@ import {
   rankFor,
   ratingFor,
   scoreAt,
+  compressedRows,
   voidRungs,
   type Landmark,
 } from './lib/ladder.ts';
@@ -34,13 +35,8 @@ import { dealNames, type Team } from './lib/teams.ts';
 export { rankFor, ratingFor };
 
 const LINE_MS = 420;
-/** how long the void takes to fold up after the final answer */
-const FOLD_MS = 1150;
-/** where in the fold it slams shut (the rest is a short settle) */
-const FOLD_SNAP = 0.78;
-/** the fold gathers speed, slams shut, then settles the last few px */
-const foldEase = (t: number) =>
-  t < FOLD_SNAP ? 0.93 * Math.pow(t / FOLD_SNAP, 2.3) : 0.93 + 0.07 * (1 - Math.pow(1 - (t - FOLD_SNAP) / (1 - FOLD_SNAP), 3));
+/** how long the void takes to ease into its compressed scale after the final answer */
+const SQUEEZE_MS = 650;
 
 type Fx = 'nudge' | 'steady' | 'streak' | 'surge' | 'moment';
 
@@ -183,17 +179,13 @@ export class World {
   private field = new VoidField();
   private pantheonJ = 0;
   /**
-   * The fold: after the final answer the unclimbed void between you and test collapses
-   * to FOLD_ROWS rows. Slots lo..hi (boundaries) are squeezed by `fold` (0 open, 1 shut).
+   * After the final answer the void eases from its normal scale to the compressed one
+   * (lib/ladder.ts compressedVoid): `squeeze` 0 normal, 1 compressed. `knots[k]` is
+   * where integer slot k sits on the compressed scale.
    */
-  private fold = 0;
-  private foldAnim: { t0: number; dur: number; snapped: boolean } | null = null;
-  private foldLo = 0;
-  private foldHi = 0;
-  private foldOn = false;
-  private crease: HTMLElement;
-  private creaseTick: HTMLElement;
-  private voidEls: { s: number; el: HTMLElement }[] = [];
+  private squeeze = 0;
+  private squeezeAnim: { t0: number; dur: number } | null = null;
+  private knots: number[] | null = null;
 
   constructor() {
     this.root = el('div', 'world');
@@ -214,8 +206,6 @@ export class World {
     this.youAns = this.you.querySelector('.r-ans')!;
     this.youStreak = this.you.querySelector('.r-streak')!;
     this.capsEl = el('div', 'caps');
-    this.crease = el('div', 'crease', '<span></span>');
-    this.creaseTick = el('div', 'tick brk');
     this.plane.append(this.rulerEl, this.linesEl, this.rowsEl, this.you);
     this.shaker.append(this.plane);
     this.root.append(this.field.el, this.shaker, el('div', 'speed', '<i></i>'.repeat(9)), el('div', 'scrim'), el('div', 'ruler-k', 'Rating'), this.capsEl);
@@ -260,27 +250,23 @@ export class World {
       };
     });
     this.pantheonJ = this.seats.findIndex((st) => st.landmark?.id === 'pantheon');
-    for (const st of this.seats) if (st.ghost) this.voidEls.push({ s: st.s, el: st.el });
     this.rowsEl.appendChild(frag);
-    this.rowsEl.appendChild(this.crease);
     this.rowsEl.appendChild(el('div', 'summit', '<span>Top of the ladder</span>'));
     // the void gets one quiet line of its own
     const voidNote = el('div', 'void-note', '<span>Nobody has been up here legitimately.</span>');
     this.rowsEl.appendChild(voidNote);
     this.pins.push({ s: scoreAt((pantheon + TOP_RATING) / 2), el: voidNote });
-    this.voidEls.push({ s: scoreAt((pantheon + TOP_RATING) / 2), el: voidNote });
     // rating ruler: a tick every 50, a label every 100 (every 250 in the void)
     const rf = document.createDocumentFragment();
     for (let r = Math.ceil(FLOOR_RATING / 50) * 50; r <= TOP_RATING; r += 50) {
       const inVoid = r > pantheon;
       const major = inVoid ? r % 250 === 0 : r % 100 === 0;
-      const t = el('div', `tick${major ? ' major' : ''}`, major ? `<span>${r}</span>` : '');
+      // compressed, the void keeps a tick every 100 and a label every 500
+      const thin = inVoid && r < TOP_RATING ? (r % 100 ? ' v-thin' : major && r % 500 ? ' v-nolabel' : '') : '';
+      const t = el('div', `tick${major ? ' major' : ''}${thin}`, major ? `<span>${r}</span>` : '');
       rf.appendChild(t);
       this.pins.push({ s: scoreAt(r), el: t });
-      if (inVoid && r < TOP_RATING) this.voidEls.push({ s: scoreAt(r), el: t });
     }
-    // the scale break on the ruler only shows once the void has folded
-    rf.appendChild(this.creaseTick);
     // landmarks get a coloured tick on the ruler; marks get a rule across the ladder
     for (const l of LANDMARKS) {
       const t = el('div', `tick lm lm-${l.id}`);
@@ -342,13 +328,19 @@ export class World {
   }
 
   private pxOf(y: number): number {
-    let px = y * this.P;
+    let px = (this.squeeze && this.knots ? y + this.squeeze * (this.warp(y) - y) : y) * this.P;
     for (const l of this.lines) px += this.G * l.w * clamp(y - l.y + 0.5, 0, 1);
-    if (this.fold) {
-      const L = this.foldHi - this.foldLo;
-      px -= this.fold * (L - FOLD_ROWS) * this.P * clamp((y - this.foldLo) / L, 0, 1);
-    }
     return px;
+  }
+
+  /** slot -> slot on the compressed scale */
+  private warp(y: number): number {
+    const K = this.knots!;
+    const N = K.length - 1;
+    if (y <= 0) return y;
+    if (y >= N) return K[N] + (y - N);
+    const k = Math.floor(y);
+    return K[k] + (K[k + 1] - K[k]) * (y - k);
   }
 
   private resize() {
@@ -402,7 +394,7 @@ export class World {
     for (const p of this.pins) if (p.mark) p.el.classList.toggle('hit', p.s <= score + 1e-9);
     this.you.classList.remove('rising', 'slip', 'landed');
     this.you.removeAttribute('data-g');
-    this.unfold();
+    this.uncompress();
     this.endFx(true);
     this.paintYou(score);
     this.layoutDirty = true;
@@ -416,63 +408,61 @@ export class World {
     this.you.classList.toggle('has-ans', !!text);
   }
 
-  // ---------- the fold ----------
+  // ---------- the compressed void ----------
 
   /**
-   * The day is done: fold the unclimbed void between you and test down to a couple of
-   * rows so test slides into view above you. Animated, or instant (resume, results,
-   * reduced motion). Returns how far (px) test's row and blurb reach above your row
-   * once folded, or null when there is no test above you to show.
+   * The day is done: ease the void from its normal scale to the compressed one, so test
+   * sits on screen above you. Animated, or instant (resume, results, reduced motion).
+   * Returns how far (px) test's row, blurb and the summit label reach above your row once compressed, or
+   * null when there is no test above you to show.
    */
-  foldVoid(animate: boolean): number | null {
+  compressVoid(animate: boolean): number | null {
     const T = this.seats.length - 1;
-    const lowest = Math.max(this.passed, this.pantheonJ + 1);
     if (this.passed > T || this.climbing || this.landPending) return null;
-    const n = T - lowest;
-    // already close: nothing worth folding
-    if (n <= FOLD_ROWS + 0.4) return this.P * (T + 1 - this.passed) + this.P / 2 + 22;
-    if (!this.foldOn) {
-      this.foldOn = true;
-      this.foldLo = lowest + 0.5;
-      this.foldHi = T + 0.5;
-      for (const v of this.voidEls) v.el.classList.toggle('in-fold', v.s > this.score + 1e-9);
-      const gap = Math.round(TOP_RATING - Math.max(ratingFor(this.score), this.seats[this.pantheonJ].rating));
-      this.crease.querySelector('span')!.textContent = `${gap.toLocaleString('en-US')} rating folded`;
+    if (!this.knots) {
+      // slot k holds seat k below you, you at m, seat k - 1 above you. Gaps between
+      // void seats take their height on the compressed scale; your own slot keeps a row.
+      const m = this.passed;
+      const pj = this.pantheonJ;
+      const rows = this.seats.map((st, j) => (j >= pj ? compressedRows(st.rating) : 0));
+      const gap = (i: number) => (i >= pj && i < T ? rows[i + 1] - rows[i] : 1);
+      const K = [0];
+      for (let k = 0; k <= T; k++) {
+        const w = k < m - 1 ? gap(k) : k === m - 1 ? 1 : k === m ? (m >= 1 ? gap(m - 1) : 1) : gap(k - 1);
+        K.push(K[k] + w);
+      }
+      this.knots = K;
       // tier lines still above you have nothing left to say
+      const anim = animate && !reduced();
       for (const l of this.lines) {
         if (l.target && l.y > this.passed) {
           l.target = 0;
+          if (!anim) l.w = 0;
           l.el.classList.add('out');
         }
       }
-      if (animate && !reduced()) {
-        this.foldAnim = { t0: performance.now() + 60, dur: FOLD_MS, snapped: false };
-        this.root.classList.add('folding');
-      } else {
-        this.setFold(1);
-        this.root.classList.add('folded');
-      }
+      if (anim) this.squeezeAnim = { t0: performance.now(), dur: SQUEEZE_MS };
+      else this.setSqueeze(1);
+      this.root.classList.add('compressed');
       this.layoutDirty = true;
       this.kick();
     }
-    const L = this.foldHi - this.foldLo;
-    return this.P * (T + 1 - this.passed - (L - FOLD_ROWS)) + this.P / 2 + 22;
+    const K = this.knots;
+    return this.P * (K[T + 1] - K[this.passed] + 1.1) + 16;
   }
 
-  private setFold(f: number) {
-    this.fold = f;
-    this.root.style.setProperty('--fold', f.toFixed(3));
+  private setSqueeze(f: number) {
+    this.squeeze = f;
+    this.root.style.setProperty('--squeeze', f.toFixed(3));
     this.layoutDirty = true;
   }
 
-  private unfold() {
-    if (!this.foldOn && !this.fold) return;
-    this.foldOn = false;
-    this.foldAnim = null;
-    this.setFold(0);
-    this.root.classList.remove('folding', 'folded');
-    for (const v of this.voidEls) v.el.classList.remove('in-fold');
-    this.seats[this.seats.length - 1].el.classList.remove('lm-hit');
+  private uncompress() {
+    if (!this.knots && !this.squeeze) return;
+    this.knots = null;
+    this.squeezeAnim = null;
+    this.setSqueeze(0);
+    this.root.classList.remove('compressed');
   }
 
   /** Screen rect of your answer label (for the launch animation). */
@@ -853,23 +843,13 @@ export class World {
       this.layoutDirty = true;
     }
 
-    // the void folding shut
-    const fa = this.foldAnim;
-    if (fa) {
+    // the void easing into its compressed scale
+    const sa = this.squeezeAnim;
+    if (sa) {
       active = true;
-      const k = clamp((now - fa.t0) / fa.dur, 0, 1);
-      this.setFold(foldEase(k));
-      if (k >= FOLD_SNAP && !fa.snapped) {
-        // the thunk: test lands in view, the ladder jolts, its bar flashes
-        fa.snapped = true;
-        this.root.classList.add('folded');
-        this.seats[this.seats.length - 1].el.classList.add('lm-hit');
-        this.shake();
-      }
-      if (k >= 1) {
-        this.foldAnim = null;
-        this.root.classList.remove('folding');
-      }
+      const k = clamp((now - sa.t0) / sa.dur, 0, 1);
+      this.setSqueeze(easeInOut(k));
+      if (k >= 1) this.squeezeAnim = null;
     }
 
     // your row, the camera and the anchor
@@ -912,11 +892,6 @@ export class World {
       top.style.transform = `translate3d(0, ${(-this.pxOf(this.seats.length + 1.1)).toFixed(1)}px, 0)`;
       for (const l of this.lines) l.el.style.transform = `translate3d(0, ${(-this.pxOf(l.y)).toFixed(1)}px, 0)`;
       this.paintPins();
-      if (this.foldOn) {
-        // the crease sits in the middle of whatever is left of the folded gap
-        const mid = (-this.pxOf((this.foldLo + this.foldHi) / 2)).toFixed(1);
-        this.crease.style.transform = this.creaseTick.style.transform = `translate3d(0, ${mid}px, 0)`;
-      }
       this.layoutDirty = false;
       this.dirty.clear();
     } else {
@@ -938,7 +913,7 @@ export class World {
     // rows around you are lit, the rest of the ladder recedes (three steps)
     for (let j = 0; j < this.seats.length; j++) {
       const st = this.seats[j];
-      const d = this.fold ? Math.abs(this.pxOf(st.passed ? j : j + 1) - this.youPx) / this.P : Math.abs((st.passed ? j : j + 1) - yY);
+      const d = this.squeeze ? Math.abs(this.pxOf(st.passed ? j : j + 1) - this.youPx) / this.P : Math.abs((st.passed ? j : j + 1) - yY);
       const depth = d <= 3.2 ? 0 : d <= 8 ? 1 : 2;
       if (depth !== st.depth) {
         st.el.classList.toggle('near', depth === 0);
