@@ -8023,7 +8023,7 @@
      "tier": "deepcut",
      "gem": true,
      "note": "Team Pantheon's computational geometry engine (cambc spring 2026, Khaos/Hades) feeding chokepoint detection",
-     "gem_reason": "Team Pantheon rewrote an entire computational geometry engine themselves (restructuring the Foronoi algorithm from scratch) because outside libraries are banned."
+     "gem_reason": "Team Pantheon rewrote an entire computational geometry engine from scratch because outside libraries are banned."
     },
     {
      "answer": "geometry_core",
