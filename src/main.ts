@@ -221,7 +221,7 @@ function openHelp() {
     <dl class="faq">
       <dt>Do I need exact spelling?</dt>
       <dd>No. Case, punctuation, spaces, accents, a leading "the" and plurals are ignored, and small typos are forgiven on longer names. If we read your answer as something else, the result says so.</dd>
-      <dt>What's a Loophole?</dt>
+      <dt>What's a test answer?</dt>
       <dd>A clever answer that technically gets around the question: correct on a technicality. It scores a little, and most prompts don't have one.</dd>
       <dt>My answer is right but not on the list?</dt>
       <dd>Guesses that don't match get sent to an AI judge. Very occasionally, if it's sure the answer is correct, it accepts it as new and grades how obscure it is.</dd>
@@ -822,8 +822,8 @@ function renderResults() {
         : g.input.trim()
           ? `<s>${esc(g.input.trim())}</s>`
           : '<span class="muted">No answer</span>';
-      return `<section class="round" id="round-${i + 1}" tabindex="-1">
-        <header>
+      return `<details class="round" id="round-${i + 1}">
+        <summary>
           <div class="rd-main">
             <p class="rd-n">Round ${i + 1}</p>
             <p class="rd-q">${esc(q.prompt)}</p>
@@ -831,11 +831,12 @@ function renderResults() {
             ${note && g.grade !== 'gem' ? `<p class="rd-note">${esc(note)}</p>` : ''}
           </div>
           <span class="rd-pts g-${g.grade}">+${g.points}</span>
-        </header>
+          <span class="rd-more" aria-hidden="true">All answers</span>
+        </summary>
         ${q.blurb ? `<p class="blurb">${esc(q.blurb)}</p>` : ''}
         ${fullList(q, g)}
         <p class="count">${q.answers.length} accepted answers</p>
-      </section>`;
+      </details>`;
     })
     .join('');
   const when = s.mode === 'unlimited' ? 'Unlimited' : `#${s.p.day} · ${fmtDate(dateForDay(s.p.day))}`;
@@ -879,10 +880,11 @@ function renderResults() {
   app.querySelectorAll<HTMLAnchorElement>('.c-col').forEach((el) =>
     el.addEventListener('click', (e) => {
       e.preventDefault();
-      const d = app.querySelector<HTMLElement>(el.getAttribute('href')!);
+      const d = app.querySelector<HTMLDetailsElement>(el.getAttribute('href')!);
       if (!d) return;
+      d.open = true;
       d.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-      d.focus({ preventScroll: true });
+      d.querySelector<HTMLElement>('summary')?.focus({ preventScroll: true });
     }),
   );
   window.scrollTo(0, 0);

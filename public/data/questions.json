@@ -1220,7 +1220,7 @@
      "aliases": [
       "robocraft"
      ],
-     "tier": "tooclever",
+     "tier": "deepcut",
      "gem": false,
      "note": "Technically a title: the competition and its game were called RoboCraft before being renamed Battlecode"
     }
@@ -10824,7 +10824,7 @@
      "aliases": [
       "robocraft"
      ],
-     "tier": "tooclever",
+     "tier": "rare",
      "gem": false,
      "note": "MIT Battlecode's original name. Technically a separate competition name"
     },
@@ -20564,6 +20564,15 @@
    "bc2025-robotcontroller-method",
    "mit-unit-any-year",
    "bc-data-structure"
+  ],
+  "3": [
+   "bc-data-structure",
+   "bytefight-2025-snake-mechanic",
+   "bc-strategy-archetype",
+   "mit-resource-any-year",
+   "mit-champion",
+   "mit-unit-any-year",
+   "mit-structure-any-year"
   ]
  }
 }
