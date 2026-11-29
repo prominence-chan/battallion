@@ -604,10 +604,16 @@ function renderAsk() {
     else miss(t);
   };
   const syncFilled = () => form.classList.toggle('filled', input.value.trim().length > 0);
-  input.addEventListener('input', syncFilled);
+  input.addEventListener('input', () => {
+    syncFilled();
+    if (fix.textContent === 'Type an answer first') fix.textContent = '';
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!input.value.trim()) return shake();
+    if (!input.value.trim()) {
+      fix.innerHTML = '<span class="k">Type an answer first</span>';
+      return shake();
+    }
     void submit(false);
   });
   const tick = () => {
@@ -801,7 +807,7 @@ function fullList(q: Question, g: Guess): string {
       .map(({ a, idx }) => `<p class="why"><b class="${idx === hitIdx ? 'you' : ''}">${esc(a.answer)}</b> ${esc(a.gem_reason || a.note || '')}</p>`)
       .join('');
     if (!items && !why) return '';
-    return `<div class="tier"><h4>${tierName(gr)}<span class="pts">${GRADE_INFO[gr].points}</span></h4>${items ? `<ul>${items}</ul>` : ''}${why}</div>`;
+    return `<div class="tier g-${gr}"><h4>${tierName(gr)}<span class="pts">${GRADE_INFO[gr].points}</span></h4>${items ? `<ul>${items}</ul>` : ''}${why}</div>`;
   }).join('');
   return `<div class="tiers">${groups}</div>`;
 }
@@ -850,7 +856,7 @@ function climbChart(s: Session): string {
   const cols = s.p.guesses
     .map((g, k) => {
       c += g.points;
-      return `<a class="c-col" href="#round-${k + 1}" style="left:${f(x(k + 1))}%;width:${f(100 / (n + 1))}%" aria-label="Round ${k + 1}: ${esc(GRADE_INFO[g.grade].name)}, ${g.points} points, rating ${ratings[k + 1]}, rank ${rankFor(c)}. Show answers."><span class="c-x">R${k + 1}</span><span class="c-p g-${g.grade}">+${g.points}</span></a>`;
+      return `<a class="c-col" href="#round-${k + 1}" style="left:${f(x(k + 1))}%;width:${f(100 / (n + 1))}%" aria-label="Round ${k + 1}: ${esc(GRADE_INFO[g.grade].name)}, ${g.points} points, rating ${ratings[k + 1]}, rank ${rankFor(c)}. Show answers."><span class="c-x">R${k + 1}</span><span class="c-p g-${g.grade}">${ratings[k + 1]}</span></a>`;
     })
     .join('');
   return `<figure class="chart">
@@ -862,7 +868,7 @@ function climbChart(s: Session): string {
       </svg>
       <i class="c-dot start" style="left:${f(x(0))}%;top:${f(y(ratings[0]))}%"></i>
       ${dots}
-      <span class="c-x0" style="left:${f(x(0))}%">start</span>
+      <span class="c-x0" style="left:${f(x(0))}%">start<b>${ratings[0]}</b></span>
       ${cols}
     </div>
   </figure>`;
@@ -927,9 +933,9 @@ function renderResults() {
     <section class="report reg">
       <p class="rp-k"><span>${esc(when)}</span><span class="ok">Complete</span></p>
       <div class="rp-metrics">
-        <div class="m m-score"><span class="k">Score</span><p class="big-score" aria-label="${score} of ${MAX_SCORE} points"><span class="num">${score}</span><span class="of">/${MAX_SCORE}</span></p></div>
+        <div class="m m-score"><span class="k">Score</span><p class="big-score" aria-label="${score} of ${MAX_SCORE} points"><span class="num">${score}</span><span class="of">/${MAX_SCORE}</span></p><span class="score-track" aria-hidden="true" style="--fill:${((100 * score) / MAX_SCORE).toFixed(1)}%"></span></div>
         <div class="m m-rank${rank === 1 ? ' top' : ''}"><span class="k">Final rank</span><b class="num">#${rank}</b><span class="d">${rank === 1 ? 'top of the ladder' : `↑${rankFor(0) - rank} places`}</span></div>
-        <div class="m m-rt"><span class="k">Rating</span><b class="num">${ratingFor(score)}</b><span class="d">from ${ratingFor(0)} · #${rankFor(0)}</span></div>
+        <div class="m m-rt"><span class="k">Rating</span><b class="num">${ratingFor(score)}</b><span class="d">+${ratingFor(score) - ratingFor(0)} from ${ratingFor(0)}</span></div>
       </div>
       <div class="band">
         <p class="band-h"><b>${esc(band.title)}</b><span class="range">${bandRange(band)} pts</span><span class="hits">${hits}/${grades.length} on the list</span></p>
