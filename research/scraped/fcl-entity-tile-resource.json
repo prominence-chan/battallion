@@ -1,0 +1,244 @@
+{
+ "qid": "fcl-entity-tile-resource",
+ "scraper": "scripts/scrape/fcl.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://pypi.org/project/fcode/ wheels 2.2.0..2.6.0: fcode/_types.py (EntityType, Environment, ResourceType)"
+ ],
+ "answers": [
+  {
+   "answer": "Barrier",
+   "aliases": [
+    "BARRIER"
+   ],
+   "note": "FCL EntityType.BARRIER",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Builder Bot",
+   "aliases": [
+    "BUILDER_BOT"
+   ],
+   "note": "FCL EntityType.BUILDER_BOT",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Conveyor",
+   "aliases": [
+    "CONVEYOR"
+   ],
+   "note": "FCL EntityType.CONVEYOR",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Core",
+   "aliases": [
+    "CORE"
+   ],
+   "note": "FCL EntityType.CORE",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Empty",
+   "aliases": [
+    "EMPTY"
+   ],
+   "note": "FCL Environment.EMPTY",
+   "signals": {
+    "enum": "Environment",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Gunner",
+   "aliases": [
+    "GUNNER"
+   ],
+   "note": "FCL EntityType.GUNNER",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Harvester",
+   "aliases": [
+    "HARVESTER"
+   ],
+   "note": "FCL EntityType.HARVESTER",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Launcher",
+   "aliases": [
+    "LAUNCHER"
+   ],
+   "note": "FCL EntityType.LAUNCHER",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Mine",
+   "aliases": [
+    "MINE"
+   ],
+   "note": "FCL EntityType.MINE",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 5,
+    "first": "2.5.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Ore Titanium",
+   "aliases": [
+    "ORE_TITANIUM"
+   ],
+   "note": "FCL Environment.ORE_TITANIUM",
+   "signals": {
+    "enum": "Environment",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Ore Voltium",
+   "aliases": [
+    "ORE_VOLTIUM"
+   ],
+   "note": "FCL Environment.ORE_VOLTIUM",
+   "signals": {
+    "enum": "Environment",
+    "releases": 6,
+    "first": "2.4.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Sentinel",
+   "aliases": [
+    "SENTINEL"
+   ],
+   "note": "FCL EntityType.SENTINEL",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Spike",
+   "aliases": [
+    "SPIKE"
+   ],
+   "note": "FCL EntityType.SPIKE",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 6,
+    "first": "2.4.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Splitter",
+   "aliases": [
+    "SPLITTER"
+   ],
+   "note": "FCL EntityType.SPLITTER",
+   "signals": {
+    "enum": "EntityType",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Titanium",
+   "aliases": [
+    "TITANIUM"
+   ],
+   "note": "FCL ResourceType.TITANIUM",
+   "signals": {
+    "enum": "ResourceType",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Void",
+   "aliases": [
+    "VOID"
+   ],
+   "note": "FCL Environment.VOID",
+   "signals": {
+    "enum": "Environment",
+    "releases": 1,
+    "first": "2.6.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Voltium",
+   "aliases": [
+    "VOLTIUM"
+   ],
+   "note": "FCL ResourceType.VOLTIUM",
+   "signals": {
+    "enum": "ResourceType",
+    "releases": 6,
+    "first": "2.4.0",
+    "last": "2.6.0"
+   }
+  },
+  {
+   "answer": "Wall",
+   "aliases": [
+    "WALL"
+   ],
+   "note": "FCL Environment.WALL",
+   "signals": {
+    "enum": "Environment",
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0"
+   }
+  }
+ ]
+}

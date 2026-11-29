@@ -1,0 +1,610 @@
+{
+ "qid": "bytefight-2025-snake-playerboard-method",
+ "scraper": "scripts/scrape/bytefight.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://bytefight.org/comps/bf2025/downloads/game.zip game/player_board.py class PlayerBoard"
+ ],
+ "answers": [
+  {
+   "answer": "apply_action",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "apply_bid",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "apply_move",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "apply_sacrifice",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "apply_trap",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "apply_turn",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "cell_in_bounds",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "cell_in_bounds_xy",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "cell_occupied_by",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "currently_decaying",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "end_turn",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "forecast_action",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "forecast_bid",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "forecast_move",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "forecast_trap",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "forecast_turn",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_all_locations",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_am_player_a",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_apple_mask",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_apples_eaten",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_copy",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_current_apples",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_current_decay_interval",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_dim_x",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_dim_y",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_direction",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_enemy_trap_life",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_future_apples",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_future_decay_intervals",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_head_cells",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_head_location",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_length",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_loc_after_move",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_max_length",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_min_player_size",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_my_trap_life",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_next_decay_event",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_next_decay_interval",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_portal_dest",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_portal_dict",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_portal_mask",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_possible_directions",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_queued_length",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_snake_mask",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_tail_cells",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_tail_location",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_time_left",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_trap_mask",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_trap_mask_enemy",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_traps_limit",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_traps_placed",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_traps_until_limit",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_turn_count",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_unqueued_length",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "get_wall_mask",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "has_apple",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "has_enemy_trap",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "has_my_trap",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_enemy_turn",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_game_over",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_my_turn",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_occupied",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_portal",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_possible_direction",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_possible_move",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_valid_action",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_valid_bid",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_valid_move",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_valid_trap",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "is_valid_turn",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "reverse_perspective",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "try_action",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "try_move",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "try_sacrifice",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  },
+  {
+   "answer": "try_trap",
+   "aliases": [],
+   "note": "ByteFight 2025 PlayerBoard",
+   "signals": {
+    "file": "game/player_board.py"
+   }
+  }
+ ]
+}

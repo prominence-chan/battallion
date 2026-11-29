@@ -1,0 +1,4 @@
+{"qid": "cross-bot-language",
+ "tiers": {"Ada": "deepcut", "Bash": "rare", "CoffeeScript": "deepcut", "Erlang": "deepcut", "Groovy": "deepcut",
+           "Lua": "rare", "Objective-C": "deepcut", "Octave": "deepcut", "Pascal": "rare", "Tcl": "deepcut",
+           "VB.NET": "deepcut"}}

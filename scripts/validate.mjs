@@ -54,10 +54,14 @@ if (!data || !Array.isArray(data.questions)) {
     if (!Array.isArray(q.answers) || q.answers.length === 0) return err(`${where}: answers must be a non-empty array`);
     if (q.answers.length < 10) warn(`${where}: only ${q.answers.length} answers`);
 
+    if (q.more !== undefined && !Array.isArray(q.more)) err(`${where}: more must be an array`);
+    // scraped extras (q.more) are played as answers after the listed ones: same rules, one shared key space
+    const all = [...q.answers, ...(Array.isArray(q.more) ? q.more : [])];
+    const listed = q.answers.length;
     let gems = 0;
-    const keyOwner = new Map(); // normalized key -> answer index
-    q.answers.forEach((a, ai) => {
-      const aw = `${where}.answers[${ai}]${a && a.answer ? ` "${a.answer}"` : ''}`;
+    const keyOwner = new Map(); // normalized key -> answer index (into all)
+    all.forEach((a, ai) => {
+      const aw = ai < listed ? `${where}.answers[${ai}]${a && a.answer ? ` "${a.answer}"` : ''}` : `${where}.more[${ai - listed}]${a && a.answer ? ` "${a.answer}"` : ''}`;
       if (!a || typeof a !== 'object') return err(`${aw}: not an object`);
       if (!isStr(a.answer)) return err(`${aw}: missing answer`);
       if (!TIERS.includes(a.tier)) err(`${aw}: invalid tier "${a.tier}" (expected ${TIERS.join('|')})`);
@@ -89,7 +93,7 @@ if (!data || !Array.isArray(data.questions)) {
         }
         seen.add(k);
         if (keyOwner.has(k)) {
-          const other = q.answers[keyOwner.get(k)].answer;
+          const other = all[keyOwner.get(k)].answer;
           err(`${aw}: "${s}" collides with answer "${other}" (both normalize to "${k}")`);
         } else keyOwner.set(k, ai);
       }
@@ -102,10 +106,10 @@ if (!data || !Array.isArray(data.questions)) {
       for (let j = i + 1; j < keys.length; j++) {
         const [ka, ia] = keys[i];
         const [kb, ib] = keys[j];
-        if (ia === ib) continue;
+        if (ia === ib || (ia >= listed && ib >= listed)) continue; // scraped-vs-scraped near names are expected (Bug1/Bug2)
         const budget = Math.min(fuzzBudget(ka.length), fuzzBudget(kb.length));
         if (budget > 0 && levenshtein(ka, kb, budget) <= budget)
-          warn(`${where}: "${ka}" and "${kb}" are within typo distance (answers "${q.answers[ia].answer}" / "${q.answers[ib].answer}")`);
+          warn(`${where}: "${ka}" and "${kb}" are within typo distance (answers "${all[ia].answer}" / "${all[ib].answer}")`);
       }
     }
   });

@@ -1,0 +1,100 @@
+{
+ "qid": "bytefight-2025-snake-mechanic",
+ "scraper": "scripts/scrape/bytefight.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://bytefight.org/comps/bf2025/downloads/game.zip game/enums.py (Cell, Action)"
+ ],
+ "answers": [
+  {
+   "answer": "Apple",
+   "aliases": [
+    "APPLE"
+   ],
+   "note": "ByteFight 2025 Cell.APPLE",
+   "signals": {
+    "enum": "Cell"
+   }
+  },
+  {
+   "answer": "Enemy Body",
+   "aliases": [
+    "ENEMY_BODY"
+   ],
+   "note": "ByteFight 2025 Cell.ENEMY_BODY",
+   "signals": {
+    "enum": "Cell"
+   }
+  },
+  {
+   "answer": "Enemy Head",
+   "aliases": [
+    "ENEMY_HEAD"
+   ],
+   "note": "ByteFight 2025 Cell.ENEMY_HEAD",
+   "signals": {
+    "enum": "Cell"
+   }
+  },
+  {
+   "answer": "FF",
+   "aliases": [
+    "FF"
+   ],
+   "note": "ByteFight 2025 Action.FF",
+   "signals": {
+    "enum": "Action"
+   }
+  },
+  {
+   "answer": "Player Body",
+   "aliases": [
+    "PLAYER_BODY"
+   ],
+   "note": "ByteFight 2025 Cell.PLAYER_BODY",
+   "signals": {
+    "enum": "Cell"
+   }
+  },
+  {
+   "answer": "Player Head",
+   "aliases": [
+    "PLAYER_HEAD"
+   ],
+   "note": "ByteFight 2025 Cell.PLAYER_HEAD",
+   "signals": {
+    "enum": "Cell"
+   }
+  },
+  {
+   "answer": "Space",
+   "aliases": [
+    "SPACE"
+   ],
+   "note": "ByteFight 2025 Cell.SPACE",
+   "signals": {
+    "enum": "Cell"
+   }
+  },
+  {
+   "answer": "Trap",
+   "aliases": [
+    "TRAP"
+   ],
+   "note": "ByteFight 2025 Action.TRAP",
+   "signals": {
+    "enum": "Action"
+   }
+  },
+  {
+   "answer": "Wall",
+   "aliases": [
+    "WALL"
+   ],
+   "note": "ByteFight 2025 Cell.WALL",
+   "signals": {
+    "enum": "Cell"
+   }
+  }
+ ]
+}

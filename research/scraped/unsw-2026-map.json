@@ -1,0 +1,607 @@
+{
+ "qid": "unsw-2026-map",
+ "scraper": "scripts/scrape/unsw.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://github.com/unswcpmsoc/unswbc@d9a51a00137dde8c9da34cb43e275a0c104c0fa6 maps/*.map MAP_NAME",
+  "https://pypi.org/project/unswbc/ wheels: unswbc/templates/maps/*.map",
+  "https://game.battlecode.au/tournaments/sprint/__data.json",
+  "https://game.battlecode.au/tournaments/qualifier/__data.json",
+  "https://game.battlecode.au/tournaments/final/__data.json"
+ ],
+ "answers": [
+  {
+   "answer": "Arena",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Around UNSW",
+   "aliases": [
+    "unsw"
+   ],
+   "note": "UNSW 2026 map (pypi, repo, sprint)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo",
+     "sprint"
+    ]
+   }
+  },
+  {
+   "answer": "Artemis Grove",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Athena",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Atlantis",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Australia",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo, sprint)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo",
+     "sprint"
+    ]
+   }
+  },
+  {
+   "answer": "Autarky",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Babel",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Big Empty",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Bosch",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Caravanserai",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Caution",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Colloseum",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi)",
+   "signals": {
+    "sources": [
+     "pypi"
+    ]
+   }
+  },
+  {
+   "answer": "Colosseum",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Cyclops And The Sheep",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Default",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Default Small",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Detention",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Devil",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Ezam",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Help",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Hive",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Hydra",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Invisible Cities",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Islands",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo, sprint)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo",
+     "sprint"
+    ]
+   }
+  },
+  {
+   "answer": "Karst Exchange",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Maelstrom",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Manhattan",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Maze",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo, sprint)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo",
+     "sprint"
+    ]
+   }
+  },
+  {
+   "answer": "Metro",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Ouroboros",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Portals",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Prisoners Dilemma",
+   "aliases": [
+    "dilemma"
+   ],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Queen Of Spades",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Queen Of Spades But She Ages",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Schooltime",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Singapore",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Slithery Fight",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Small",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Strange Queens",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Stripes",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo, sprint)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo",
+     "sprint"
+    ]
+   }
+  },
+  {
+   "answer": "Stronghold",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Summoners Rift",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "Thermopylae",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Tower Defense",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo, sprint)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo",
+     "sprint"
+    ]
+   }
+  },
+  {
+   "answer": "Trauma",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Troll Australia",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Trolley Problem",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Trolley Problem (Buffed)",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Trophy",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo"
+    ]
+   }
+  },
+  {
+   "answer": "Twin Ramparts",
+   "aliases": [],
+   "note": "UNSW 2026 map (final)",
+   "signals": {
+    "sources": [
+     "final"
+    ]
+   }
+  },
+  {
+   "answer": "weakhold",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, repo, sprint)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "repo",
+     "sprint"
+    ]
+   }
+  },
+  {
+   "answer": "Whale Song",
+   "aliases": [],
+   "note": "UNSW 2026 map (pypi, qualifier, repo)",
+   "signals": {
+    "sources": [
+     "pypi",
+     "qualifier",
+     "repo"
+    ]
+   }
+  }
+ ]
+}

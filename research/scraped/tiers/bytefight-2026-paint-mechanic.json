@@ -1,0 +1,10 @@
+{
+ "qid": "bytefight-2026-paint-mechanic",
+ "tiers": {
+  "Move": "schooler"
+ },
+ "drop": [
+  "ScheduledPowerup",
+  "Regular"
+ ]
+}

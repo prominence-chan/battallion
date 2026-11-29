@@ -1,0 +1,688 @@
+{
+ "qid": "mit-finalist-2023-2026",
+ "scraper": "scripts/scrape/mit_engine.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://api.battlecode.org/api/compete/bc23/match/tournament/?tournament_id=bc23final",
+  "https://api.battlecode.org/api/compete/bc24/match/tournament/?tournament_id=bc24final",
+  "https://api.battlecode.org/api/compete/bc25java/match/tournament/?tournament_id=bc25javafinal",
+  "https://api.battlecode.org/api/compete/bc25python/match/tournament/?tournament_id=bc25pythonfinal",
+  "https://api.battlecode.org/api/compete/bc26/match/tournament/?tournament_id=bc26final"
+ ],
+ "answers": [
+  {
+   "answer": "3MiceWalkIntoABar",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "4 Musketeers",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "456",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Python",
+   "signals": {
+    "finals": [
+     "2025 Python"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Asteroid",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Baby Ducks",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023, 2024, 2025 Java",
+   "signals": {
+    "finals": [
+     "2023",
+     "2024",
+     "2025 Java"
+    ],
+    "n_finals": 3
+   }
+  },
+  {
+   "answer": "Birb",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "bruh",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "buhg",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "camel_case",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023, 2024",
+   "signals": {
+    "finals": [
+     "2023",
+     "2024"
+    ],
+    "n_finals": 2
+   }
+  },
+  {
+   "answer": "cerr or despair",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "clog will mog",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "confused",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "didn't hear no bell",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Python",
+   "signals": {
+    "finals": [
+     "2025 Python"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "don't @ me",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "dont eat my nonorientable shapes",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "DumbCollectors",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "food",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Generalized Stroke's Theorem",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "glorp",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Gone Fishin'",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Gone Sharkin'",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Gone Whalin",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Goobie Woobies",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024, 2026",
+   "signals": {
+    "finals": [
+     "2024",
+     "2026"
+    ],
+    "n_finals": 2
+   }
+  },
+  {
+   "answer": "Goose",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "hadoop",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "immutable",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "It's A Trap?",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "JDK? More Like IDK",
+   "aliases": [
+    "JDK? More like IDK"
+   ],
+   "note": "MIT BC final tournament 2025 Java, 2026",
+   "signals": {
+    "finals": [
+     "2025 Java",
+     "2026"
+    ],
+    "n_finals": 2
+   }
+  },
+  {
+   "answer": "Just Woke Up",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Kryptonite",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "lobster roll",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Lorem Ipsum",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Mango Tango",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Meteor",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Mittens",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "muscallonge",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "muskellunge",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "noBFSplz",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "octopi",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Python",
+   "signals": {
+    "finals": [
+     "2025 Python"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "om_nom",
+   "aliases": [
+    "om nom",
+    "Om Nom"
+   ],
+   "note": "MIT BC final tournament 2023, 2024, 2025 Java",
+   "signals": {
+    "finals": [
+     "2023",
+     "2024",
+     "2025 Java"
+    ],
+    "n_finals": 3
+   }
+  },
+  {
+   "answer": "Pat",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "placeholder name",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "placeholder name 2",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "placeholder name 3",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "podemice",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java, 2026",
+   "signals": {
+    "finals": [
+     "2025 Java",
+     "2026"
+    ],
+    "n_finals": 2
+   }
+  },
+  {
+   "answer": "Post Modernism",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Powerpuff Girls",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Producing Perfection",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Quasar",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Science Dog",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Python",
+   "signals": {
+    "finals": [
+     "2025 Python"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Silicon Geese",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "stroke's theorem",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java",
+   "signals": {
+    "finals": [
+     "2025 Java"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "subscribe to caterpillow",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Java, 2026",
+   "signals": {
+    "finals": [
+     "2025 Java",
+     "2026"
+    ],
+    "n_finals": 2
+   }
+  },
+  {
+   "answer": "The Grandiloquent Grinders",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "walk em down",
+   "aliases": [],
+   "note": "MIT BC final tournament 2026",
+   "signals": {
+    "finals": [
+     "2026"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "weezyeezy",
+   "aliases": [],
+   "note": "MIT BC final tournament 2025 Python",
+   "signals": {
+    "finals": [
+     "2025 Python"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "WeStoleYourWaifu",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "what is burnout???",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "wololo",
+   "aliases": [],
+   "note": "MIT BC final tournament 2024",
+   "signals": {
+    "finals": [
+     "2024"
+    ],
+    "n_finals": 1
+   }
+  },
+  {
+   "answer": "Your Anchor Is On Another Island",
+   "aliases": [],
+   "note": "MIT BC final tournament 2023",
+   "signals": {
+    "finals": [
+     "2023"
+    ],
+    "n_finals": 1
+   }
+  }
+ ]
+}

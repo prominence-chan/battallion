@@ -1,0 +1,551 @@
+{
+ "qid": "unsw-2026-helper-method",
+ "scraper": "scripts/scrape/unsw.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://pypi.org/project/unswbc/ wheels: unswbc/templates/python/helper.py (all releases)",
+  "https://github.com/unswcpmsoc/unswbc@d9a51a00137dde8c9da34cb43e275a0c104c0fa6 examples/*/helper.py"
+ ],
+ "answers": [
+  {
+   "answer": "add_dir",
+   "aliases": [],
+   "note": "helper.py Position.add_dir",
+   "signals": {
+    "class": "Position",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "can_split",
+   "aliases": [],
+   "note": "helper.py Controller.can_split",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "do_split",
+   "aliases": [],
+   "note": "helper.py Controller.do_split",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "draw_indicator_dot",
+   "aliases": [],
+   "note": "helper.py Controller.draw_indicator_dot",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "draw_indicator_line",
+   "aliases": [],
+   "note": "helper.py Controller.draw_indicator_line",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "edges",
+   "aliases": [],
+   "note": "helper.py Tile.edges",
+   "signals": {
+    "class": "Tile",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "end_turn",
+   "aliases": [],
+   "note": "helper.py end_turn()",
+   "signals": {
+    "class": "module",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_dir",
+   "aliases": [],
+   "note": "helper.py DragonPart.get_dir",
+   "signals": {
+    "class": "DragonPart",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 10
+   }
+  },
+  {
+   "answer": "get_direction_list",
+   "aliases": [],
+   "note": "helper.py Direction.get_direction_list",
+   "signals": {
+    "class": "Direction",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_dragon",
+   "aliases": [],
+   "note": "helper.py Tile.get_dragon",
+   "signals": {
+    "class": "Tile",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 0
+   }
+  },
+  {
+   "answer": "get_edge",
+   "aliases": [],
+   "note": "helper.py Tile.get_edge",
+   "signals": {
+    "class": "Tile",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_edge_type",
+   "aliases": [],
+   "note": "helper.py Edge.get_edge_type",
+   "signals": {
+    "class": "Edge",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 0
+   }
+  },
+  {
+   "answer": "get_enemy_team",
+   "aliases": [],
+   "note": "helper.py Team.get_enemy_team",
+   "signals": {
+    "class": "Team",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_head",
+   "aliases": [],
+   "note": "helper.py Controller.get_head",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_id",
+   "aliases": [],
+   "note": "helper.py DragonPart.get_id",
+   "signals": {
+    "class": "DragonPart",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 10
+   }
+  },
+  {
+   "answer": "get_left",
+   "aliases": [],
+   "note": "helper.py Direction.get_left",
+   "signals": {
+    "class": "Direction",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_length",
+   "aliases": [],
+   "note": "helper.py Controller.get_length",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_map_size",
+   "aliases": [],
+   "note": "helper.py Game.get_map_size",
+   "signals": {
+    "class": "Game",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_offset",
+   "aliases": [],
+   "note": "helper.py Direction.get_offset",
+   "signals": {
+    "class": "Direction",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_opposite",
+   "aliases": [],
+   "note": "helper.py Direction.get_opposite",
+   "signals": {
+    "class": "Direction",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_pearl_time",
+   "aliases": [],
+   "note": "helper.py Tile.get_pearl_time",
+   "signals": {
+    "class": "Tile",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 0
+   }
+  },
+  {
+   "answer": "get_portal_id",
+   "aliases": [],
+   "note": "helper.py Edge.get_portal_id",
+   "signals": {
+    "class": "Edge",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_position",
+   "aliases": [],
+   "note": "helper.py Tile.get_position",
+   "signals": {
+    "class": "Tile",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 10
+   }
+  },
+  {
+   "answer": "get_right",
+   "aliases": [],
+   "note": "helper.py Direction.get_right",
+   "signals": {
+    "class": "Direction",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_round_num",
+   "aliases": [],
+   "note": "helper.py Game.get_round_num",
+   "signals": {
+    "class": "Game",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_sonar_echoes",
+   "aliases": [],
+   "note": "helper.py Controller.get_sonar_echoes",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 16,
+    "first": "unswbc 1.0.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 0
+   }
+  },
+  {
+   "answer": "get_sonar_messages",
+   "aliases": [],
+   "note": "helper.py Controller.get_sonar_messages",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_team",
+   "aliases": [],
+   "note": "helper.py DragonPart.get_team",
+   "signals": {
+    "class": "DragonPart",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 10
+   }
+  },
+  {
+   "answer": "get_tiles",
+   "aliases": [],
+   "note": "helper.py Vision.get_tiles",
+   "signals": {
+    "class": "Vision",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_unit_count",
+   "aliases": [],
+   "note": "helper.py Controller.get_unit_count",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_unit_limit",
+   "aliases": [],
+   "note": "helper.py Game.get_unit_limit",
+   "signals": {
+    "class": "Game",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "get_vision",
+   "aliases": [],
+   "note": "helper.py Controller.get_vision",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "has_pearl",
+   "aliases": [],
+   "note": "helper.py Tile.has_pearl",
+   "signals": {
+    "class": "Tile",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 0
+   }
+  },
+  {
+   "answer": "init",
+   "aliases": [],
+   "note": "helper.py init()",
+   "signals": {
+    "class": "module",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "is_head",
+   "aliases": [],
+   "note": "helper.py DragonPart.is_head",
+   "signals": {
+    "class": "DragonPart",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "is_in_map",
+   "aliases": [],
+   "note": "helper.py Position.is_in_map",
+   "signals": {
+    "class": "Position",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 0
+   }
+  },
+  {
+   "answer": "is_in_vision",
+   "aliases": [],
+   "note": "helper.py Position.is_in_vision",
+   "signals": {
+    "class": "Position",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 0
+   }
+  },
+  {
+   "answer": "is_passable",
+   "aliases": [],
+   "note": "helper.py Edge.is_passable",
+   "signals": {
+    "class": "Edge",
+    "wheel_releases": 24,
+    "first": "unswbc 0.3.5",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "is_portal",
+   "aliases": [],
+   "note": "helper.py Edge.is_portal",
+   "signals": {
+    "class": "Edge",
+    "wheel_releases": 24,
+    "first": "unswbc 0.3.5",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "make_move",
+   "aliases": [],
+   "note": "helper.py Controller.make_move",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "output_log",
+   "aliases": [],
+   "note": "helper.py Controller.output_log",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "send_sonar",
+   "aliases": [],
+   "note": "helper.py Controller.send_sonar",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "set_indicator_string",
+   "aliases": [],
+   "note": "helper.py Controller.set_indicator_string",
+   "signals": {
+    "class": "Controller",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "update",
+   "aliases": [],
+   "note": "helper.py update()",
+   "signals": {
+    "class": "module",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  },
+  {
+   "answer": "value",
+   "aliases": [],
+   "note": "helper.py Direction.value",
+   "signals": {
+    "class": "Direction",
+    "wheel_releases": 29,
+    "first": "unswbc 0.3.0",
+    "last": "unswbc 1.2.11",
+    "repo_examples": 5
+   }
+  }
+ ]
+}

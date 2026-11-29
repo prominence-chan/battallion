@@ -1,0 +1,1054 @@
+{
+ "qid": "cambc-2026-spring-map",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://pypi.org/project/cambc/ 0.x-1.x wheels (last spring 1.8.0): cambc/data/maps/*.map26"
+ ],
+ "answers": [
+  {
+   "answer": "ancient_tile",
+   "aliases": [],
+   "note": "cambc/data/maps/ancient_tile.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "arena",
+   "aliases": [],
+   "note": "cambc/data/maps/arena.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "bar_chart",
+   "aliases": [],
+   "note": "cambc/data/maps/bar_chart.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "battlebot",
+   "aliases": [],
+   "note": "cambc/data/maps/battlebot.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "beanstalk",
+   "aliases": [],
+   "note": "cambc/data/maps/beanstalk.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "bear_of_doom",
+   "aliases": [],
+   "note": "cambc/data/maps/bear_of_doom.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "beats",
+   "aliases": [],
+   "note": "cambc/data/maps/beats.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "binary_tree",
+   "aliases": [],
+   "note": "cambc/data/maps/binary_tree.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "blackhole",
+   "aliases": [],
+   "note": "cambc/data/maps/blackhole.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "blob",
+   "aliases": [],
+   "note": "cambc/data/maps/blob.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "bubbles",
+   "aliases": [],
+   "note": "cambc/data/maps/bubbles.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "building_blocks",
+   "aliases": [],
+   "note": "cambc/data/maps/building_blocks.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "butterfly",
+   "aliases": [],
+   "note": "cambc/data/maps/butterfly.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "castle_keep",
+   "aliases": [],
+   "note": "cambc/data/maps/castle_keep.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "chemistry_class",
+   "aliases": [],
+   "note": "cambc/data/maps/chemistry_class.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "chess",
+   "aliases": [],
+   "note": "cambc/data/maps/chess.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "chrysanthemum",
+   "aliases": [],
+   "note": "cambc/data/maps/chrysanthemum.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "cinnamon_roll",
+   "aliases": [],
+   "note": "cambc/data/maps/cinnamon_roll.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "clash_arena",
+   "aliases": [],
+   "note": "cambc/data/maps/clash_arena.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "climbing_wall",
+   "aliases": [],
+   "note": "cambc/data/maps/climbing_wall.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "coffee",
+   "aliases": [],
+   "note": "cambc/data/maps/coffee.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "cold",
+   "aliases": [],
+   "note": "cambc/data/maps/cold.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "corridors",
+   "aliases": [],
+   "note": "cambc/data/maps/corridors.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "crab_nebula",
+   "aliases": [],
+   "note": "cambc/data/maps/crab_nebula.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "craters",
+   "aliases": [],
+   "note": "cambc/data/maps/craters.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "cubes",
+   "aliases": [],
+   "note": "cambc/data/maps/cubes.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "default_large1",
+   "aliases": [],
+   "note": "cambc/data/maps/default_large1.map26 (cambc 0.5.4..1.8.0)",
+   "signals": {
+    "releases": 40,
+    "first": "0.5.4",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "default_large2",
+   "aliases": [],
+   "note": "cambc/data/maps/default_large2.map26 (cambc 0.5.4..1.8.0)",
+   "signals": {
+    "releases": 40,
+    "first": "0.5.4",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "default_medium1",
+   "aliases": [],
+   "note": "cambc/data/maps/default_medium1.map26 (cambc 0.5.4..1.8.0)",
+   "signals": {
+    "releases": 40,
+    "first": "0.5.4",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "default_medium2",
+   "aliases": [],
+   "note": "cambc/data/maps/default_medium2.map26 (cambc 0.5.4..1.8.0)",
+   "signals": {
+    "releases": 40,
+    "first": "0.5.4",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "default_small1",
+   "aliases": [],
+   "note": "cambc/data/maps/default_small1.map26 (cambc 0.5.4..1.8.0)",
+   "signals": {
+    "releases": 40,
+    "first": "0.5.4",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "default_small2",
+   "aliases": [],
+   "note": "cambc/data/maps/default_small2.map26 (cambc 0.5.4..1.8.0)",
+   "signals": {
+    "releases": 40,
+    "first": "0.5.4",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "dna",
+   "aliases": [],
+   "note": "cambc/data/maps/dna.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "donut",
+   "aliases": [],
+   "note": "cambc/data/maps/donut.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "drawing_circles_is_hard",
+   "aliases": [],
+   "note": "cambc/data/maps/drawing_circles_is_hard.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "e5_series_shinkansen",
+   "aliases": [],
+   "note": "cambc/data/maps/e5_series_shinkansen.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "face",
+   "aliases": [],
+   "note": "cambc/data/maps/face.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "fan",
+   "aliases": [],
+   "note": "cambc/data/maps/fan.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "far_lands",
+   "aliases": [],
+   "note": "cambc/data/maps/far_lands.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "first_sound",
+   "aliases": [],
+   "note": "cambc/data/maps/first_sound.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "fish",
+   "aliases": [],
+   "note": "cambc/data/maps/fish.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "flappy_bird",
+   "aliases": [],
+   "note": "cambc/data/maps/flappy_bird.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "flowers",
+   "aliases": [],
+   "note": "cambc/data/maps/flowers.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "galaxy",
+   "aliases": [],
+   "note": "cambc/data/maps/galaxy.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "gaussian",
+   "aliases": [],
+   "note": "cambc/data/maps/gaussian.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "git_branches",
+   "aliases": [],
+   "note": "cambc/data/maps/git_branches.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "gosper_glider_gun",
+   "aliases": [],
+   "note": "cambc/data/maps/gosper_glider_gun.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "handbag",
+   "aliases": [],
+   "note": "cambc/data/maps/handbag.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "hooks",
+   "aliases": [],
+   "note": "cambc/data/maps/hooks.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "hopscotch",
+   "aliases": [],
+   "note": "cambc/data/maps/hopscotch.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "hourglass",
+   "aliases": [],
+   "note": "cambc/data/maps/hourglass.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "impossible_knot",
+   "aliases": [],
+   "note": "cambc/data/maps/impossible_knot.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "labyrinth",
+   "aliases": [],
+   "note": "cambc/data/maps/labyrinth.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "landscape",
+   "aliases": [],
+   "note": "cambc/data/maps/landscape.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "lightning",
+   "aliases": [],
+   "note": "cambc/data/maps/lightning.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "maimai",
+   "aliases": [],
+   "note": "cambc/data/maps/maimai.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "mandelbrot",
+   "aliases": [],
+   "note": "cambc/data/maps/mandelbrot.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "mark_of_the_sun_god",
+   "aliases": [],
+   "note": "cambc/data/maps/mark_of_the_sun_god.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "maze_runner",
+   "aliases": [],
+   "note": "cambc/data/maps/maze_runner.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "merchant_ship",
+   "aliases": [],
+   "note": "cambc/data/maps/merchant_ship.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "metropolitan_dystopia",
+   "aliases": [],
+   "note": "cambc/data/maps/metropolitan_dystopia.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "minimaze",
+   "aliases": [],
+   "note": "cambc/data/maps/minimaze.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "mugs",
+   "aliases": [],
+   "note": "cambc/data/maps/mugs.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "not_a_blank_white_page",
+   "aliases": [],
+   "note": "cambc/data/maps/not_a_blank_white_page.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "orbit",
+   "aliases": [],
+   "note": "cambc/data/maps/orbit.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "parchment",
+   "aliases": [],
+   "note": "cambc/data/maps/parchment.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "perch_point",
+   "aliases": [],
+   "note": "cambc/data/maps/perch_point.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "pixel_forest",
+   "aliases": [],
+   "note": "cambc/data/maps/pixel_forest.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "pls_buy_cucats_merch",
+   "aliases": [],
+   "note": "cambc/data/maps/pls_buy_cucats_merch.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "pointing",
+   "aliases": [],
+   "note": "cambc/data/maps/pointing.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "pong",
+   "aliases": [],
+   "note": "cambc/data/maps/pong.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "raindrop",
+   "aliases": [],
+   "note": "cambc/data/maps/raindrop.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "rush_bait",
+   "aliases": [],
+   "note": "cambc/data/maps/rush_bait.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "s",
+   "aliases": [],
+   "note": "cambc/data/maps/s.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "separated",
+   "aliases": [],
+   "note": "cambc/data/maps/separated.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "settlement",
+   "aliases": [],
+   "note": "cambc/data/maps/settlement.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "shish_kebab",
+   "aliases": [],
+   "note": "cambc/data/maps/shish_kebab.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "showdown",
+   "aliases": [],
+   "note": "cambc/data/maps/showdown.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "shrub",
+   "aliases": [],
+   "note": "cambc/data/maps/shrub.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "sierpinski_evil",
+   "aliases": [],
+   "note": "cambc/data/maps/sierpinski_evil.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "skyscraper",
+   "aliases": [],
+   "note": "cambc/data/maps/skyscraper.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "socket",
+   "aliases": [],
+   "note": "cambc/data/maps/socket.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "spikes",
+   "aliases": [],
+   "note": "cambc/data/maps/spikes.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "squares",
+   "aliases": [],
+   "note": "cambc/data/maps/squares.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "squiggles",
+   "aliases": [],
+   "note": "cambc/data/maps/squiggles.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "stairs",
+   "aliases": [],
+   "note": "cambc/data/maps/stairs.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "starry_night",
+   "aliases": [],
+   "note": "cambc/data/maps/starry_night.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "strangecurves",
+   "aliases": [],
+   "note": "cambc/data/maps/strangecurves.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "strings",
+   "aliases": [],
+   "note": "cambc/data/maps/strings.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "sunset",
+   "aliases": [],
+   "note": "cambc/data/maps/sunset.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "tea",
+   "aliases": [],
+   "note": "cambc/data/maps/tea.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "teleporter",
+   "aliases": [],
+   "note": "cambc/data/maps/teleporter.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "the_great_divide",
+   "aliases": [
+    "the great divide"
+   ],
+   "note": "cambc/data/maps/the_great_divide.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "the_powerful_egg",
+   "aliases": [
+    "the powerful egg"
+   ],
+   "note": "cambc/data/maps/the_powerful_egg.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "thread_of_connection",
+   "aliases": [],
+   "note": "cambc/data/maps/thread_of_connection.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "tiles",
+   "aliases": [],
+   "note": "cambc/data/maps/tiles.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "tree_of_life",
+   "aliases": [],
+   "note": "cambc/data/maps/tree_of_life.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "vase",
+   "aliases": [],
+   "note": "cambc/data/maps/vase.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "wall",
+   "aliases": [],
+   "note": "cambc/data/maps/wall.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "wasteland",
+   "aliases": [],
+   "note": "cambc/data/maps/wasteland.map26 (cambc 1.4.2..1.8.0)",
+   "signals": {
+    "releases": 19,
+    "first": "1.4.2",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "wasteland_oasis",
+   "aliases": [],
+   "note": "cambc/data/maps/wasteland_oasis.map26 (cambc 1.5.3..1.8.0)",
+   "signals": {
+    "releases": 12,
+    "first": "1.5.3",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "we_love_tetris",
+   "aliases": [],
+   "note": "cambc/data/maps/we_love_tetris.map26 (cambc 1.6.0..1.8.0)",
+   "signals": {
+    "releases": 9,
+    "first": "1.6.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "window_shopping",
+   "aliases": [],
+   "note": "cambc/data/maps/window_shopping.map26 (cambc 1.7.0..1.8.0)",
+   "signals": {
+    "releases": 3,
+    "first": "1.7.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "wormhole",
+   "aliases": [],
+   "note": "cambc/data/maps/wormhole.map26 (cambc 1.8.0..1.8.0)",
+   "signals": {
+    "releases": 1,
+    "first": "1.8.0",
+    "last": "1.8.0"
+   }
+  }
+ ]
+}

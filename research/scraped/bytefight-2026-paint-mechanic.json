@@ -1,0 +1,79 @@
+{
+ "qid": "bytefight-2026-paint-mechanic",
+ "scraper": "scripts/scrape/bytefight.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://github.com/ByteFight-GT/Engine2026_Open@6f154ff75c95a9abcd45741899a560fd5e269a91 engine/game/game_structs.py, engine/game/board.py"
+ ],
+ "answers": [
+  {
+   "answer": "Beacon Travel",
+   "aliases": [
+    "MoveType.BEACON_TRAVEL",
+    "BEACON_TRAVEL"
+   ],
+   "note": "ByteFight 2026 MoveType.BEACON_TRAVEL",
+   "signals": {
+    "enum": "MoveType"
+   }
+  },
+  {
+   "answer": "Erase",
+   "aliases": [
+    "MoveType.ERASE",
+    "ERASE"
+   ],
+   "note": "ByteFight 2026 MoveType.ERASE",
+   "signals": {
+    "enum": "MoveType"
+   }
+  },
+  {
+   "answer": "Hill",
+   "aliases": [],
+   "note": "ByteFight 2026 board.py class Hill",
+   "signals": {
+    "class": "Hill"
+   }
+  },
+  {
+   "answer": "Move",
+   "aliases": [
+    "Action.Move"
+   ],
+   "note": "ByteFight 2026 Action.Move",
+   "signals": {
+    "class": "Action"
+   }
+  },
+  {
+   "answer": "Paint",
+   "aliases": [
+    "Action.Paint"
+   ],
+   "note": "ByteFight 2026 Action.Paint",
+   "signals": {
+    "class": "Action"
+   }
+  },
+  {
+   "answer": "Regular",
+   "aliases": [
+    "MoveType.REGULAR",
+    "REGULAR"
+   ],
+   "note": "ByteFight 2026 MoveType.REGULAR",
+   "signals": {
+    "enum": "MoveType"
+   }
+  },
+  {
+   "answer": "ScheduledPowerup",
+   "aliases": [],
+   "note": "ByteFight 2026 board.py class ScheduledPowerup",
+   "signals": {
+    "class": "ScheduledPowerup"
+   }
+  }
+ ]
+}

@@ -1,0 +1,690 @@
+{
+ "qid": "bc2025-robotcontroller-method",
+ "scraper": "scripts/scrape/mit_engine.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://github.com/battlecode/battlecode25@28975a487c1a30ed2b5bed644fe6ecd2c3dd1482"
+ ],
+ "answers": [
+  {
+   "answer": "adjacentLocation",
+   "aliases": [
+    "rc.adjacentLocation"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "attack",
+   "aliases": [
+    "rc.attack"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 2
+   }
+  },
+  {
+   "answer": "broadcastMessage",
+   "aliases": [
+    "rc.broadcastMessage"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "buildRobot",
+   "aliases": [
+    "rc.buildRobot"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canAttack",
+   "aliases": [
+    "rc.canAttack"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canBroadcastMessage",
+   "aliases": [
+    "rc.canBroadcastMessage"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canBuildRobot",
+   "aliases": [
+    "rc.canBuildRobot"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canCompleteResourcePattern",
+   "aliases": [
+    "rc.canCompleteResourcePattern"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canCompleteTowerPattern",
+   "aliases": [
+    "rc.canCompleteTowerPattern"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canMark",
+   "aliases": [
+    "rc.canMark"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canMarkResourcePattern",
+   "aliases": [
+    "rc.canMarkResourcePattern"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canMarkTowerPattern",
+   "aliases": [
+    "rc.canMarkTowerPattern"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canMopSwing",
+   "aliases": [
+    "rc.canMopSwing"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canMove",
+   "aliases": [
+    "rc.canMove"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canPaint",
+   "aliases": [
+    "rc.canPaint"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canRemoveMark",
+   "aliases": [
+    "rc.canRemoveMark"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canSendMessage",
+   "aliases": [
+    "rc.canSendMessage"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 2
+   }
+  },
+  {
+   "answer": "canSenseLocation",
+   "aliases": [
+    "rc.canSenseLocation"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canSenseRobot",
+   "aliases": [
+    "rc.canSenseRobot"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canSenseRobotAtLocation",
+   "aliases": [
+    "rc.canSenseRobotAtLocation"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canTransferPaint",
+   "aliases": [
+    "rc.canTransferPaint"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "canUpgradeTower",
+   "aliases": [
+    "rc.canUpgradeTower"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "completeResourcePattern",
+   "aliases": [
+    "rc.completeResourcePattern"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "completeTowerPattern",
+   "aliases": [
+    "rc.completeTowerPattern"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "disintegrate",
+   "aliases": [
+    "rc.disintegrate"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getActionCooldownTurns",
+   "aliases": [
+    "rc.getActionCooldownTurns"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getAllLocationsWithinRadiusSquared",
+   "aliases": [
+    "rc.getAllLocationsWithinRadiusSquared"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getChips",
+   "aliases": [
+    "rc.getChips"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getHealth",
+   "aliases": [
+    "rc.getHealth"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getID",
+   "aliases": [
+    "rc.getID"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getLocation",
+   "aliases": [
+    "rc.getLocation"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getMapHeight",
+   "aliases": [
+    "rc.getMapHeight"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getMapWidth",
+   "aliases": [
+    "rc.getMapWidth"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getMoney",
+   "aliases": [
+    "rc.getMoney"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getMovementCooldownTurns",
+   "aliases": [
+    "rc.getMovementCooldownTurns"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getNumberTowers",
+   "aliases": [
+    "rc.getNumberTowers"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getPaint",
+   "aliases": [
+    "rc.getPaint"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getResourcePattern",
+   "aliases": [
+    "rc.getResourcePattern"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getRoundNum",
+   "aliases": [
+    "rc.getRoundNum"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getTeam",
+   "aliases": [
+    "rc.getTeam"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getTowerPattern",
+   "aliases": [
+    "rc.getTowerPattern"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "getType",
+   "aliases": [
+    "rc.getType"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "isActionReady",
+   "aliases": [
+    "rc.isActionReady"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "isLocationOccupied",
+   "aliases": [
+    "rc.isLocationOccupied"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "isMovementReady",
+   "aliases": [
+    "rc.isMovementReady"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "mark",
+   "aliases": [
+    "rc.mark"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "markResourcePattern",
+   "aliases": [
+    "rc.markResourcePattern"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "markTowerPattern",
+   "aliases": [
+    "rc.markTowerPattern"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "mopSwing",
+   "aliases": [
+    "rc.mopSwing"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "move",
+   "aliases": [
+    "rc.move"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "onTheMap",
+   "aliases": [
+    "rc.onTheMap"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "readMessages",
+   "aliases": [
+    "rc.readMessages"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "removeMark",
+   "aliases": [
+    "rc.removeMark"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "resign",
+   "aliases": [
+    "rc.resign"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "sendMessage",
+   "aliases": [
+    "rc.sendMessage"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "senseMapInfo",
+   "aliases": [
+    "rc.senseMapInfo"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "senseNearbyMapInfos",
+   "aliases": [
+    "rc.senseNearbyMapInfos"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 4
+   }
+  },
+  {
+   "answer": "senseNearbyRobots",
+   "aliases": [
+    "rc.senseNearbyRobots"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 4
+   }
+  },
+  {
+   "answer": "senseNearbyRuins",
+   "aliases": [
+    "rc.senseNearbyRuins"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "sensePassability",
+   "aliases": [
+    "rc.sensePassability"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "senseRobot",
+   "aliases": [
+    "rc.senseRobot"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "senseRobotAtLocation",
+   "aliases": [
+    "rc.senseRobotAtLocation"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "setIndicatorDot",
+   "aliases": [
+    "rc.setIndicatorDot"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "setIndicatorLine",
+   "aliases": [
+    "rc.setIndicatorLine"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "setIndicatorString",
+   "aliases": [
+    "rc.setIndicatorString"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "setTimelineMarker",
+   "aliases": [
+    "rc.setTimelineMarker"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "transferPaint",
+   "aliases": [
+    "rc.transferPaint"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  },
+  {
+   "answer": "upgradeTower",
+   "aliases": [
+    "rc.upgradeTower"
+   ],
+   "note": "BC2025 RobotController",
+   "signals": {
+    "overloads": 1
+   }
+  }
+ ]
+}

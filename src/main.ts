@@ -11,6 +11,7 @@ import {
   BANDS,
   bandFor,
   buildIndex,
+  playable,
   dateForDay,
   gradeOf,
   matchAnswer,
@@ -877,6 +878,8 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
 
 // ---------- results ----------
 
+const CHIP_CAP = 80;
+
 function fullList(q: Question, g: Guess): string {
   const hitIdx = g.idx;
   const extra = g.extra;
@@ -885,14 +888,18 @@ function fullList(q: Question, g: Guess): string {
     const inTier = q.answers.map((a, idx) => ({ a, idx })).filter(({ a }) => gradeOf(a) === gr);
     if (!inTier.length && !add) return '';
     // the notes live in tooltips: the open round is a dense board of chips, not a page of prose
+    // scraped lists run to thousands: show the first CHIP_CAP (plus your hit) and count the rest
+    const shown = inTier.filter(({ idx }, i) => i < CHIP_CAP || idx === hitIdx);
+    const hidden = inTier.length - shown.length;
     const items =
       add +
-      inTier
+      shown
         .map(({ a, idx }) => {
           const tip = gr === 'gem' ? a.gem_reason || a.note : a.note;
           return `<li${idx === hitIdx ? ' class="you"' : ''}${tip ? ` title="${esc(tip)}"` : ''}>${esc(a.answer)}</li>`;
         })
-        .join('');
+        .join('') +
+      (hidden ? `<li class="more">+${hidden} more</li>` : '');
     const n = inTier.length + (add ? 1 : 0);
     return `<div class="tier g-${gr}"><h4>${tierName(gr)}<span class="tc">${n}</span><span class="pts">${GRADE_INFO[gr].points} pts</span></h4><ul>${items}</ul></div>`;
   }).join('');
@@ -1093,7 +1100,7 @@ async function boot() {
     const res = await fetch(`${import.meta.env.BASE_URL}data/questions.json`, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as { questions: Question[]; days?: Record<string, string[]> };
-    pool = data.questions;
+    pool = data.questions.map(playable);
     byId = new Map(pool.map((q) => [q.id, q]));
     frozenDays = data.days ?? {};
     world.setTeams(await teams);

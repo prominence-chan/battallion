@@ -1,0 +1,100 @@
+{
+ "qid": "cambc-sponsors",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://2026a.battlecode.co.uk/public-assets/landing-rn_Wyx40.js (landing sponsor tiers)"
+ ],
+ "answers": [
+  {
+   "answer": "Anthropic",
+   "aliases": [],
+   "note": "2026 Autumn Bronze sponsor",
+   "signals": {
+    "tier": "Bronze",
+    "url": "https://www.anthropic.com/"
+   }
+  },
+  {
+   "answer": "Citadel",
+   "aliases": [],
+   "note": "2026 Autumn Gold sponsor",
+   "signals": {
+    "tier": "Gold",
+    "url": "https://www.citadel.com/"
+   }
+  },
+  {
+   "answer": "G-Research",
+   "aliases": [],
+   "note": "2026 Autumn Gold sponsor",
+   "signals": {
+    "tier": "Gold",
+    "url": "https://www.gresearch.com/"
+   }
+  },
+  {
+   "answer": "Hacktron AI",
+   "aliases": [],
+   "note": "2026 Autumn Bronze sponsor",
+   "signals": {
+    "tier": "Bronze",
+    "url": "https://www.hacktron.ai/"
+   }
+  },
+  {
+   "answer": "HRT",
+   "aliases": [],
+   "note": "2026 Autumn Platinum sponsor",
+   "signals": {
+    "tier": "Platinum",
+    "url": "https://www.hudsonrivertrading.com/"
+   }
+  },
+  {
+   "answer": "Jane Street",
+   "aliases": [],
+   "note": "2026 Autumn Gold sponsor",
+   "signals": {
+    "tier": "Gold",
+    "url": "https://www.janestreet.com/"
+   }
+  },
+  {
+   "answer": "Pareto",
+   "aliases": [],
+   "note": "2026 Autumn Bronze sponsor",
+   "signals": {
+    "tier": "Bronze",
+    "url": "https://www.pareto20.com/"
+   }
+  },
+  {
+   "answer": "Pragma",
+   "aliases": [],
+   "note": "2026 Autumn Silver sponsor",
+   "signals": {
+    "tier": "Silver",
+    "url": "https://pragma.inc"
+   }
+  },
+  {
+   "answer": "QRT",
+   "aliases": [],
+   "note": "2026 Autumn Gold sponsor",
+   "signals": {
+    "tier": "Gold",
+    "url": "https://www.qube-rt.com/"
+   }
+  },
+  {
+   "answer": "QuantCo",
+   "aliases": [],
+   "note": "2026 Autumn Silver sponsor",
+   "signals": {
+    "tier": "Silver",
+    "url": "https://www.quantco.com/"
+   }
+  }
+ ]
+}

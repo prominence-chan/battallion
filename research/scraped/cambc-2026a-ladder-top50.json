@@ -1,0 +1,451 @@
+{
+ "qid": "cambc-2026a-ladder-top50",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://2026a.battlecode.co.uk/api/v1/ladder?page=1&pageSize=100 (updatedAt 2026-11-15T00:37:44.050Z; frozen after the season)"
+ ],
+ "answers": [
+  {
+   "answer": "0xDEADBEEF",
+   "aliases": [],
+   "note": "2026a final ladder #39",
+   "signals": {
+    "rank": 39,
+    "rating": 2299
+   }
+  },
+  {
+   "answer": ":3",
+   "aliases": [],
+   "note": "2026a final ladder #31",
+   "signals": {
+    "rank": 31,
+    "rating": 2359
+   }
+  },
+  {
+   "answer": "Ad Astra",
+   "aliases": [],
+   "note": "2026a final ladder #11",
+   "signals": {
+    "rank": 11,
+    "rating": 2585
+   }
+  },
+  {
+   "answer": "Astra La Vista (QS2isLaw)",
+   "aliases": [],
+   "note": "2026a final ladder #18",
+   "signals": {
+    "rank": 18,
+    "rating": 2459
+   }
+  },
+  {
+   "answer": "BattleCats",
+   "aliases": [],
+   "note": "2026a final ladder #4",
+   "signals": {
+    "rank": 4,
+    "rating": 2771
+   }
+  },
+  {
+   "answer": "bentheboss",
+   "aliases": [],
+   "note": "2026a final ladder #13",
+   "signals": {
+    "rank": 13,
+    "rating": 2534
+   }
+  },
+  {
+   "answer": "Claudus Maximus",
+   "aliases": [],
+   "note": "2026a final ladder #8",
+   "signals": {
+    "rank": 8,
+    "rating": 2680
+   }
+  },
+  {
+   "answer": "conqueror_of_openai",
+   "aliases": [],
+   "note": "2026a final ladder #27",
+   "signals": {
+    "rank": 27,
+    "rating": 2378
+   }
+  },
+  {
+   "answer": "DIET CODE",
+   "aliases": [],
+   "note": "2026a final ladder #50",
+   "signals": {
+    "rank": 50,
+    "rating": 2234
+   }
+  },
+  {
+   "answer": "Ding",
+   "aliases": [],
+   "note": "2026a final ladder #48",
+   "signals": {
+    "rank": 48,
+    "rating": 2257
+   }
+  },
+  {
+   "answer": "EE",
+   "aliases": [],
+   "note": "2026a final ladder #34",
+   "signals": {
+    "rank": 34,
+    "rating": 2348
+   }
+  },
+  {
+   "answer": "EMPEROR Tung",
+   "aliases": [],
+   "note": "2026a final ladder #29",
+   "signals": {
+    "rank": 29,
+    "rating": 2370
+   }
+  },
+  {
+   "answer": "German Empire",
+   "aliases": [],
+   "note": "2026a final ladder #23",
+   "signals": {
+    "rank": 23,
+    "rating": 2431
+   }
+  },
+  {
+   "answer": "Intercontinental Fish",
+   "aliases": [],
+   "note": "2026a final ladder #1",
+   "signals": {
+    "rank": 1,
+    "rating": 3026
+   }
+  },
+  {
+   "answer": "jazz",
+   "aliases": [],
+   "note": "2026a final ladder #24",
+   "signals": {
+    "rank": 24,
+    "rating": 2427
+   }
+  },
+  {
+   "answer": "JukeFall",
+   "aliases": [],
+   "note": "2026a final ladder #28",
+   "signals": {
+    "rank": 28,
+    "rating": 2371
+   }
+  },
+  {
+   "answer": "Let's LARP again",
+   "aliases": [],
+   "note": "2026a final ladder #36",
+   "signals": {
+    "rank": 36,
+    "rating": 2338
+   }
+  },
+  {
+   "answer": "MFF1",
+   "aliases": [],
+   "note": "2026a final ladder #25",
+   "signals": {
+    "rank": 25,
+    "rating": 2390
+   }
+  },
+  {
+   "answer": "Mite",
+   "aliases": [],
+   "note": "2026a final ladder #3",
+   "signals": {
+    "rank": 3,
+    "rating": 2875
+   }
+  },
+  {
+   "answer": "Nanyang Technological University",
+   "aliases": [],
+   "note": "2026a final ladder #26",
+   "signals": {
+    "rank": 26,
+    "rating": 2379
+   }
+  },
+  {
+   "answer": "NEETCoders",
+   "aliases": [],
+   "note": "2026a final ladder #5",
+   "signals": {
+    "rank": 5,
+    "rating": 2711
+   }
+  },
+  {
+   "answer": "new team(4)",
+   "aliases": [],
+   "note": "2026a final ladder #49",
+   "signals": {
+    "rank": 49,
+    "rating": 2249
+   }
+  },
+  {
+   "answer": "Noobot",
+   "aliases": [],
+   "note": "2026a final ladder #21",
+   "signals": {
+    "rank": 21,
+    "rating": 2452
+   }
+  },
+  {
+   "answer": "Nyx",
+   "aliases": [],
+   "note": "2026a final ladder #15",
+   "signals": {
+    "rank": 15,
+    "rating": 2526
+   }
+  },
+  {
+   "answer": "Olympus",
+   "aliases": [],
+   "note": "2026a final ladder #43",
+   "signals": {
+    "rank": 43,
+    "rating": 2282
+   }
+  },
+  {
+   "answer": "policy wonk",
+   "aliases": [],
+   "note": "2026a final ladder #16",
+   "signals": {
+    "rank": 16,
+    "rating": 2498
+   }
+  },
+  {
+   "answer": "print dont int",
+   "aliases": [],
+   "note": "2026a final ladder #22",
+   "signals": {
+    "rank": 22,
+    "rating": 2451
+   }
+  },
+  {
+   "answer": "prism best fih",
+   "aliases": [],
+   "note": "2026a final ladder #2",
+   "signals": {
+    "rank": 2,
+    "rating": 2970
+   }
+  },
+  {
+   "answer": "prism best girl",
+   "aliases": [],
+   "note": "2026a final ladder #38",
+   "signals": {
+    "rank": 38,
+    "rating": 2302
+   }
+  },
+  {
+   "answer": "procless",
+   "aliases": [],
+   "note": "2026a final ladder #35",
+   "signals": {
+    "rank": 35,
+    "rating": 2347
+   }
+  },
+  {
+   "answer": "Rogue Lock Pickers",
+   "aliases": [],
+   "note": "2026a final ladder #17",
+   "signals": {
+    "rank": 17,
+    "rating": 2462
+   }
+  },
+  {
+   "answer": "Shawn",
+   "aliases": [],
+   "note": "2026a final ladder #44",
+   "signals": {
+    "rank": 44,
+    "rating": 2281
+   }
+  },
+  {
+   "answer": "Sheeesh---",
+   "aliases": [],
+   "note": "2026a final ladder #41",
+   "signals": {
+    "rank": 41,
+    "rating": 2292
+   }
+  },
+  {
+   "answer": "SkibidiSloppers",
+   "aliases": [],
+   "note": "2026a final ladder #47",
+   "signals": {
+    "rank": 47,
+    "rating": 2266
+   }
+  },
+  {
+   "answer": "SkuBap",
+   "aliases": [],
+   "note": "2026a final ladder #20",
+   "signals": {
+    "rank": 20,
+    "rating": 2452
+   }
+  },
+  {
+   "answer": "smurphy",
+   "aliases": [],
+   "note": "2026a final ladder #37",
+   "signals": {
+    "rank": 37,
+    "rating": 2315
+   }
+  },
+  {
+   "answer": "Sponge(Albert and Bob)",
+   "aliases": [],
+   "note": "2026a final ladder #12",
+   "signals": {
+    "rank": 12,
+    "rating": 2570
+   }
+  },
+  {
+   "answer": "SquidProxyLovers",
+   "aliases": [],
+   "note": "2026a final ladder #32",
+   "signals": {
+    "rank": 32,
+    "rating": 2355
+   }
+  },
+  {
+   "answer": "subscribe to caterpillow",
+   "aliases": [],
+   "note": "2026a final ladder #10",
+   "signals": {
+    "rank": 10,
+    "rating": 2610
+   }
+  },
+  {
+   "answer": "Supaswag",
+   "aliases": [],
+   "note": "2026a final ladder #30",
+   "signals": {
+    "rank": 30,
+    "rating": 2365
+   }
+  },
+  {
+   "answer": "T1",
+   "aliases": [],
+   "note": "2026a final ladder #19",
+   "signals": {
+    "rank": 19,
+    "rating": 2454
+   }
+  },
+  {
+   "answer": "Team Kungarna",
+   "aliases": [],
+   "note": "2026a final ladder #14",
+   "signals": {
+    "rank": 14,
+    "rating": 2529
+   }
+  },
+  {
+   "answer": "test4",
+   "aliases": [],
+   "note": "2026a final ladder #9",
+   "signals": {
+    "rank": 9,
+    "rating": 2639
+   }
+  },
+  {
+   "answer": "Trzy Kwaterki",
+   "aliases": [],
+   "note": "2026a final ladder #7",
+   "signals": {
+    "rank": 7,
+    "rating": 2702
+   }
+  },
+  {
+   "answer": "Tzunami",
+   "aliases": [],
+   "note": "2026a final ladder #40",
+   "signals": {
+    "rank": 40,
+    "rating": 2297
+   }
+  },
+  {
+   "answer": "Velvet Tributers",
+   "aliases": [],
+   "note": "2026a final ladder #42",
+   "signals": {
+    "rank": 42,
+    "rating": 2284
+   }
+  },
+  {
+   "answer": "VeryGood",
+   "aliases": [],
+   "note": "2026a final ladder #33",
+   "signals": {
+    "rank": 33,
+    "rating": 2355
+   }
+  },
+  {
+   "answer": "Vvvvv @  2FA (Univardisty)",
+   "aliases": [],
+   "note": "2026a final ladder #6",
+   "signals": {
+    "rank": 6,
+    "rating": 2707
+   }
+  },
+  {
+   "answer": "Zarzorki",
+   "aliases": [],
+   "note": "2026a final ladder #45",
+   "signals": {
+    "rank": 45,
+    "rating": 2276
+   }
+  }
+ ]
+}

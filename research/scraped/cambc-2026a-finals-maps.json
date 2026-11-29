@@ -1,0 +1,704 @@
+{
+ "qid": "cambc-2026a-finals-maps",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://2026a.battlecode.co.uk/api/v1/match-groups/<groupId> for every bracket match of tournament 18df17b0-5c09-4af7-80e5-5a37a2857a7a"
+ ],
+ "answers": [
+  {
+   "answer": "amphitheatre",
+   "aliases": [
+    "06amphitheatre"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "barren",
+   "aliases": [
+    "06barren"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "blocks",
+   "aliases": [
+    "06blocks"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "bonfire",
+   "aliases": [
+    "06bonfire"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "bonsai",
+   "aliases": [
+    "06bonsai"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "bottleneck",
+   "aliases": [
+    "06bottleneck"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "brawl",
+   "aliases": [
+    "06brawl"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "brook",
+   "aliases": [
+    "06brook"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "bubble wrap",
+   "aliases": [
+    "06bubble_wrap"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "bunkers",
+   "aliases": [
+    "06bunkers"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "checkerboard",
+   "aliases": [
+    "06checkerboard"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "circuit",
+   "aliases": [
+    "06circuit"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "coastal cliff",
+   "aliases": [
+    "06coastal_cliff"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "crossfire",
+   "aliases": [
+    "06crossfire"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "crystal cave",
+   "aliases": [
+    "06crystal_cave"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "cuts",
+   "aliases": [
+    "06cuts"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "direct connection",
+   "aliases": [
+    "06direct_connection"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "dominoes",
+   "aliases": [
+    "06dominoes"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "dragons lair",
+   "aliases": [
+    "06dragons_lair"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "earthquake",
+   "aliases": [
+    "06earthquake"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "fingerprint",
+   "aliases": [
+    "06fingerprint"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "fishbowl",
+   "aliases": [
+    "06fishbowl"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "flanks",
+   "aliases": [
+    "06flanks"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "forts",
+   "aliases": [
+    "06forts"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "frying pan",
+   "aliases": [
+    "06frying_pan"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "gauntlet",
+   "aliases": [
+    "06gauntlet"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "gears",
+   "aliases": [
+    "06gears"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "gem hollow",
+   "aliases": [
+    "06gem_hollow"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "gem mine",
+   "aliases": [
+    "06gem_mine"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "gem pit",
+   "aliases": [
+    "06gem_pit"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "glacier",
+   "aliases": [
+    "06glacier"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "gladiators",
+   "aliases": [
+    "06gladiators"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "hay bales",
+   "aliases": [
+    "06hay_bales"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "hedge maze",
+   "aliases": [
+    "06hedge_maze"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "huts",
+   "aliases": [
+    "06huts"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "igloo village",
+   "aliases": [
+    "06igloo_village"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "jackpot island",
+   "aliases": [
+    "06jackpot_island"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "lighthouse",
+   "aliases": [
+    "06lighthouse"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "market square",
+   "aliases": [
+    "06market_square"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "marshland",
+   "aliases": [
+    "06marshland"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "metro system",
+   "aliases": [
+    "06metro_system"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "minefield",
+   "aliases": [
+    "06minefield"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "no mans land",
+   "aliases": [
+    "06no_mans_land"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "nooks",
+   "aliases": [
+    "06nooks"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "oxbow",
+   "aliases": [
+    "06oxbow"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "paddocks",
+   "aliases": [
+    "06paddocks"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "pinball",
+   "aliases": [
+    "06pinball"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "plains",
+   "aliases": [
+    "06plains"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "rift",
+   "aliases": [
+    "06rift"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "river crossings",
+   "aliases": [
+    "06river_crossings"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "shipwreck",
+   "aliases": [
+    "06shipwreck"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "siege",
+   "aliases": [
+    "06siege"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "sinkholes",
+   "aliases": [
+    "06sinkholes"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "smash and grab",
+   "aliases": [
+    "06smash_and_grab"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "spiderweb",
+   "aliases": [
+    "06spiderweb"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "spin",
+   "aliases": [
+    "06spin"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "summoners rift",
+   "aliases": [
+    "06summoners_rift"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  },
+  {
+   "answer": "swamp",
+   "aliases": [
+    "06swamp"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "tears",
+   "aliases": [
+    "06tears"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "the alpha",
+   "aliases": [
+    "06the_alpha",
+    "the_alpha"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "thicket",
+   "aliases": [
+    "06thicket"
+   ],
+   "note": "2026a Finals map (8 games)",
+   "signals": {
+    "games": 8,
+    "bracket_matches": 8
+   }
+  },
+  {
+   "answer": "valleys",
+   "aliases": [
+    "06valleys"
+   ],
+   "note": "2026a Finals map (10 games)",
+   "signals": {
+    "games": 10,
+    "bracket_matches": 10
+   }
+  },
+  {
+   "answer": "winter",
+   "aliases": [
+    "06winter"
+   ],
+   "note": "2026a Finals map (13 games)",
+   "signals": {
+    "games": 13,
+    "bracket_matches": 13
+   }
+  }
+ ]
+}

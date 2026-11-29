@@ -1,0 +1,164 @@
+{
+ "qid": "cambc-2026-spring-entities",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://pypi.org/project/cambc/ 0.x-1.x wheels: cambc/_types.py class EntityType"
+ ],
+ "answers": [
+  {
+   "answer": "Armoured Conveyor",
+   "aliases": [
+    "ARMOURED_CONVEYOR"
+   ],
+   "note": "EntityType.ARMOURED_CONVEYOR (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Barrier",
+   "aliases": [],
+   "note": "EntityType.BARRIER (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Breach",
+   "aliases": [],
+   "note": "EntityType.BREACH (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Bridge",
+   "aliases": [],
+   "note": "EntityType.BRIDGE (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Builder Bot",
+   "aliases": [
+    "BUILDER_BOT"
+   ],
+   "note": "EntityType.BUILDER_BOT (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Conveyor",
+   "aliases": [],
+   "note": "EntityType.CONVEYOR (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Core",
+   "aliases": [],
+   "note": "EntityType.CORE (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Foundry",
+   "aliases": [],
+   "note": "EntityType.FOUNDRY (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Gunner",
+   "aliases": [],
+   "note": "EntityType.GUNNER (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Harvester",
+   "aliases": [],
+   "note": "EntityType.HARVESTER (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Launcher",
+   "aliases": [],
+   "note": "EntityType.LAUNCHER (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Marker",
+   "aliases": [],
+   "note": "EntityType.MARKER (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Road",
+   "aliases": [],
+   "note": "EntityType.ROAD (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Sentinel",
+   "aliases": [],
+   "note": "EntityType.SENTINEL (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  },
+  {
+   "answer": "Splitter",
+   "aliases": [],
+   "note": "EntityType.SPLITTER (cambc 0.5.0..1.8.0)",
+   "signals": {
+    "releases": 44,
+    "first": "0.5.0",
+    "last": "1.8.0"
+   }
+  }
+ ]
+}

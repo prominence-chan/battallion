@@ -1,4 +1,6 @@
 node_modules/
 dist/
 .DS_Store
-research/
+research/*
+!research/SCRAPE.md
+!research/scraped/
