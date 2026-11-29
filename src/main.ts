@@ -646,10 +646,21 @@ function grade(input: string, timedOut: boolean, extra?: { typed: string; a: Ans
 
 // ---------- reveal ----------
 
-function revealNote(q: Question, g: Guess): string {
+/** One short line per tier on the reveal. The answer's own note waits for the results screen. */
+const TIER_LINE: Record<Grade, string> = {
+  gem: 'The pick we hoped someone would find.',
+  deepcut: 'Deep cut. You read the postmortems.',
+  rare: 'Genuinely uncommon. Nice pull.',
+  schooler: 'Solid. Plenty of players get there.',
+  tooclever: 'Correct on a technicality.',
+  plankton: 'The first thing the whole ladder says.',
+  miss: 'Bytecode exceeded. Nothing scored.',
+};
+
+function answerNote(q: Question, g: Guess): string {
   const a: Answer | null = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
-  if (!a) return g.input.trim() ? 'Not on the list.' : g.timedOut ? 'Time ran out.' : 'No answer.';
-  if (g.grade === 'gem') return a.gem_reason || a.note || 'A champion pick: the answer we hoped someone would find.';
+  if (!a) return '';
+  if (g.grade === 'gem') return a.gem_reason || a.note || '';
   return a.note ?? '';
 }
 
@@ -663,7 +674,11 @@ function renderReveal(i: number, animate = false) {
   const last = i >= s.questions.length - 1;
   const before = totalScore(s, i);
   const typed = g.input.trim();
-  const note = revealNote(q, g);
+  const after = before + g.points;
+  const r0 = rankFor(before);
+  const r1 = rankFor(after);
+  const up = r0 - r1;
+  const why = g.grade === 'miss' ? (typed ? 'Not on the list.' : g.timedOut ? 'Time ran out.' : 'No answer.') : TIER_LINE[g.grade];
   app.innerHTML = `${header(sessionLabel(s))}
   <main class="play reveal g-${g.grade}">
     <div class="panel">
@@ -675,11 +690,12 @@ function renderReveal(i: number, animate = false) {
           <span class="ro-tier">${tierIcon(g.grade)}${esc(info.name)}</span>
           <span class="ro-pts">+${g.points}</span>
         </div>
-        <div class="ro-ans">${typed ? `“${esc(typed)}”` : '<span class="muted">No answer</span>'}${g.timedOut && typed ? '<span class="tag-sm">auto-submitted</span>' : ''}${g.extra ? '<span class="new-tag">new</span>' : ''}</div>
+        <div class="ro-ans">${typed ? `${g.grade === 'miss' ? '<span class="ro-k">Last guess</span>' : ''}“${esc(typed)}”` : '<span class="muted">No answer</span>'}${g.timedOut && typed ? '<span class="tag-sm">auto-submitted</span>' : ''}${g.extra ? '<span class="new-tag">new</span>' : ''}</div>
         ${a && g.fuzzy ? `<div class="read-as">read as <b>${esc(a.answer)}</b></div>` : ''}
-        ${note ? `<p class="detail">${esc(note)}</p>` : ''}
+        <p class="detail">${esc(why)}</p>
+        <p class="ro-rank${r1 === 1 ? ' top' : ''}">${up > 0 ? `<span class="rr-from">#${r0}</span><span class="rr-arrow" aria-hidden="true">→</span><b>#${r1}</b><span class="rr-up">▲ ${up} place${up === 1 ? '' : 's'}</span>` : `<span class="rr-hold">Rank held at</span><b>#${r1}</b>`}<span class="rr-to">${r1 === 1 ? 'top of the ladder' : last ? 'final rank' : `${MAX_SCORE - after} pts to #1`}</span></p>
       </section>
-      <div class="next-bar"><button class="btn primary big wide next">${last ? 'See results' : 'Next prompt'}<span class="kbd" aria-hidden="true">↵</span></button></div>
+      <div class="next-bar"><button class="btn primary big wide next"${animate ? ' data-skip' : ''}><span class="next-l">${animate ? 'Skip climb' : last ? 'See results' : 'Next prompt'}</span><span class="kbd" aria-hidden="true">↵</span></button></div>
     </div>
     ${stageHTML()}
   </main>`;
@@ -699,6 +715,10 @@ function renderReveal(i: number, animate = false) {
       if (ptsEl.textContent !== String(n)) ptsEl.textContent = String(n);
     },
     onLand: () => {
+      if (nextBtn.hasAttribute('data-skip')) {
+        nextBtn.removeAttribute('data-skip');
+        nextBtn.querySelector('.next-l')!.textContent = last ? 'See results' : 'Next prompt';
+      }
       main.classList.add('landed');
       app.querySelector('.pip.pend')?.classList.replace('pend', 'land');
       app.querySelector<HTMLElement>('.out-sr')!.textContent = outcomeText(g);
@@ -737,7 +757,11 @@ function renderReveal(i: number, animate = false) {
 
 // ---------- results ----------
 
-function fullList(q: Question, hitIdx: number | null, extra?: Answer): string {
+function fullList(q: Question, g: Guess): string {
+  const hitIdx = g.idx;
+  const extra = g.extra;
+  const note = g.grade !== 'gem' ? answerNote(q, g) : '';
+  const mine = g.idx !== null ? q.answers[g.idx] : (extra ?? null);
   const groups = GRADE_ORDER.map((gr) => {
     const add = extra && extra.tier === gr ? `<li class="hit" title="${esc(extra.note ?? '')}">${esc(extra.answer)} <span class="new-tag">new</span></li>` : '';
     const items = add + q.answers
@@ -754,6 +778,7 @@ function fullList(q: Question, hitIdx: number | null, extra?: Answer): string {
     .join('');
   return `<div class="full">
     ${q.blurb ? `<p class="blurb">${esc(q.blurb)}</p>` : ''}
+    ${mine && note ? `<p class="mine g-${g.grade}"><b>${esc(mine.answer)}</b><span class="you">you</span><span>${esc(note)}</span></p>` : ''}
     ${gems ? `<ul class="gem-why">${gems}</ul>` : ''}
     ${groups}
     <p class="small">${q.answers.length} accepted answers</p>
@@ -782,12 +807,14 @@ function climbChart(s: Session): string {
   let cum = 0;
   let d = 'M0 54';
   const W = 700;
+  const ranks: string[] = [];
   s.p.guesses.forEach((g, k) => {
     const x0 = (k / n) * W;
     const x1 = ((k + 1) / n) * W;
     cum += g.points;
     const y = 54 - (cum / MAX_SCORE) * 50;
     d += ` L${x0.toFixed(1)} ${y.toFixed(1)} L${x1.toFixed(1)} ${y.toFixed(1)}`;
+    ranks.push(`<span class="${k === n - 1 ? 'last' : ''}">#${rankFor(cum)}</span>`);
   });
   return `<figure class="climb">
     <div class="cl-plot">
@@ -795,17 +822,23 @@ function climbChart(s: Session): string {
       <ol class="cl-cols">${cols}</ol>
     </div>
     <div class="cl-x" aria-hidden="true">${xs}</div>
+    <div class="cl-ranks" aria-hidden="true"><span class="cl-rk">Rank</span>${ranks.join('')}</div>
     <div class="cl-cum" aria-hidden="true">
       <svg viewBox="0 0 ${W} 56" preserveAspectRatio="none"><path class="cum-top" d="M0 4 H${W}"/><path class="cum-area" d="${d} L${W} 54 Z"/><path class="cum-line" d="${d}"/></svg>
-      <span class="cum-l">Season climb</span><span class="cum-r">${cum} / ${MAX_SCORE}</span>
+      <span class="cum-l">Cumulative · #${rankFor(0)} → #${rankFor(cum)}</span><span class="cum-r">${cum} / ${MAX_SCORE}</span>
     </div>
   </figure>`;
 }
 
+function bandRange(b: (typeof BANDS)[number]): string {
+  const j = BANDS.indexOf(b);
+  const hi = j <= 0 ? MAX_SCORE : BANDS[j - 1].min - 5;
+  return b.min === hi ? `${hi}` : `${b.min}–${hi}`;
+}
+
 function bandTable(score: number): string {
-  return `<ol class="bands">${BANDS.map((b, j) => {
-    const hi = j === 0 ? MAX_SCORE : BANDS[j - 1].min - 5;
-    const range = b.min === hi ? `${hi}` : `${b.min}–${hi}`;
+  return `<ol class="bands">${BANDS.map((b) => {
+    const range = bandRange(b);
     const cur = bandFor(score) === b;
     return `<li class="${cur ? 'cur' : ''}"><span class="b-range">${range}</span><span class="b-txt"><b>${esc(b.title)}</b> ${esc(b.line)}</span>${cur ? '<span class="you">you</span>' : ''}</li>`;
   }).join('')}</ol>`;
@@ -823,13 +856,13 @@ function renderResults() {
     .map((q, i) => {
       const g = s.p.guesses[i];
       const a = g.idx !== null ? q.answers[g.idx] : (g.extra ?? null);
-      return `<details class="round g-${g.grade}" id="round-${i + 1}">
+      return `<details class="round g-${g.grade}" id="round-${i + 1}" open>
         <summary>
           <span class="rn">${i + 1}</span>
           <span class="rq"><span class="rp">${esc(q.prompt)}</span><span class="ra">${a ? esc(a.answer) : g.input.trim() ? `<s>${esc(g.input.trim())}</s>` : '<span class="muted">no answer</span>'}</span><span class="rtier">${esc(GRADE_INFO[g.grade].name)}</span></span>
           <span class="rt">${badge(g.grade, 'sm')}<b>+${g.points}</b></span>
         </summary>
-        ${fullList(q, g.idx, g.extra)}
+        ${fullList(q, g)}
       </details>`;
     })
     .join('');
@@ -841,9 +874,9 @@ function renderResults() {
       <div class="final-label">${mark('logo')}Battallion ${esc(when)}</div>
       <div class="final-row">
         <div class="final-score" aria-label="${score} of ${MAX_SCORE} points"><span class="num">${score}</span><span class="of">/ ${MAX_SCORE}</span></div>
-        <div class="final-rank${rank === 1 ? ' top' : ''}"><b>#${rank}</b><span>rating ${ratingFor(score)}</span><span class="muted">simulated ladder</span></div>
+        <div class="final-rank${rank === 1 ? ' top' : ''}"><b>#${rank}</b><span>climbed ${rankFor(0) - rank} places · rating ${ratingFor(score)}</span><span class="muted">simulated ladder</span></div>
       </div>
-      <div class="band">${esc(band.title)}</div>
+      <div class="band">${esc(band.title)}<span class="band-range">${bandRange(band)} pts</span></div>
       <p class="band-line">${esc(band.line)}</p>
       <div class="share-row">
         <button class="btn primary big share">Copy result</button>
@@ -851,16 +884,16 @@ function renderResults() {
       </div>
       <pre class="share-preview" hidden>${esc(text)}</pre>
     </section>
-    <section class="card">
-      <h3 class="sect">Climb log <span>higher = rarer</span></h3>
+    <section class="card climb-card">
+      <h3 class="sect">Points by round <span>higher = rarer</span></h3>
       ${climbChart(s)}
     </section>
-    <section class="card">
+    <section class="card bands-card">
       <h3 class="sect">Standings</h3>
       ${bandTable(score)}
     </section>
     <section class="answers">
-      <h3 class="sect">Every answer <span>tap a round for the full list</span></h3>
+      <h3 class="sect">Every answer <span>by tier, round by round</span></h3>
       <div class="rounds">${rows}</div>
     </section>
     <div class="actions">
