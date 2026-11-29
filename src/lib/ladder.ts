@@ -70,20 +70,46 @@ export const TOP_RATING = 4481;
 export const FLOOR_RATING = 560;
 /** minimum rating between two drawn rows (deep ranks get sampled, the summit is every rank) */
 export const ROW_GAP = 15;
-/** empty rungs drawn in the void between Pantheon and test: enough that test stays well off-screen through any six rounds (600) */
-export const VOID_ROWS = 36;
-/** after the final answer the void between you and test folds down to this many rows */
-export const FOLD_ROWS = 1.4;
+/** empty rungs drawn in the void between Pantheon and test */
+export const VOID_ROWS = 18;
+/** once the day is done the void draws compressed: rating from Pantheon to the first compressed rung */
+export const VOID_STEP = 90;
+/** each compressed rung is this much further (in rating) above the last, tighter the higher you go */
+export const VOID_GROWTH = 1.35;
 
 /**
- * Ratings of the empty rungs between Pantheon and test: evenly spaced, so the void is
- * a long empty climb and test sits far off-screen above you while you play. Once the
- * day is done the world folds the unclimbed part of it (see World.fold). Purely
- * visual: the score curve decides who gets there.
+ * Ratings of the empty rungs between Pantheon and test: evenly spaced, the void's
+ * normal scale while you play. Purely visual: the score curve decides who gets there.
  */
 export function voidRungs(): number[] {
   const p = RANK_CURVE[0][0];
   return Array.from({ length: VOID_ROWS }, (_, i) => p + ((TOP_RATING - p) * (i + 1)) / (VOID_ROWS + 1));
+}
+
+/**
+ * The void's compressed scale, used after the final answer: a handful of rungs spaced
+ * wider and wider so the whole void is only a few rows tall and test sits on screen
+ * above you. Returned with Pantheon and test as the ends; rung k is k rows up.
+ */
+export function compressedVoid(): number[] {
+  const out = [RANK_CURVE[0][0]];
+  let r = out[0];
+  let step = VOID_STEP;
+  while (r + step < TOP_RATING - step * 0.55) {
+    r += step;
+    out.push(r);
+    step *= VOID_GROWTH;
+  }
+  out.push(TOP_RATING);
+  return out;
+}
+
+/** rating in the void -> rows above Pantheon on the compressed scale */
+export function compressedRows(rating: number): number {
+  const k = compressedVoid();
+  if (rating <= k[0]) return 0;
+  for (let i = 1; i < k.length; i++) if (rating <= k[i]) return i - 1 + (rating - k[i - 1]) / (k[i] - k[i - 1]);
+  return k.length - 1;
 }
 
 export type LandmarkKind = 'team' | 'mark';
