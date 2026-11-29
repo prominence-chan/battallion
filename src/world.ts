@@ -125,6 +125,7 @@ export class World {
   private climbing: { from: number; to: number; t0: number; dur: number; opts: ClimbOpts } | null = null;
   private landPending: ClimbOpts | null = null;
   private youPx = 0;
+  private following = false;
 
   constructor() {
     this.root = el('div', 'world');
@@ -164,7 +165,7 @@ export class World {
       const row = el(
         'div',
         'row',
-        `<span class="r-rank">#${rank}</span><span class="r-name">${handleFor(rank)}</span><span class="r-rt">${ratingFor(s)}</span>`,
+        `<span class="r-rank">#${rank}</span><span class="r-name">${handleFor(rank)}</span><span class="r-rt">${Math.floor(1200 + 2 * s)}</span>`,
       );
       frag.appendChild(row);
       return { s, rank, el: row, rankEl: row.firstElementChild as HTMLElement, passed: false, swapAt: null, bumped: false, near: false };
@@ -212,17 +213,19 @@ export class World {
     this.P = Math.round(clamp(H / 25, 30, 40));
     this.G = Math.round(this.P * 0.78);
     this.root.style.setProperty('--P', `${this.P}px`);
+    document.documentElement.style.setProperty('--P', `${this.P}px`);
     this.root.style.setProperty('--G', `${this.G}px`);
     this.root.classList.toggle('wide', W >= 900);
     this.anchorTarget = this.anchorFor(H);
     this.anchor = this.anchorTarget;
+    document.documentElement.style.setProperty('--anchor', `${this.anchorFor(H, 'play')}px`);
     this.layoutDirty = true;
     this.cam = this.pxOf(this.youY(performance.now()));
     this.frame(performance.now());
   }
 
-  private anchorFor(H: number): number {
-    if (this.mode === 'results') return Math.round(H * 0.42);
+  private anchorFor(H: number, mode = this.mode): number {
+    if (mode === 'results') return Math.round(H * 0.42);
     return Math.round(Math.min(H * 0.7, H - 150));
   }
 
@@ -254,6 +257,7 @@ export class World {
     this.you.removeAttribute('data-g');
     this.paintYou(score);
     this.layoutDirty = true;
+    this.following = false;
     this.cam = this.pxOf(this.passed);
     this.frame(performance.now());
   }
@@ -359,7 +363,10 @@ export class World {
     if (g !== 'miss') {
       // the line you settled on stays lit
       for (const l of this.lines) {
-        if (l.target && l.grades.includes(g)) l.el.classList.add('land');
+        if (l.target && l.grades.includes(g)) {
+          l.el.classList.add('land');
+          l.el.querySelectorAll('.ln-n').forEach((n) => n.classList.toggle('other', !n.classList.contains(`g-${g}`)));
+        }
         if (l.target && !l.hit && this.passed - 0.5 >= l.y) this.hitLine(l, false);
       }
     }
@@ -384,6 +391,27 @@ export class World {
     if (this.youRank.textContent !== r) this.youRank.textContent = r;
     const rt = String(ratingFor(score));
     if (this.youRating.textContent !== rt) this.youRating.textContent = rt;
+  }
+
+  private tickPassed = -1;
+
+  /** Rating ticks sit between the rows that straddle them, wherever those rows are now. */
+  private paintTicks() {
+    const S = this.seats;
+    const m = this.passed;
+    this.tickPassed = m;
+    const slot = (j: number) => (j < m ? j : j + 1);
+    for (const t of this.ticks) {
+      let y: number;
+      if (t.s < S[0].s) y = slot(0) + (t.s - S[0].s) / GAP;
+      else if (t.s >= S[S.length - 1].s) y = slot(S.length - 1) + (t.s - S[S.length - 1].s) / 20;
+      else {
+        let j = 0;
+        while (t.s >= S[j + 1].s) j++;
+        y = slot(j) + ((t.s - S[j].s) / (S[j + 1].s - S[j].s)) * (slot(j + 1) - slot(j));
+      }
+      t.el.style.transform = `translate3d(0, ${(-this.pxOf(y)).toFixed(1)}px, 0)`;
+    }
   }
 
   // ---------- frame loop ----------
@@ -486,13 +514,18 @@ export class World {
     const yY = this.youY(now);
     this.youPx = this.pxOf(yY);
     const target = this.youPx;
-    if (reduced() || (!c && !this.landPending && !this.seats.some((st) => st.swapAt !== null))) this.cam = target;
+    const moving = !!c || !!this.landPending || this.seats.some((st) => st.swapAt !== null);
+    if (moving) this.following = true;
+    if (reduced() || !this.following) this.cam = target;
     else {
-      // your row leads; the camera follows a beat behind
-      this.cam += (target - this.cam) * (1 - Math.exp(-dt / 110));
-      this.cam = clamp(this.cam, target - this.P * 0.75, target + this.P * 0.75);
-      if (Math.abs(target - this.cam) > 0.3) active = true;
-      else this.cam = target;
+      // your row leads; the camera follows a beat behind and settles after you land
+      this.cam += (target - this.cam) * (1 - Math.exp(-dt / 160));
+      this.cam = clamp(this.cam, target - this.P * 1.6, target + this.P * 1.6);
+      if (Math.abs(target - this.cam) > 0.5) active = true;
+      else {
+        this.cam = target;
+        if (!moving) this.following = false;
+      }
     }
     if (this.anchor !== this.anchorTarget) {
       this.anchor += (this.anchorTarget - this.anchor) * (1 - Math.exp(-dt / 120));
@@ -514,12 +547,13 @@ export class World {
       const top = this.rowsEl.querySelector<HTMLElement>('.summit')!;
       top.style.transform = `translate3d(0, ${(-this.pxOf(this.seats.length + 1.1)).toFixed(1)}px, 0)`;
       for (const l of this.lines) l.el.style.transform = `translate3d(0, ${(-this.pxOf(l.y)).toFixed(1)}px, 0)`;
-      for (const t of this.ticks) t.el.style.transform = `translate3d(0, ${(-this.pxOf(this.boundary(t.s))).toFixed(1)}px, 0)`;
+      this.paintTicks();
       this.layoutDirty = false;
       this.dirty.clear();
     } else {
       for (const st of this.dirty) paintSeat(st, this.seats.indexOf(st));
       this.dirty.clear();
+      if (this.tickPassed !== this.passed) this.paintTicks();
     }
 
     // rows around you are lit, the rest of the ladder recedes
@@ -538,7 +572,8 @@ export class World {
     }
 
     // land once the last overtake has settled
-    if (this.landPending && !active) {
+    const swapping = this.seats.some((st) => st.swapAt !== null);
+    if (this.landPending && !swapping) {
       const opts = this.landPending;
       this.land((this.you.dataset.g ?? 'miss') as Grade, opts);
     } else if (this.landPending) active = true;
