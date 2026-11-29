@@ -131,7 +131,7 @@ export interface Landmark {
  * exaggerate a little: it's flavor.
  */
 export const LANDMARKS: Landmark[] = [
-  { id: 'test', rating: 4481, name: 'test', tag: 'exploit', kind: 'team', caption: 'test is the best. Highest recorded elo, via exploiting the engine.' },
+  { id: 'test', rating: 4481, name: 'test', tag: 'cambc ’26', kind: 'team', caption: 'test is the best. Highest recorded elo, via exploiting the engine.' },
   { id: 'pantheon', rating: 3201, name: 'Pantheon', tag: 'cambc ’26', kind: 'team', caption: 'Highest elo reached at the end of any battlecode. Back-to-back cambc champions.' },
   { id: 'ifish', rating: 3026, name: 'Intercontinental Fish', tag: 'cambc ’26', kind: 'team', caption: 'cambc Autumn\'s #1 seed going into Finals, and the last wall before Pantheon.' },
   { id: 'caterpillow', rating: 2095, name: 'subscribe to caterpillow', tag: 'MIT ’26', kind: 'team', caption: 'You better be subscribed. MIT Battlecode 2026 champions.' },
