@@ -237,7 +237,7 @@ export class World {
     this.rowsEl.appendChild(frag);
     this.rowsEl.appendChild(el('div', 'summit', '<span>Top of the ladder</span>'));
     // the void gets one quiet line of its own
-    const voidNote = el('div', 'void-note', '<span>Nobody has been up here legitimately</span>');
+    const voidNote = el('div', 'void-note', '<span>Nobody has been up here legitimately.</span>');
     this.rowsEl.appendChild(voidNote);
     this.pins.push({ s: scoreAt((pantheon + TOP_RATING) / 2), el: voidNote });
     // rating ruler: a tick every 50, a label every 100 (every 250 in the void)
