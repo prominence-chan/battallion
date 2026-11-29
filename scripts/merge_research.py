@@ -40,8 +40,13 @@ for f in ["mit_history", "algorithms_meta", "cambc_lore", "cross_comp", "other_c
         if q["id"] in DROP or q["id"] in seen: continue
         seen.add(q["id"]); qs.append(q)
 # hand-redone prompts that replace the original research outright
+LOCAL_LABELS = {"/Users/yufan/Downloads/Hades (local Hades with voronoi_core)": "Pantheon Hades source (voronoi_core)",
+                "/Users/yufan/Desktop/Development/FlorentCodeLeague/postmortem.pdf": "Florent Code League postmortem",
+                "/Users/yufan/Desktop/Development/cambc-olympus-oss": "cambc-olympus-oss",
+                "/Users/yufan/Desktop/Development/FlorentCodeLeague/bots": "Florent Code League finalist bots"}
 for f in ["bot_module_v2"]:
     for nq in json.load(open(R / f"{f}.json"))["questions"]:
+        nq["sources"] = [LOCAL_LABELS.get(x, x) for x in nq.get("sources", [])]
         qs = [nq if q["id"] == nq["id"] else q for q in qs]
 def fixups(q):
     A = q["answers"]
@@ -72,8 +77,65 @@ def fixups(q):
             if a["answer"] == "剑桥夜爬者": a["answer"] = "Cambridge Night Climbers (剑桥夜爬者)"
             elif al: a["answer"] = f"{al[0]} ({a['answer']})"
 for q in qs: fixups(q)
+
+# ---- additions: researched (research/additions_*.json) and rule-based scraped lists (research/scraped/*.json) ----
+# Both only ADD answers; hand-curated answers, tiers, gems and notes above stay as they are.
+import sys; sys.path.insert(0, str(root / "scripts" / "scrape"))
+from common import norm as cnorm  # the matcher's normalize() (plural-aware), so nothing added can collide
+TIER_OK = ("plankton", "tooclever", "schooler", "rare", "deepcut")
+INLINE_MAX = 300  # past this many answers, scraped extras go to q["more"]: matched locally, not sent to the judge
+byid = {q["id"]: q for q in qs}
+def taken_keys(q):
+    return {cnorm(x) for ans in q["answers"] + q.get("more", []) for x in [ans["answer"], *ans.get("aliases", [])]}
+for f in sorted(R.glob("additions_*.json")):
+    for a in json.load(open(f)).get("add", []):
+        q = byid.get(a.get("qid"))
+        if not q or a.get("tier") not in TIER_OK: continue
+        taken = taken_keys(q)
+        if not cnorm(a["answer"]) or cnorm(a["answer"]) in taken: continue
+        al = []
+        for x in a.get("aliases", []):
+            if cnorm(x) and cnorm(x) not in taken and cnorm(x) != cnorm(a["answer"]) and cnorm(x) not in map(norm, al): al.append(x)
+        q["answers"].append({"answer": a["answer"], "aliases": al, "tier": a["tier"], "gem": False, "note": a.get("note", "")})
+        if a.get("source") and a["source"] not in q.setdefault("sources", []): q["sources"].append(a["source"])
+for f in sorted((R / "scraped").glob("*.json")):
+    sc = json.load(open(f))
+    q = byid.get(sc.get("qid"))
+    if not q: print("  ! scraped file for unknown qid", f.name); continue
+    tf = R / "scraped" / "tiers" / f.name
+    tj = json.load(open(tf)) if tf.exists() else {}
+    tiers, gems, drop = tj.get("tiers", {}), tj.get("gems", {}), {cnorm(x) for x in tj.get("drop", [])}
+    gem_room = 2 - sum(1 for a in q["answers"] if a.get("gem"))
+    taken = taken_keys(q)
+    new, untiered = [], 0
+    for a in sc["answers"]:
+        k = cnorm(a["answer"])
+        if not k or k in taken or k in drop: continue
+        tier = tiers.get(a["answer"])
+        if tier not in TIER_OK:
+            untiered += 1
+            tier = "deepcut" if a.get("signals", {}).get("teams", 1) <= 1 else "rare"
+        al = []
+        for x in a.get("aliases", []):
+            kx = cnorm(x)
+            if kx and kx not in taken and kx != k: al.append(x); taken.add(kx)
+        taken.add(k)
+        e = {"answer": a["answer"], "aliases": al, "tier": tier, "note": a.get("note", "")}
+        if a["answer"] in gems and gem_room > 0 and tier in ("rare", "deepcut"):
+            e["gem"] = True; e["gem_reason"] = gems[a["answer"]]; gem_room -= 1
+        if not al: del e["aliases"]
+        new.append(e)
+    if not new: continue
+    src = f"Scraped by {sc.get('scraper', 'scripts/scrape')} ({len(sc.get('sources', []))} sources, see research/scraped/{f.name})"
+    q.setdefault("sources", []).append(src)
+    if len(q["answers"]) + len(q.get("more", [])) + len(new) <= INLINE_MAX and not q.get("more"):
+        for e in new: e.setdefault("gem", False)
+        q["answers"].extend(new)
+    else:
+        q.setdefault("more", []).extend(new)
+    print(f"  scraped {q['id']}: +{len(new)}" + (f" ({untiered} untiered, rule default)" if untiered else ""))
 out = root / "public" / "data" / "questions.json"
 # keep the frozen sets for days that already went out (run scripts/freeze_days.mjs first)
 days = json.load(open(out)).get("days", {}) if out.exists() else {}
 json.dump({"questions": qs, "days": days}, open(out, "w"), indent=1, ensure_ascii=False)
-print(len(qs), "prompts,", sum(len(q["answers"]) for q in qs), "answers ->", out)
+print(len(qs), "prompts,", sum(len(q["answers"]) for q in qs), "answers +", sum(len(q.get("more", [])) for q in qs), "scraped extras (more) ->", out)

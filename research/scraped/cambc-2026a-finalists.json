@@ -1,0 +1,154 @@
+{
+ "qid": "cambc-2026a-finalists",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://2026a.battlecode.co.uk/api/v1/tournaments/18df17b0-5c09-4af7-80e5-5a37a2857a7a (status complete, completed 2026-11-17T11:31:08.274Z)"
+ ],
+ "answers": [
+  {
+   "answer": "Astra La Vista (QS2isLaw)",
+   "aliases": [],
+   "note": "2026a Finals seed 14",
+   "signals": {
+    "seed": 14,
+    "live_rank_at_snapshot": 19
+   }
+  },
+  {
+   "answer": "BattleCats",
+   "aliases": [],
+   "note": "2026a Finals seed 4",
+   "signals": {
+    "seed": 4,
+    "live_rank_at_snapshot": 4
+   }
+  },
+  {
+   "answer": "bentheboss",
+   "aliases": [],
+   "note": "2026a Finals seed 11",
+   "signals": {
+    "seed": 11,
+    "live_rank_at_snapshot": 16
+   }
+  },
+  {
+   "answer": "Claudus Maximus",
+   "aliases": [],
+   "note": "2026a Finals seed 7",
+   "signals": {
+    "seed": 7,
+    "live_rank_at_snapshot": 7
+   }
+  },
+  {
+   "answer": "Intercontinental Fish",
+   "aliases": [],
+   "note": "2026a Finals seed 1",
+   "signals": {
+    "seed": 1,
+    "live_rank_at_snapshot": 1
+   }
+  },
+  {
+   "answer": "Mite",
+   "aliases": [],
+   "note": "2026a Finals seed 3",
+   "signals": {
+    "seed": 3,
+    "live_rank_at_snapshot": 3
+   }
+  },
+  {
+   "answer": "NEETCoders",
+   "aliases": [],
+   "note": "2026a Finals seed 6",
+   "signals": {
+    "seed": 6,
+    "live_rank_at_snapshot": 6
+   }
+  },
+  {
+   "answer": "Nyx",
+   "aliases": [],
+   "note": "2026a Finals seed 10",
+   "signals": {
+    "seed": 10,
+    "live_rank_at_snapshot": 15
+   }
+  },
+  {
+   "answer": "prism best fih",
+   "aliases": [],
+   "note": "2026a Finals seed 2",
+   "signals": {
+    "seed": 2,
+    "live_rank_at_snapshot": 2
+   }
+  },
+  {
+   "answer": "Rogue Lock Pickers",
+   "aliases": [],
+   "note": "2026a Finals seed 13",
+   "signals": {
+    "seed": 13,
+    "live_rank_at_snapshot": 21
+   }
+  },
+  {
+   "answer": "smurphy",
+   "aliases": [],
+   "note": "2026a Finals seed 16",
+   "signals": {
+    "seed": 16,
+    "live_rank_at_snapshot": 36
+   }
+  },
+  {
+   "answer": "Sponge(Albert and Bob)",
+   "aliases": [],
+   "note": "2026a Finals seed 9",
+   "signals": {
+    "seed": 9,
+    "live_rank_at_snapshot": 12
+   }
+  },
+  {
+   "answer": "Team Kungarna",
+   "aliases": [],
+   "note": "2026a Finals seed 12",
+   "signals": {
+    "seed": 12,
+    "live_rank_at_snapshot": 17
+   }
+  },
+  {
+   "answer": "test4",
+   "aliases": [],
+   "note": "2026a Finals seed 8",
+   "signals": {
+    "seed": 8,
+    "live_rank_at_snapshot": 8
+   }
+  },
+  {
+   "answer": "Trzy Kwaterki",
+   "aliases": [],
+   "note": "2026a Finals seed 5",
+   "signals": {
+    "seed": 5,
+    "live_rank_at_snapshot": 9
+   }
+  },
+  {
+   "answer": "VeryGood",
+   "aliases": [],
+   "note": "2026a Finals seed 15",
+   "signals": {
+    "seed": 15,
+    "live_rank_at_snapshot": 31
+   }
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "qid": "cambc-2026a-emblem-families",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://pypi.org/project/cambc/5.0.1/ cambc-5.0.1-py3-none-manylinux_2_28_x86_64.whl sha256:ea561dc377d239d9 (scripts/cambc embedded xz tarball: sdk/python/cambc/__init__.py)"
+ ],
+ "answers": [
+  {
+   "answer": "Bruiser",
+   "aliases": [
+    "bruiser emblem",
+    "bruiser shard"
+   ],
+   "note": "ItemFamily.BRUISER (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": false
+   }
+  },
+  {
+   "answer": "Capture",
+   "aliases": [
+    "capture emblem",
+    "capture shard"
+   ],
+   "note": "ItemFamily.CAPTURE (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  },
+  {
+   "answer": "Collectors",
+   "aliases": [
+    "collectors emblem",
+    "collectors shard"
+   ],
+   "note": "ItemFamily.COLLECTORS (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  },
+  {
+   "answer": "Durability",
+   "aliases": [
+    "durability emblem",
+    "durability shard"
+   ],
+   "note": "ItemFamily.DURABILITY (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  },
+  {
+   "answer": "Greed",
+   "aliases": [
+    "greed emblem",
+    "greed shard"
+   ],
+   "note": "ItemFamily.GREED (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": false
+   }
+  },
+  {
+   "answer": "Home",
+   "aliases": [
+    "home emblem",
+    "home shard"
+   ],
+   "note": "ItemFamily.HOME (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  },
+  {
+   "answer": "Hunter",
+   "aliases": [
+    "hunter emblem",
+    "hunter shard"
+   ],
+   "note": "ItemFamily.HUNTER (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  },
+  {
+   "answer": "Jungle",
+   "aliases": [
+    "jungle emblem",
+    "jungle shard"
+   ],
+   "note": "ItemFamily.JUNGLE (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  },
+  {
+   "answer": "Monster",
+   "aliases": [
+    "monster emblem",
+    "monster shard"
+   ],
+   "note": "ItemFamily.MONSTER (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  },
+  {
+   "answer": "Power",
+   "aliases": [
+    "power emblem",
+    "power shard"
+   ],
+   "note": "ItemFamily.POWER (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": false
+   }
+  },
+  {
+   "answer": "Prospector",
+   "aliases": [
+    "prospector emblem",
+    "prospector shard"
+   ],
+   "note": "ItemFamily.PROSPECTOR (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  },
+  {
+   "answer": "Skirmish",
+   "aliases": [
+    "skirmish emblem",
+    "skirmish shard"
+   ],
+   "note": "ItemFamily.SKIRMISH (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  },
+  {
+   "answer": "Treasure",
+   "aliases": [
+    "treasure emblem",
+    "treasure shard"
+   ],
+   "note": "ItemFamily.TREASURE (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  },
+  {
+   "answer": "Tribute",
+   "aliases": [
+    "tribute emblem",
+    "tribute shard"
+   ],
+   "note": "ItemFamily.TRIBUTE (cambc 5.0.1 SDK)",
+   "signals": {
+    "has_item_passive": true
+   }
+  }
+ ]
+}

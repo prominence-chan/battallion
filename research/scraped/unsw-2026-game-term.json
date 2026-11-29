@@ -1,0 +1,349 @@
+{
+ "qid": "unsw-2026-game-term",
+ "scraper": "scripts/scrape/unsw.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://github.com/unswcpmsoc/unswbc@d9a51a00137dde8c9da34cb43e275a0c104c0fa6 engine/include/engine/*.h (DragonDeathReason, EdgeKind, GameEndReason), engine/src/protocol.cc",
+  "https://game.battlecode.au/_app/immutable/chunks/DIvfi_hY.js"
+ ],
+ "answers": [
+  {
+   "answer": "DIR",
+   "aliases": [],
+   "note": "wire protocol engine->bot header",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  },
+  {
+   "answer": "DOT",
+   "aliases": [],
+   "note": "wire protocol bot command",
+   "signals": {
+    "kind": "command",
+    "direction": "bot->engine"
+   }
+  },
+  {
+   "answer": "DRAGON_BODIES",
+   "aliases": [],
+   "note": "wire protocol engine->bot header",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  },
+  {
+   "answer": "ECHOES",
+   "aliases": [],
+   "note": "wire protocol engine->bot header",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  },
+  {
+   "answer": "ENDGAME",
+   "aliases": [],
+   "note": "wire protocol token read by the helper",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  },
+  {
+   "answer": "ENDTURN",
+   "aliases": [],
+   "note": "wire protocol bot command",
+   "signals": {
+    "kind": "command",
+    "direction": "bot->engine"
+   }
+  },
+  {
+   "answer": "Fishing Boat",
+   "aliases": [],
+   "note": "ladder rank tier (min 3000)",
+   "signals": {
+    "kind": "rank",
+    "min": 3000
+   }
+  },
+  {
+   "answer": "Hit Head To Head",
+   "aliases": [
+    "HitHeadToHead"
+   ],
+   "note": "DragonDeathReason (cause of death)",
+   "signals": {
+    "kind": "death"
+   }
+  },
+  {
+   "answer": "Hit Other Body",
+   "aliases": [
+    "HitOtherBody"
+   ],
+   "note": "DragonDeathReason (cause of death)",
+   "signals": {
+    "kind": "death"
+   }
+  },
+  {
+   "answer": "Hit Self",
+   "aliases": [
+    "HitSelf"
+   ],
+   "note": "DragonDeathReason (cause of death)",
+   "signals": {
+    "kind": "death"
+   }
+  },
+  {
+   "answer": "Hit Wall",
+   "aliases": [
+    "HitWall"
+   ],
+   "note": "DragonDeathReason (cause of death)",
+   "signals": {
+    "kind": "death"
+   }
+  },
+  {
+   "answer": "INDICATOR",
+   "aliases": [],
+   "note": "wire protocol bot command",
+   "signals": {
+    "kind": "command",
+    "direction": "bot->engine"
+   }
+  },
+  {
+   "answer": "Kelp",
+   "aliases": [],
+   "note": "EdgeKind (map edge)",
+   "signals": {
+    "kind": "edge"
+   }
+  },
+  {
+   "answer": "LENGTH",
+   "aliases": [],
+   "note": "wire protocol engine->bot header",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  },
+  {
+   "answer": "Leviathan",
+   "aliases": [],
+   "note": "ladder rank tier (min 2700)",
+   "signals": {
+    "kind": "rank",
+    "min": 2700
+   }
+  },
+  {
+   "answer": "LINE",
+   "aliases": [],
+   "note": "wire protocol bot command",
+   "signals": {
+    "kind": "command",
+    "direction": "bot->engine"
+   }
+  },
+  {
+   "answer": "LOG",
+   "aliases": [],
+   "note": "wire protocol bot command",
+   "signals": {
+    "kind": "command",
+    "direction": "bot->engine"
+   }
+  },
+  {
+   "answer": "MAP",
+   "aliases": [],
+   "note": "wire protocol engine->bot header",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  },
+  {
+   "answer": "MOVE",
+   "aliases": [],
+   "note": "wire protocol bot command",
+   "signals": {
+    "kind": "command",
+    "direction": "bot->engine"
+   }
+  },
+  {
+   "answer": "No Valid Action",
+   "aliases": [
+    "NoValidAction"
+   ],
+   "note": "DragonDeathReason (cause of death)",
+   "signals": {
+    "kind": "death"
+   }
+  },
+  {
+   "answer": "NUM_MSGS",
+   "aliases": [],
+   "note": "wire protocol engine->bot header",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  },
+  {
+   "answer": "Orca",
+   "aliases": [],
+   "note": "ladder rank tier (min 2300)",
+   "signals": {
+    "kind": "rank",
+    "min": 2300
+   }
+  },
+  {
+   "answer": "Plankton",
+   "aliases": [],
+   "note": "ladder rank tier (min 0)",
+   "signals": {
+    "kind": "rank",
+    "min": 0
+   }
+  },
+  {
+   "answer": "Portal",
+   "aliases": [],
+   "note": "EdgeKind (map edge)",
+   "signals": {
+    "kind": "edge"
+   }
+  },
+  {
+   "answer": "PROTOCOL",
+   "aliases": [],
+   "note": "wire protocol bot command",
+   "signals": {
+    "kind": "command",
+    "direction": "bot->engine"
+   }
+  },
+  {
+   "answer": "ROUND",
+   "aliases": [],
+   "note": "wire protocol engine->bot header",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  },
+  {
+   "answer": "Round Limit",
+   "aliases": [
+    "RoundLimit"
+   ],
+   "note": "GameEndReason",
+   "signals": {
+    "kind": "game end"
+   }
+  },
+  {
+   "answer": "Shark",
+   "aliases": [],
+   "note": "ladder rank tier (min 1900)",
+   "signals": {
+    "kind": "rank",
+    "min": 1900
+   }
+  },
+  {
+   "answer": "Shrimp",
+   "aliases": [],
+   "note": "ladder rank tier (min 700)",
+   "signals": {
+    "kind": "rank",
+    "min": 700
+   }
+  },
+  {
+   "answer": "SONAR",
+   "aliases": [],
+   "note": "wire protocol bot command",
+   "signals": {
+    "kind": "command",
+    "direction": "bot->engine"
+   }
+  },
+  {
+   "answer": "SPLIT",
+   "aliases": [],
+   "note": "wire protocol bot command",
+   "signals": {
+    "kind": "command",
+    "direction": "bot->engine"
+   }
+  },
+  {
+   "answer": "Swordfish",
+   "aliases": [],
+   "note": "ladder rank tier (min 1500)",
+   "signals": {
+    "kind": "rank",
+    "min": 1500
+   }
+  },
+  {
+   "answer": "TEAM",
+   "aliases": [],
+   "note": "wire protocol engine->bot header",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  },
+  {
+   "answer": "Team Eliminated",
+   "aliases": [
+    "TeamEliminated"
+   ],
+   "note": "GameEndReason",
+   "signals": {
+    "kind": "game end"
+   }
+  },
+  {
+   "answer": "Tunafish",
+   "aliases": [],
+   "note": "ladder rank tier (min 1100)",
+   "signals": {
+    "kind": "rank",
+    "min": 1100
+   }
+  },
+  {
+   "answer": "UNIT_COUNT",
+   "aliases": [],
+   "note": "wire protocol engine->bot header",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  },
+  {
+   "answer": "UNIT_LIMIT",
+   "aliases": [],
+   "note": "wire protocol engine->bot header",
+   "signals": {
+    "kind": "header",
+    "direction": "engine->bot"
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "qid": "fcl-controller-method",
+ "tiers": {
+  "get_ammo_amount": "deepcut",
+  "get_ammo_type": "deepcut"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "qid": "cambc-2026a-champions",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://pypi.org/project/cambc/5.0.1/ cambc-5.0.1-py3-none-manylinux_2_28_x86_64.whl sha256:ea561dc377d239d9 (scripts/cambc embedded xz tarball: sdk/python/cambc/__init__.py)"
+ ],
+ "answers": [
+  {
+   "answer": "Cassi",
+   "aliases": [],
+   "note": "ChampionType.CASSI (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Heart Of Ruin",
+   "aliases": [
+    "HEART_OF_RUIN"
+   ],
+   "note": "ChampionType.HEART_OF_RUIN (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Issac",
+   "aliases": [],
+   "note": "ChampionType.ISSAC (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Marcella",
+   "aliases": [],
+   "note": "ChampionType.MARCELLA (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Prism",
+   "aliases": [],
+   "note": "ChampionType.PRISM (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Ren",
+   "aliases": [],
+   "note": "ChampionType.REN (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Ryth",
+   "aliases": [],
+   "note": "ChampionType.RYTH (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Stellar",
+   "aliases": [],
+   "note": "ChampionType.STELLAR (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Tavi",
+   "aliases": [],
+   "note": "ChampionType.TAVI (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Varg",
+   "aliases": [],
+   "note": "ChampionType.VARG (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Vendetta",
+   "aliases": [],
+   "note": "ChampionType.VENDETTA (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Vesper Vale",
+   "aliases": [
+    "VESPER_VALE"
+   ],
+   "note": "ChampionType.VESPER_VALE (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  },
+  {
+   "answer": "Willow",
+   "aliases": [],
+   "note": "ChampionType.WILLOW (cambc 5.0.1 Python SDK)",
+   "signals": {
+    "enum": "ChampionType"
+   }
+  }
+ ]
+}

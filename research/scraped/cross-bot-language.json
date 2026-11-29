@@ -1,0 +1,561 @@
+{
+ "qid": "cross-bot-language",
+ "scraper": "scripts/scrape/cross.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://github.com/HaliteChallenge/Halite/tree/822cfb6938437ae8fd607dc5cc0d1b5a62394289/airesources",
+  "https://github.com/HaliteChallenge/Halite-II/tree/5cf95b4aef38621a44a503f90399af598fb51214/airesources",
+  "https://github.com/HaliteChallenge/Halite-III/tree/e1050ee924292997b3a446b4be4c821848944fd8/starter_kits",
+  "https://github.com/Lux-AI-Challenge/Lux-Design-S1/tree/ca603f4a9ae6faae9eb995e60f2d308af0e76f4b/kits",
+  "https://github.com/Lux-AI-Challenge/Lux-Design-S2/tree/5bcb3c775d536cecda32a3c041a9814279b79c5b/kits",
+  "https://github.com/Lux-AI-Challenge/Lux-Design-S3/tree/c6d1e665d12a467b299fb586b3f876e47847746b/kits",
+  "https://github.com/robocode-dev/tank-royale/tree/960e68be63c0342965fe4136a9d663bbe4cbeedb/bot-api",
+  "https://github.com/battlecode/battlecode-2018/tree/07edcbb892170ce2baa23158a12c12521e5ecc0b/",
+  "https://github.com/aichallenge/aichallenge/blob/4237971f22767ef7f439d297e4e6ad7c458415dc/worker/compiler.py",
+  "https://github.com/BattlesnakeOfficial (starter-snake-* repos)",
+  "https://www.codingame.com/services/ProgrammingLanguage/findAllIds (POST [])"
+ ],
+ "answers": [
+  {
+   "answer": "Ada",
+   "aliases": [],
+   "note": "Google AI Challenge (compile table)",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "Google AI Challenge (compile table)"
+    ]
+   }
+  },
+  {
+   "answer": "Bash",
+   "aliases": [
+    "shell"
+   ],
+   "note": "CodinGame",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "C",
+   "aliases": [],
+   "note": "Halite I; MIT 2018; Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 4,
+    "competitions": [
+     "Halite I",
+     "MIT 2018",
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "C#",
+   "aliases": [
+    "dotnet"
+   ],
+   "note": "Halite I; Halite II; Halite III; Robocode Tank Royale; Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 6,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Robocode Tank Royale",
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "C++",
+   "aliases": [
+    "cpp",
+    "C++11"
+   ],
+   "note": "Halite I; Halite II; Halite III; Lux AI S1; Lux AI S2; Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 7,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Lux AI S1",
+     "Lux AI S2",
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Clojure",
+   "aliases": [],
+   "note": "Halite I; Halite II; Halite III; Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 5,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "CoffeeScript",
+   "aliases": [],
+   "note": "Google AI Challenge (compile table)",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "Google AI Challenge (compile table)"
+    ]
+   }
+  },
+  {
+   "answer": "Common Lisp",
+   "aliases": [
+    "Lisp"
+   ],
+   "note": "Halite II; Google AI Challenge (compile table)",
+   "signals": {
+    "n_competitions": 2,
+    "competitions": [
+     "Halite II",
+     "Google AI Challenge (compile table)"
+    ]
+   }
+  },
+  {
+   "answer": "Cython",
+   "aliases": [
+    "Cython3"
+   ],
+   "note": "Halite II",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "Halite II"
+    ]
+   }
+  },
+  {
+   "answer": "D",
+   "aliases": [],
+   "note": "Halite III; Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 3,
+    "competitions": [
+     "Halite III",
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Dart",
+   "aliases": [],
+   "note": "Halite II; Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 3,
+    "competitions": [
+     "Halite II",
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Elixir",
+   "aliases": [],
+   "note": "Halite II",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "Halite II"
+    ]
+   }
+  },
+  {
+   "answer": "Erlang",
+   "aliases": [],
+   "note": "Google AI Challenge (compile table)",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "Google AI Challenge (compile table)"
+    ]
+   }
+  },
+  {
+   "answer": "F#",
+   "aliases": [],
+   "note": "Halite II; CodinGame",
+   "signals": {
+    "n_competitions": 2,
+    "competitions": [
+     "Halite II",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Go",
+   "aliases": [],
+   "note": "Halite I; Halite II; Halite III; Google AI Challenge (compile table); Battlesnake starter snakes; CodinGame",
+   "signals": {
+    "n_competitions": 6,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Google AI Challenge (compile table)",
+     "Battlesnake starter snakes",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Groovy",
+   "aliases": [],
+   "note": "Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 2,
+    "competitions": [
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Haskell",
+   "aliases": [],
+   "note": "Halite II; Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 3,
+    "competitions": [
+     "Halite II",
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Java",
+   "aliases": [],
+   "note": "Halite I; Halite II; Halite III; Lux AI S1; Lux AI S2; Robocode Tank Royale; MIT 2018; Google AI Challenge (compile table); Battlesnake starter snakes; CodinGame",
+   "signals": {
+    "n_competitions": 10,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Lux AI S1",
+     "Lux AI S2",
+     "Robocode Tank Royale",
+     "MIT 2018",
+     "Google AI Challenge (compile table)",
+     "Battlesnake starter snakes",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "JavaScript",
+   "aliases": [
+    "js"
+   ],
+   "note": "Halite I; Halite II; Halite III; Lux AI S1; Lux AI S2; Lux AI S3; Google AI Challenge (compile table); Battlesnake starter snakes; CodinGame",
+   "signals": {
+    "n_competitions": 9,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Lux AI S1",
+     "Lux AI S2",
+     "Lux AI S3",
+     "Google AI Challenge (compile table)",
+     "Battlesnake starter snakes",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Julia",
+   "aliases": [],
+   "note": "Halite I; Halite II; Halite III",
+   "signals": {
+    "n_competitions": 3,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III"
+    ]
+   }
+  },
+  {
+   "answer": "Kotlin",
+   "aliases": [],
+   "note": "Halite II; Halite III; Lux AI S1; CodinGame",
+   "signals": {
+    "n_competitions": 4,
+    "competitions": [
+     "Halite II",
+     "Halite III",
+     "Lux AI S1",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Lua",
+   "aliases": [],
+   "note": "Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 2,
+    "competitions": [
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Objective-C",
+   "aliases": [
+    "objc"
+   ],
+   "note": "CodinGame",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "OCaml",
+   "aliases": [],
+   "note": "Halite I; Halite II; Halite III; Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 5,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Octave",
+   "aliases": [
+    "gnu octave"
+   ],
+   "note": "Google AI Challenge (compile table)",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "Google AI Challenge (compile table)"
+    ]
+   }
+  },
+  {
+   "answer": "Pascal",
+   "aliases": [],
+   "note": "Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 2,
+    "competitions": [
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Perl",
+   "aliases": [],
+   "note": "Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 2,
+    "competitions": [
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "PHP",
+   "aliases": [],
+   "note": "Halite I; Halite II; Halite III; Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 5,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Python",
+   "aliases": [
+    "Python3"
+   ],
+   "note": "Halite I; Halite II; Halite III; Lux AI S1; Lux AI S2; Lux AI S3; Robocode Tank Royale; MIT 2018; Google AI Challenge (compile table); Battlesnake starter snakes; CodinGame",
+   "signals": {
+    "n_competitions": 11,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Lux AI S1",
+     "Lux AI S2",
+     "Lux AI S3",
+     "Robocode Tank Royale",
+     "MIT 2018",
+     "Google AI Challenge (compile table)",
+     "Battlesnake starter snakes",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Racket",
+   "aliases": [],
+   "note": "Google AI Challenge (compile table)",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "Google AI Challenge (compile table)"
+    ]
+   }
+  },
+  {
+   "answer": "Ruby",
+   "aliases": [],
+   "note": "Halite I; Halite II; Halite III; Google AI Challenge (compile table); Battlesnake starter snakes; CodinGame",
+   "signals": {
+    "n_competitions": 6,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Google AI Challenge (compile table)",
+     "Battlesnake starter snakes",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Rust",
+   "aliases": [],
+   "note": "Halite I; Halite II; Halite III; Lux AI S1; Lux AI S2; Battlesnake starter snakes; CodinGame",
+   "signals": {
+    "n_competitions": 7,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Lux AI S1",
+     "Lux AI S2",
+     "Battlesnake starter snakes",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Scala",
+   "aliases": [],
+   "note": "Halite I; Halite II; Halite III; Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 5,
+    "competitions": [
+     "Halite I",
+     "Halite II",
+     "Halite III",
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Scheme",
+   "aliases": [],
+   "note": "Google AI Challenge (compile table)",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "Google AI Challenge (compile table)"
+    ]
+   }
+  },
+  {
+   "answer": "Swift",
+   "aliases": [],
+   "note": "Halite II; Halite III; CodinGame",
+   "signals": {
+    "n_competitions": 3,
+    "competitions": [
+     "Halite II",
+     "Halite III",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "Tcl",
+   "aliases": [
+    "tcl/tk"
+   ],
+   "note": "Google AI Challenge (compile table)",
+   "signals": {
+    "n_competitions": 1,
+    "competitions": [
+     "Google AI Challenge (compile table)"
+    ]
+   }
+  },
+  {
+   "answer": "TypeScript",
+   "aliases": [
+    "ts"
+   ],
+   "note": "Halite III; Lux AI S1; Robocode Tank Royale; Battlesnake starter snakes; CodinGame",
+   "signals": {
+    "n_competitions": 5,
+    "competitions": [
+     "Halite III",
+     "Lux AI S1",
+     "Robocode Tank Royale",
+     "Battlesnake starter snakes",
+     "CodinGame"
+    ]
+   }
+  },
+  {
+   "answer": "VB.NET",
+   "aliases": [
+    "Visual Basic",
+    "VB"
+   ],
+   "note": "Google AI Challenge (compile table); CodinGame",
+   "signals": {
+    "n_competitions": 2,
+    "competitions": [
+     "Google AI Challenge (compile table)",
+     "CodinGame"
+    ]
+   }
+  }
+ ]
+}

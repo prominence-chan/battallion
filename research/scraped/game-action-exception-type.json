@@ -1,0 +1,760 @@
+{
+ "qid": "game-action-exception-type",
+ "scraper": "scripts/scrape/mit_engine.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://github.com/ckwang/Battlecode-2010@4ed6427e5253ab252b912b78f128726062699e53",
+  "https://github.com/pwnall/battlecode-server@cfba371fca2347ab1e6d600c7e45efc4b7310998",
+  "https://github.com/bovard/battlecode-server-2013-java18@5625ab88ab909334ab9a32055f8a1dafefc15883",
+  "https://github.com/kkme/battlecode-server-2014@9d7cb76ed7a851e47eeabc36eb666edcd3691336",
+  "https://github.com/bovard/battlecode-server-2015@693396a3246126d112873a25325f6142a4c83925",
+  "https://github.com/battlecode/battlecode-server-2016@11a0b09f26a70da19f33a61ebec4ceaf6e161aa3",
+  "https://github.com/battlecode/battlecode-server-2017@165d8a8ef24f03e13a101bb8bc9f5b32dcb33c6c",
+  "https://github.com/battlecode/battlecode20@7618f6be7d12da39f2e6e25801e578f1fecfbd86",
+  "https://github.com/battlecode/battlecode21@ed39c1a49574db57e5463d720736220506280294",
+  "https://github.com/battlecode/battlecode22@6ed05b679c0822e9bbe332812ff5655812dd023e",
+  "https://github.com/battlecode/battlecode23@af42086ecd09709dc603b2aaa9e9b98312c9ef79",
+  "https://github.com/battlecode/battlecode24@166c79bbf4156c866caf434062cb1f403c01695f",
+  "https://github.com/battlecode/battlecode25@28975a487c1a30ed2b5bed644fe6ecd2c3dd1482",
+  "https://github.com/battlecode/battlecode26@103abf6b67a2cf544e6344dddef9318af9ae9193",
+  "https://github.com/ajpalkovic/b2009@2bd3dc9b92c15fdcf1ae579b9caae4045b409ab3",
+  "https://github.com/elcasteel/battlecode-pancake@c7c90c8b204accc40ca245d850d8dddd41ac63d9",
+  "https://github.com/Cixelyn/bcode2012-bot@22ce9597a8035836d9bc9e5a8ad1558f2679c210"
+ ],
+ "answers": [
+  {
+   "answer": "ALREADY_ACTIVE",
+   "aliases": [
+    "already active"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010, 2011, 2012",
+   "signals": {
+    "years": [
+     "2009",
+     "2010",
+     "2011",
+     "2012"
+    ],
+    "n_years": 4
+   }
+  },
+  {
+   "answer": "ARCHONS_ONLY",
+   "aliases": [
+    "archons only"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "AURAS_ONLY",
+   "aliases": [
+    "auras only"
+   ],
+   "note": "GameActionExceptionType BC2010",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "BAD_DIRECTION",
+   "aliases": [
+    "bad direction"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "CANT_BUILD_THAT",
+   "aliases": [
+    "cant build that"
+   ],
+   "note": "GameActionExceptionType BC2011",
+   "signals": {
+    "years": [
+     "2011"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "CANT_BURN_FLUX",
+   "aliases": [
+    "cant burn flux"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "CANT_DEPLOY",
+   "aliases": [
+    "cant deploy"
+   ],
+   "note": "GameActionExceptionType BC2010",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "CANT_DO_THAT",
+   "aliases": [
+    "cant do that"
+   ],
+   "note": "GameActionExceptionType BC2016, 2017, 2020, 2021, 2022, 2023, 2024, 2025, 2026",
+   "signals": {
+    "years": [
+     "2016",
+     "2017",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "n_years": 9
+   }
+  },
+  {
+   "answer": "CANT_DO_THAT_BRO",
+   "aliases": [
+    "cant do that bro"
+   ],
+   "note": "GameActionExceptionType BC2013, 2014, 2015",
+   "signals": {
+    "years": [
+     "2013",
+     "2014",
+     "2015"
+    ],
+    "n_years": 3
+   }
+  },
+  {
+   "answer": "CANT_EVOLVE",
+   "aliases": [
+    "cant evolve"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "CANT_EVOLVE_INTO_THAT",
+   "aliases": [
+    "cant evolve into that"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "CANT_LOAD_FROM_THERE",
+   "aliases": [
+    "cant load from there"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "CANT_MOVE_THERE",
+   "aliases": [
+    "cant move there"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2020, 2021, 2022, 2023, 2024, 2025, 2026",
+   "signals": {
+    "years": [
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "n_years": 16
+   }
+  },
+  {
+   "answer": "CANT_PICK_UP_UNIT",
+   "aliases": [
+    "cant pick up unit"
+   ],
+   "note": "GameActionExceptionType BC2020",
+   "signals": {
+    "years": [
+     "2020"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "CANT_SENSE_THAT",
+   "aliases": [
+    "cant sense that"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2020, 2021, 2022, 2023, 2024, 2025, 2026",
+   "signals": {
+    "years": [
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "n_years": 16
+   }
+  },
+  {
+   "answer": "CANT_SET_AURA",
+   "aliases": [
+    "cant set aura"
+   ],
+   "note": "GameActionExceptionType BC2010",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "CANT_SPAWN_THAT",
+   "aliases": [
+    "cant spawn that"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "CANT_SPAWN_THERE",
+   "aliases": [
+    "cant spawn there"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "CANT_TELEPORT_THAT",
+   "aliases": [
+    "cant teleport that"
+   ],
+   "note": "GameActionExceptionType BC2010",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "CANT_TRANSFER_ENERGON_THERE",
+   "aliases": [
+    "cant transfer energon there"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "CANT_TRANSFER_FLUX_THERE",
+   "aliases": [
+    "cant transfer flux there"
+   ],
+   "note": "GameActionExceptionType BC2010",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "CANT_UNLOAD_TO_THERE",
+   "aliases": [
+    "cant unload to there"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "CHANNELERS_ONLY",
+   "aliases": [
+    "channelers only"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "DOUBLE_ACTION_ERROR",
+   "aliases": [
+    "double action error"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "INCORRECT_BLOCKCHAIN_TRANSACTION_LENGTH",
+   "aliases": [
+    "incorrect blockchain transaction length"
+   ],
+   "note": "GameActionExceptionType BC2020",
+   "signals": {
+    "years": [
+     "2020"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "INSUFFICIENT_ATTACK_COOLDOWN",
+   "aliases": [
+    "insufficient attack cooldown"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "INSUFFICIENT_MOVEMENT_COOLDOWN",
+   "aliases": [
+    "insufficient movement cooldown"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "INSUFFICIENT_ROOM_IN_CARGO",
+   "aliases": [
+    "insufficient room in cargo"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010, 2011",
+   "signals": {
+    "years": [
+     "2009",
+     "2010",
+     "2011"
+    ],
+    "n_years": 3
+   }
+  },
+  {
+   "answer": "INTERNAL_ERROR",
+   "aliases": [
+    "internal error"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2020, 2021, 2022, 2023, 2024, 2025, 2026",
+   "signals": {
+    "years": [
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "n_years": 16
+   }
+  },
+  {
+   "answer": "INVALID_OBJECT",
+   "aliases": [
+    "invalid object"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "IS_NOT_READY",
+   "aliases": [
+    "is not ready"
+   ],
+   "note": "GameActionExceptionType BC2020, 2021, 2022, 2023, 2024, 2025, 2026",
+   "signals": {
+    "years": [
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "n_years": 7
+   }
+  },
+  {
+   "answer": "MISSING_DEPENDENCY",
+   "aliases": [
+    "missing dependency"
+   ],
+   "note": "GameActionExceptionType BC2015",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "MISSING_UPGRADE",
+   "aliases": [
+    "missing upgrade"
+   ],
+   "note": "GameActionExceptionType BC2013, 2014",
+   "signals": {
+    "years": [
+     "2013",
+     "2014"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "NO_BLOCKS_IN_CARGO",
+   "aliases": [
+    "no blocks in cargo"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "NO_ROBOT_THERE",
+   "aliases": [
+    "no robot there"
+   ],
+   "note": "GameActionExceptionType BC2011, 2012, 2013, 2014, 2015, 2016, 2017, 2020, 2021, 2022, 2023, 2024, 2025, 2026",
+   "signals": {
+    "years": [
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "n_years": 14
+   }
+  },
+  {
+   "answer": "NO_ROOM_IN_CHASSIS",
+   "aliases": [
+    "no room in chassis"
+   ],
+   "note": "GameActionExceptionType BC2011",
+   "signals": {
+    "years": [
+     "2011"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "NO_TREE_THERE",
+   "aliases": [
+    "no tree there"
+   ],
+   "note": "GameActionExceptionType BC2017",
+   "signals": {
+    "years": [
+     "2017"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "NOT_A_TELEPORTER",
+   "aliases": [
+    "not a teleporter"
+   ],
+   "note": "GameActionExceptionType BC2010",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "NOT_ACTIVE",
+   "aliases": [
+    "not active"
+   ],
+   "note": "GameActionExceptionType BC2013, 2014, 2015, 2016, 2017",
+   "signals": {
+    "years": [
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017"
+    ],
+    "n_years": 5
+   }
+  },
+  {
+   "answer": "NOT_ENOUGH_ENERGON",
+   "aliases": [
+    "not enough energon"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010, 2011",
+   "signals": {
+    "years": [
+     "2009",
+     "2010",
+     "2011"
+    ],
+    "n_years": 3
+   }
+  },
+  {
+   "answer": "NOT_ENOUGH_FLUX",
+   "aliases": [
+    "not enough flux"
+   ],
+   "note": "GameActionExceptionType BC2010, 2012",
+   "signals": {
+    "years": [
+     "2010",
+     "2012"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "NOT_ENOUGH_RESOURCES",
+   "aliases": [
+    "not enough resources"
+   ],
+   "note": "GameActionExceptionType BC2011",
+   "signals": {
+    "years": [
+     "2011"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "OUT_OF_ATTACK_RANGE",
+   "aliases": [
+    "out of attack range"
+   ],
+   "note": "GameActionExceptionType BC2009, 2010",
+   "signals": {
+    "years": [
+     "2009",
+     "2010"
+    ],
+    "n_years": 2
+   }
+  },
+  {
+   "answer": "OUT_OF_RANGE",
+   "aliases": [
+    "out of range"
+   ],
+   "note": "GameActionExceptionType BC2011, 2012, 2013, 2014, 2015, 2016, 2017, 2020, 2021, 2022, 2023, 2024, 2025, 2026",
+   "signals": {
+    "years": [
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "n_years": 14
+   }
+  },
+  {
+   "answer": "ROUND_OUT_OF_RANGE",
+   "aliases": [
+    "round out of range"
+   ],
+   "note": "GameActionExceptionType BC2020, 2021, 2022, 2023, 2024, 2025, 2026",
+   "signals": {
+    "years": [
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "n_years": 7
+   }
+  },
+  {
+   "answer": "TURRETS_ONLY",
+   "aliases": [
+    "turrets only"
+   ],
+   "note": "GameActionExceptionType BC2010",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1
+   }
+  },
+  {
+   "answer": "WRONG_ROBOT_TYPE",
+   "aliases": [
+    "wrong robot type"
+   ],
+   "note": "GameActionExceptionType BC2011",
+   "signals": {
+    "years": [
+     "2011"
+    ],
+    "n_years": 1
+   }
+  }
+ ]
+}

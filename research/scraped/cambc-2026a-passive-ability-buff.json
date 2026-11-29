@@ -1,0 +1,176 @@
+{
+ "qid": "cambc-2026a-passive-ability-buff",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://pypi.org/project/cambc/5.0.1/ cambc-5.0.1-py3-none-manylinux_2_28_x86_64.whl sha256:ea561dc377d239d9 (scripts/cambc embedded xz tarball: sdk/python/cambc/__init__.py)"
+ ],
+ "answers": [
+  {
+   "answer": "Aoe Damage",
+   "aliases": [
+    "AOE_DAMAGE"
+   ],
+   "note": "AbilityKind.AOE_DAMAGE",
+   "signals": {
+    "enum": "AbilityKind"
+   }
+  },
+  {
+   "answer": "Attack Reset",
+   "aliases": [
+    "ATTACK_RESET"
+   ],
+   "note": "AbilityKind.ATTACK_RESET",
+   "signals": {
+    "enum": "AbilityKind"
+   }
+  },
+  {
+   "answer": "Bonus Gold",
+   "aliases": [
+    "BONUS_GOLD"
+   ],
+   "note": "PassiveType.BONUS_GOLD",
+   "signals": {
+    "enum": "PassiveType"
+   }
+  },
+  {
+   "answer": "CC",
+   "aliases": [],
+   "note": "AbilityKind.CC",
+   "signals": {
+    "enum": "AbilityKind"
+   }
+  },
+  {
+   "answer": "Damage",
+   "aliases": [],
+   "note": "AbilityKind.DAMAGE",
+   "signals": {
+    "enum": "AbilityKind"
+   }
+  },
+  {
+   "answer": "Dash",
+   "aliases": [],
+   "note": "AbilityKind.DASH",
+   "signals": {
+    "enum": "AbilityKind"
+   }
+  },
+  {
+   "answer": "Enhanced Attack",
+   "aliases": [
+    "ENHANCED_ATTACK"
+   ],
+   "note": "BuffTypes.ENHANCED_ATTACK",
+   "signals": {
+    "enum": "BuffTypes"
+   }
+  },
+  {
+   "answer": "Gem Focus",
+   "aliases": [
+    "GEM_FOCUS"
+   ],
+   "note": "PassiveType.GEM_FOCUS",
+   "signals": {
+    "enum": "PassiveType"
+   }
+  },
+  {
+   "answer": "Heal",
+   "aliases": [],
+   "note": "AbilityKind.HEAL",
+   "signals": {
+    "enum": "AbilityKind"
+   }
+  },
+  {
+   "answer": "Health Strength",
+   "aliases": [
+    "HEALTH_STRENGTH"
+   ],
+   "note": "PassiveType.HEALTH_STRENGTH",
+   "signals": {
+    "enum": "PassiveType"
+   }
+  },
+  {
+   "answer": "Missing Health Damage",
+   "aliases": [
+    "MISSING_HEALTH_DAMAGE"
+   ],
+   "note": "PassiveType.MISSING_HEALTH_DAMAGE",
+   "signals": {
+    "enum": "PassiveType"
+   }
+  },
+  {
+   "answer": "Remote Shop",
+   "aliases": [
+    "REMOTE_SHOP"
+   ],
+   "note": "PassiveType.REMOTE_SHOP",
+   "signals": {
+    "enum": "PassiveType"
+   }
+  },
+  {
+   "answer": "Reset Cooldowns On Kill",
+   "aliases": [
+    "RESET_COOLDOWNS_ON_KILL"
+   ],
+   "note": "PassiveType.RESET_COOLDOWNS_ON_KILL",
+   "signals": {
+    "enum": "PassiveType"
+   }
+  },
+  {
+   "answer": "Retaliation",
+   "aliases": [],
+   "note": "PassiveType.RETALIATION",
+   "signals": {
+    "enum": "PassiveType"
+   }
+  },
+  {
+   "answer": "Shield",
+   "aliases": [],
+   "note": "AbilityKind.SHIELD",
+   "signals": {
+    "enum": "AbilityKind"
+   }
+  },
+  {
+   "answer": "Splash Attack",
+   "aliases": [
+    "SPLASH_ATTACK"
+   ],
+   "note": "PassiveType.SPLASH_ATTACK",
+   "signals": {
+    "enum": "PassiveType"
+   }
+  },
+  {
+   "answer": "Stun",
+   "aliases": [],
+   "note": "BuffTypes.STUN",
+   "signals": {
+    "enum": "BuffTypes"
+   }
+  },
+  {
+   "answer": "Stun Immunity",
+   "aliases": [
+    "STUN_IMMUNITY"
+   ],
+   "note": "PassiveType.STUN_IMMUNITY",
+   "signals": {
+    "enum": "PassiveType"
+   }
+  }
+ ]
+}

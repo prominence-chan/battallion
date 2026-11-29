@@ -1,0 +1,19 @@
+{
+ "qid": "unsw-2026-game-term",
+ "tiers": {
+  "DRAGON_BODIES": "deepcut",
+  "ENDGAME": "deepcut",
+  "NUM_MSGS": "deepcut",
+  "UNIT_COUNT": "deepcut",
+  "UNIT_LIMIT": "deepcut",
+  "Round Limit": "rare",
+  "Team Eliminated": "rare"
+ },
+ "drop": [
+  "DIR",
+  "LENGTH",
+  "MAP",
+  "ROUND",
+  "TEAM"
+ ]
+}

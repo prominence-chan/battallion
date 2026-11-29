@@ -1,0 +1,1020 @@
+{
+ "qid": "mit-unit-any-year",
+ "scraper": "scripts/scrape/mit_engine.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://ocw.mit.edu/ans7870/6/6.370/contestants/spec/javadoc/robocraft/common/RobotType.html",
+  "https://github.com/ajpalkovic/b2009@2bd3dc9b92c15fdcf1ae579b9caae4045b409ab3",
+  "https://github.com/ckwang/Battlecode-2010@4ed6427e5253ab252b912b78f128726062699e53",
+  "https://github.com/pwnall/battlecode-server@cfba371fca2347ab1e6d600c7e45efc4b7310998",
+  "https://github.com/Cixelyn/bcode2012-bot@22ce9597a8035836d9bc9e5a8ad1558f2679c210",
+  "https://github.com/bovard/battlecode-server-2013-java18@5625ab88ab909334ab9a32055f8a1dafefc15883",
+  "https://github.com/kkme/battlecode-server-2014@9d7cb76ed7a851e47eeabc36eb666edcd3691336",
+  "https://github.com/bovard/battlecode-server-2015@693396a3246126d112873a25325f6142a4c83925",
+  "https://github.com/battlecode/battlecode-server-2016@11a0b09f26a70da19f33a61ebec4ceaf6e161aa3",
+  "https://github.com/battlecode/battlecode-server-2017@165d8a8ef24f03e13a101bb8bc9f5b32dcb33c6c",
+  "https://github.com/battlecode/battlecode-2018@07edcbb892170ce2baa23158a12c12521e5ecc0b",
+  "https://github.com/battlecode/battlecode19@80cf1cc535ec5a30559274aa1b49807ad4859925",
+  "https://github.com/battlecode/battlecode20@7618f6be7d12da39f2e6e25801e578f1fecfbd86",
+  "https://github.com/battlecode/battlecode21@ed39c1a49574db57e5463d720736220506280294",
+  "https://github.com/battlecode/battlecode22@6ed05b679c0822e9bbe332812ff5655812dd023e",
+  "https://github.com/battlecode/battlecode23@af42086ecd09709dc603b2aaa9e9b98312c9ef79",
+  "https://github.com/battlecode/battlecode25@28975a487c1a30ed2b5bed644fe6ecd2c3dd1482",
+  "https://github.com/battlecode/battlecode26@103abf6b67a2cf544e6344dddef9318af9ae9193"
+ ],
+ "answers": [
+  {
+   "answer": "Amplifier",
+   "aliases": [
+    "AMPLIFIER"
+   ],
+   "note": "BC2023 RobotType",
+   "signals": {
+    "years": [
+     "2023"
+    ],
+    "n_years": 1,
+    "constants": [
+     "AMPLIFIER"
+    ]
+   }
+  },
+  {
+   "answer": "Archon",
+   "aliases": [
+    "ARCHON"
+   ],
+   "note": "BC2009 RobotType; BC2010 RobotType; BC2012 RobotType; BC2016 RobotType; BC2017 RobotType",
+   "signals": {
+    "years": [
+     "2009",
+     "2010",
+     "2012",
+     "2016",
+     "2017"
+    ],
+    "n_years": 5,
+    "constants": [
+     "ARCHON"
+    ]
+   }
+  },
+  {
+   "answer": "Baby Rat",
+   "aliases": [
+    "BABY_RAT"
+   ],
+   "note": "BC2026 UnitType",
+   "signals": {
+    "years": [
+     "2026"
+    ],
+    "n_years": 1,
+    "constants": [
+     "BABY_RAT"
+    ]
+   }
+  },
+  {
+   "answer": "Basher",
+   "aliases": [
+    "BASHER"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "BASHER"
+    ]
+   }
+  },
+  {
+   "answer": "Beaver",
+   "aliases": [
+    "BEAVER"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "BEAVER"
+    ]
+   }
+  },
+  {
+   "answer": "Bigzombie",
+   "aliases": [
+    "BIGZOMBIE"
+   ],
+   "note": "BC2016 RobotType",
+   "signals": {
+    "years": [
+     "2016"
+    ],
+    "n_years": 1,
+    "constants": [
+     "BIGZOMBIE"
+    ]
+   }
+  },
+  {
+   "answer": "Bomber",
+   "aliases": [
+    "BOMBER"
+   ],
+   "note": "RoboCraft RobotType javadoc",
+   "signals": {
+    "years": [
+     "2005"
+    ],
+    "n_years": 1,
+    "constants": [
+     "BOMBER"
+    ]
+   }
+  },
+  {
+   "answer": "Booster",
+   "aliases": [
+    "BOOSTER"
+   ],
+   "note": "BC2023 RobotType",
+   "signals": {
+    "years": [
+     "2023"
+    ],
+    "n_years": 1,
+    "constants": [
+     "BOOSTER"
+    ]
+   }
+  },
+  {
+   "answer": "Builder",
+   "aliases": [
+    "BUILDER"
+   ],
+   "note": "BC2022 RobotType",
+   "signals": {
+    "years": [
+     "2022"
+    ],
+    "n_years": 1,
+    "constants": [
+     "BUILDER"
+    ]
+   }
+  },
+  {
+   "answer": "Cannon",
+   "aliases": [
+    "CANNON"
+   ],
+   "note": "BC2009 RobotType",
+   "signals": {
+    "years": [
+     "2009"
+    ],
+    "n_years": 1,
+    "constants": [
+     "CANNON"
+    ]
+   }
+  },
+  {
+   "answer": "Carrier",
+   "aliases": [
+    "CARRIER"
+   ],
+   "note": "BC2023 RobotType",
+   "signals": {
+    "years": [
+     "2023"
+    ],
+    "n_years": 1,
+    "constants": [
+     "CARRIER"
+    ]
+   }
+  },
+  {
+   "answer": "CAT",
+   "aliases": [],
+   "note": "BC2026 UnitType",
+   "signals": {
+    "years": [
+     "2026"
+    ],
+    "n_years": 1,
+    "constants": [
+     "CAT"
+    ]
+   }
+  },
+  {
+   "answer": "Chainer",
+   "aliases": [
+    "CHAINER"
+   ],
+   "note": "BC2010 RobotType",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1,
+    "constants": [
+     "CHAINER"
+    ]
+   }
+  },
+  {
+   "answer": "Channeler",
+   "aliases": [
+    "CHANNELER"
+   ],
+   "note": "BC2009 RobotType",
+   "signals": {
+    "years": [
+     "2009"
+    ],
+    "n_years": 1,
+    "constants": [
+     "CHANNELER"
+    ]
+   }
+  },
+  {
+   "answer": "Commander",
+   "aliases": [
+    "COMMANDER"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "COMMANDER"
+    ]
+   }
+  },
+  {
+   "answer": "Computer",
+   "aliases": [
+    "COMPUTER"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "COMPUTER"
+    ]
+   }
+  },
+  {
+   "answer": "COW",
+   "aliases": [],
+   "note": "BC2020 RobotType",
+   "signals": {
+    "years": [
+     "2020"
+    ],
+    "n_years": 1,
+    "constants": [
+     "COW"
+    ]
+   }
+  },
+  {
+   "answer": "Crusader",
+   "aliases": [
+    "CRUSADER"
+   ],
+   "note": "BC2019 specs.json",
+   "signals": {
+    "years": [
+     "2019"
+    ],
+    "n_years": 1,
+    "constants": [
+     "CRUSADER"
+    ]
+   }
+  },
+  {
+   "answer": "Delivery Drone",
+   "aliases": [
+    "DELIVERY_DRONE"
+   ],
+   "note": "BC2020 RobotType",
+   "signals": {
+    "years": [
+     "2020"
+    ],
+    "n_years": 1,
+    "constants": [
+     "DELIVERY_DRONE"
+    ]
+   }
+  },
+  {
+   "answer": "Destabilizer",
+   "aliases": [
+    "DESTABILIZER"
+   ],
+   "note": "BC2023 RobotType",
+   "signals": {
+    "years": [
+     "2023"
+    ],
+    "n_years": 1,
+    "constants": [
+     "DESTABILIZER"
+    ]
+   }
+  },
+  {
+   "answer": "Disrupter",
+   "aliases": [
+    "DISRUPTER"
+   ],
+   "note": "BC2012 RobotType",
+   "signals": {
+    "years": [
+     "2012"
+    ],
+    "n_years": 1,
+    "constants": [
+     "DISRUPTER"
+    ]
+   }
+  },
+  {
+   "answer": "Drone",
+   "aliases": [
+    "DRONE"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "DRONE"
+    ]
+   }
+  },
+  {
+   "answer": "Falcon",
+   "aliases": [
+    "FALCON"
+   ],
+   "note": "RoboCraft RobotType javadoc",
+   "signals": {
+    "years": [
+     "2005"
+    ],
+    "n_years": 1,
+    "constants": [
+     "FALCON"
+    ]
+   }
+  },
+  {
+   "answer": "Fastzombie",
+   "aliases": [
+    "FASTZOMBIE"
+   ],
+   "note": "BC2016 RobotType",
+   "signals": {
+    "years": [
+     "2016"
+    ],
+    "n_years": 1,
+    "constants": [
+     "FASTZOMBIE"
+    ]
+   }
+  },
+  {
+   "answer": "Flying chassis",
+   "aliases": [
+    "FLYING"
+   ],
+   "note": "BC2011 Chassis",
+   "signals": {
+    "years": [
+     "2011"
+    ],
+    "n_years": 1,
+    "constants": [
+     "FLYING"
+    ]
+   }
+  },
+  {
+   "answer": "Gardener",
+   "aliases": [
+    "GARDENER"
+   ],
+   "note": "BC2017 RobotType",
+   "signals": {
+    "years": [
+     "2017"
+    ],
+    "n_years": 1,
+    "constants": [
+     "GARDENER"
+    ]
+   }
+  },
+  {
+   "answer": "Guard",
+   "aliases": [
+    "GUARD"
+   ],
+   "note": "BC2016 RobotType",
+   "signals": {
+    "years": [
+     "2016"
+    ],
+    "n_years": 1,
+    "constants": [
+     "GUARD"
+    ]
+   }
+  },
+  {
+   "answer": "Healer",
+   "aliases": [
+    "HEALER"
+   ],
+   "note": "BC2018 UnitType",
+   "signals": {
+    "years": [
+     "2018"
+    ],
+    "n_years": 1,
+    "constants": [
+     "HEALER"
+    ]
+   }
+  },
+  {
+   "answer": "Heavy chassis",
+   "aliases": [
+    "HEAVY"
+   ],
+   "note": "BC2011 Chassis",
+   "signals": {
+    "years": [
+     "2011"
+    ],
+    "n_years": 1,
+    "constants": [
+     "HEAVY"
+    ]
+   }
+  },
+  {
+   "answer": "Knight",
+   "aliases": [
+    "KNIGHT"
+   ],
+   "note": "BC2018 UnitType",
+   "signals": {
+    "years": [
+     "2018"
+    ],
+    "n_years": 1,
+    "constants": [
+     "KNIGHT"
+    ]
+   }
+  },
+  {
+   "answer": "Landscaper",
+   "aliases": [
+    "LANDSCAPER"
+   ],
+   "note": "BC2020 RobotType",
+   "signals": {
+    "years": [
+     "2020"
+    ],
+    "n_years": 1,
+    "constants": [
+     "LANDSCAPER"
+    ]
+   }
+  },
+  {
+   "answer": "Launcher",
+   "aliases": [
+    "LAUNCHER"
+   ],
+   "note": "BC2015 RobotType; BC2023 RobotType",
+   "signals": {
+    "years": [
+     "2015",
+     "2023"
+    ],
+    "n_years": 2,
+    "constants": [
+     "LAUNCHER"
+    ]
+   }
+  },
+  {
+   "answer": "Light chassis",
+   "aliases": [
+    "LIGHT"
+   ],
+   "note": "BC2011 Chassis",
+   "signals": {
+    "years": [
+     "2011"
+    ],
+    "n_years": 1,
+    "constants": [
+     "LIGHT"
+    ]
+   }
+  },
+  {
+   "answer": "Lumberjack",
+   "aliases": [
+    "LUMBERJACK"
+   ],
+   "note": "BC2017 RobotType",
+   "signals": {
+    "years": [
+     "2017"
+    ],
+    "n_years": 1,
+    "constants": [
+     "LUMBERJACK"
+    ]
+   }
+  },
+  {
+   "answer": "Mage",
+   "aliases": [
+    "MAGE"
+   ],
+   "note": "BC2018 UnitType",
+   "signals": {
+    "years": [
+     "2018"
+    ],
+    "n_years": 1,
+    "constants": [
+     "MAGE"
+    ]
+   }
+  },
+  {
+   "answer": "Medium chassis",
+   "aliases": [
+    "MEDIUM"
+   ],
+   "note": "BC2011 Chassis",
+   "signals": {
+    "years": [
+     "2011"
+    ],
+    "n_years": 1,
+    "constants": [
+     "MEDIUM"
+    ]
+   }
+  },
+  {
+   "answer": "Miner",
+   "aliases": [
+    "MINER"
+   ],
+   "note": "BC2015 RobotType; BC2020 RobotType; BC2022 RobotType",
+   "signals": {
+    "years": [
+     "2015",
+     "2020",
+     "2022"
+    ],
+    "n_years": 3,
+    "constants": [
+     "MINER"
+    ]
+   }
+  },
+  {
+   "answer": "Missile",
+   "aliases": [
+    "MISSILE"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "MISSILE"
+    ]
+   }
+  },
+  {
+   "answer": "Mopper",
+   "aliases": [
+    "MOPPER"
+   ],
+   "note": "BC2025 UnitType",
+   "signals": {
+    "years": [
+     "2025"
+    ],
+    "n_years": 1,
+    "constants": [
+     "MOPPER"
+    ]
+   }
+  },
+  {
+   "answer": "Muckraker",
+   "aliases": [
+    "MUCKRAKER"
+   ],
+   "note": "BC2021 RobotType",
+   "signals": {
+    "years": [
+     "2021"
+    ],
+    "n_years": 1,
+    "constants": [
+     "MUCKRAKER"
+    ]
+   }
+  },
+  {
+   "answer": "Pilgrim",
+   "aliases": [
+    "PILGRIM"
+   ],
+   "note": "BC2019 specs.json",
+   "signals": {
+    "years": [
+     "2019"
+    ],
+    "n_years": 1,
+    "constants": [
+     "PILGRIM"
+    ]
+   }
+  },
+  {
+   "answer": "Politician",
+   "aliases": [
+    "POLITICIAN"
+   ],
+   "note": "BC2021 RobotType",
+   "signals": {
+    "years": [
+     "2021"
+    ],
+    "n_years": 1,
+    "constants": [
+     "POLITICIAN"
+    ]
+   }
+  },
+  {
+   "answer": "Preacher",
+   "aliases": [
+    "PREACHER"
+   ],
+   "note": "BC2019 specs.json",
+   "signals": {
+    "years": [
+     "2019"
+    ],
+    "n_years": 1,
+    "constants": [
+     "PREACHER"
+    ]
+   }
+  },
+  {
+   "answer": "Prophet",
+   "aliases": [
+    "PROPHET"
+   ],
+   "note": "BC2019 specs.json",
+   "signals": {
+    "years": [
+     "2019"
+    ],
+    "n_years": 1,
+    "constants": [
+     "PROPHET"
+    ]
+   }
+  },
+  {
+   "answer": "Rangedzombie",
+   "aliases": [
+    "RANGEDZOMBIE"
+   ],
+   "note": "BC2016 RobotType",
+   "signals": {
+    "years": [
+     "2016"
+    ],
+    "n_years": 1,
+    "constants": [
+     "RANGEDZOMBIE"
+    ]
+   }
+  },
+  {
+   "answer": "Ranger",
+   "aliases": [
+    "RANGER"
+   ],
+   "note": "BC2018 UnitType",
+   "signals": {
+    "years": [
+     "2018"
+    ],
+    "n_years": 1,
+    "constants": [
+     "RANGER"
+    ]
+   }
+  },
+  {
+   "answer": "Rat King",
+   "aliases": [
+    "RAT_KING"
+   ],
+   "note": "BC2026 UnitType",
+   "signals": {
+    "years": [
+     "2026"
+    ],
+    "n_years": 1,
+    "constants": [
+     "RAT_KING"
+    ]
+   }
+  },
+  {
+   "answer": "Sage",
+   "aliases": [
+    "SAGE"
+   ],
+   "note": "BC2022 RobotType",
+   "signals": {
+    "years": [
+     "2022"
+    ],
+    "n_years": 1,
+    "constants": [
+     "SAGE"
+    ]
+   }
+  },
+  {
+   "answer": "Scorcher",
+   "aliases": [
+    "SCORCHER"
+   ],
+   "note": "BC2012 RobotType",
+   "signals": {
+    "years": [
+     "2012"
+    ],
+    "n_years": 1,
+    "constants": [
+     "SCORCHER"
+    ]
+   }
+  },
+  {
+   "answer": "Scout",
+   "aliases": [
+    "SCOUT"
+   ],
+   "note": "BC2009 RobotType; BC2012 RobotType; BC2016 RobotType; BC2017 RobotType",
+   "signals": {
+    "years": [
+     "2009",
+     "2012",
+     "2016",
+     "2017"
+    ],
+    "n_years": 4,
+    "constants": [
+     "SCOUT"
+    ]
+   }
+  },
+  {
+   "answer": "Sentry",
+   "aliases": [
+    "SENTRY"
+   ],
+   "note": "RoboCraft RobotType javadoc",
+   "signals": {
+    "years": [
+     "2005"
+    ],
+    "n_years": 1,
+    "constants": [
+     "SENTRY"
+    ]
+   }
+  },
+  {
+   "answer": "Slanderer",
+   "aliases": [
+    "SLANDERER"
+   ],
+   "note": "BC2021 RobotType",
+   "signals": {
+    "years": [
+     "2021"
+    ],
+    "n_years": 1,
+    "constants": [
+     "SLANDERER"
+    ]
+   }
+  },
+  {
+   "answer": "Soldier",
+   "aliases": [
+    "SOLDIER"
+   ],
+   "note": "BC2009 RobotType; BC2010 RobotType; BC2012 RobotType; BC2013 RobotType; BC2014 RobotType; BC2015 RobotType; BC2016 RobotType; BC2017 RobotType; BC2022 RobotType; BC2025 UnitType",
+   "signals": {
+    "years": [
+     "2009",
+     "2010",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2022",
+     "2025"
+    ],
+    "n_years": 10,
+    "constants": [
+     "SOLDIER"
+    ]
+   }
+  },
+  {
+   "answer": "Splasher",
+   "aliases": [
+    "SPLASHER"
+   ],
+   "note": "BC2025 UnitType",
+   "signals": {
+    "years": [
+     "2025"
+    ],
+    "n_years": 1,
+    "constants": [
+     "SPLASHER"
+    ]
+   }
+  },
+  {
+   "answer": "Standardzombie",
+   "aliases": [
+    "STANDARDZOMBIE"
+   ],
+   "note": "BC2016 RobotType",
+   "signals": {
+    "years": [
+     "2016"
+    ],
+    "n_years": 1,
+    "constants": [
+     "STANDARDZOMBIE"
+    ]
+   }
+  },
+  {
+   "answer": "Tank",
+   "aliases": [
+    "TANK"
+   ],
+   "note": "RoboCraft RobotType javadoc; BC2015 RobotType; BC2017 RobotType",
+   "signals": {
+    "years": [
+     "2005",
+     "2015",
+     "2017"
+    ],
+    "n_years": 3,
+    "constants": [
+     "TANK"
+    ]
+   }
+  },
+  {
+   "answer": "TTM",
+   "aliases": [],
+   "note": "BC2016 RobotType",
+   "signals": {
+    "years": [
+     "2016"
+    ],
+    "n_years": 1,
+    "constants": [
+     "TTM"
+    ]
+   }
+  },
+  {
+   "answer": "Turret",
+   "aliases": [
+    "TURRET"
+   ],
+   "note": "BC2010 RobotType; BC2016 RobotType",
+   "signals": {
+    "years": [
+     "2010",
+     "2016"
+    ],
+    "n_years": 2,
+    "constants": [
+     "TURRET"
+    ]
+   }
+  },
+  {
+   "answer": "Viper",
+   "aliases": [
+    "VIPER"
+   ],
+   "note": "BC2016 RobotType",
+   "signals": {
+    "years": [
+     "2016"
+    ],
+    "n_years": 1,
+    "constants": [
+     "VIPER"
+    ]
+   }
+  },
+  {
+   "answer": "Worker",
+   "aliases": [
+    "WORKER"
+   ],
+   "note": "BC2009 RobotType; BC2018 UnitType",
+   "signals": {
+    "years": [
+     "2009",
+     "2018"
+    ],
+    "n_years": 2,
+    "constants": [
+     "WORKER"
+    ]
+   }
+  },
+  {
+   "answer": "Wout",
+   "aliases": [
+    "WOUT"
+   ],
+   "note": "BC2010 RobotType",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1,
+    "constants": [
+     "WOUT"
+    ]
+   }
+  }
+ ]
+}

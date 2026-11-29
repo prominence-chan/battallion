@@ -1,0 +1,927 @@
+{
+ "qid": "bc2024-map",
+ "scraper": "scripts/scrape/mit_engine.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://github.com/battlecode/battlecode24@166c79bbf4156c866caf434062cb1f403c01695f",
+  "https://api.battlecode.org/api/episode/bc24/map/"
+ ],
+ "answers": [
+  {
+   "answer": "AceOfSpades",
+   "aliases": [
+    "ace of spades"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Alien",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Alligator",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Ambush",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Anchor",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Asteroids",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Backslash",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Battlecode24",
+   "aliases": [
+    "battlecode 24"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Battlefield",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "BedWars",
+   "aliases": [
+    "bed wars"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "BigDucksBigPond",
+   "aliases": [
+    "big ducks big pond"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "BreadPudding",
+   "aliases": [
+    "bread pudding"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Bunkers",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Canals",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Capacitance",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "CH3353C4K3F4CT0RY",
+   "aliases": [
+    "ch 3353 c 4 k 3 f 4 ct 0 ry"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Checkered",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Decision",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "DefaultHuge",
+   "aliases": [
+    "default huge"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "DefaultLarge",
+   "aliases": [
+    "default large"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "DefaultMedium",
+   "aliases": [
+    "default medium"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "DefaultSmall",
+   "aliases": [
+    "default small"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Diagonal",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Digging",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Divergent",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Duck",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "EndAround",
+   "aliases": [
+    "end around"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "English",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "EvilGrin",
+   "aliases": [
+    "evil grin"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "FloodGates",
+   "aliases": [
+    "flood gates"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Fountain",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Foxes",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Funnel",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Fusbol",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "GaltonBoard",
+   "aliases": [
+    "galton board"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Gated",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Gauntlet",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "GravitationalWaves",
+   "aliases": [
+    "gravitational waves"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "HeMustBeFreed",
+   "aliases": [
+    "he must be freed"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Hockey",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "HungerGames",
+   "aliases": [
+    "hunger games"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Hurricane",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Intercontinental",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Islands",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Joker",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "KingQuacksCastle",
+   "aliases": [
+    "king quacks castle"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Klein",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "MazeRunner",
+   "aliases": [
+    "maze runner"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "MIT",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Mountain",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Occulus",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "OceanFloor",
+   "aliases": [
+    "ocean floor"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "ORV",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Pancakes",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Puzzle",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "QueenOfHearts",
+   "aliases": [
+    "queen of hearts"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "QuestionableChess",
+   "aliases": [
+    "questionable chess"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Racetrack",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Rainbow",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Randy",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Rivers",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Skyline",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Snake",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Soccer",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "StackGame",
+   "aliases": [
+    "stack game"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Starfish",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "StarryNight",
+   "aliases": [
+    "starry night"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "SteamboatMickey",
+   "aliases": [
+    "steamboat mickey"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Swoop",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "TreeSearch",
+   "aliases": [
+    "tree search"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Tunnels",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "TwistedTreeline",
+   "aliases": [
+    "twisted treeline"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Valentine",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Waterworld",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "WheresMyWater",
+   "aliases": [
+    "wheres my water"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Whirlpool",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "YearOfTheDragon",
+   "aliases": [
+    "year of the dragon"
+   ],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  },
+  {
+   "answer": "Yinyang",
+   "aliases": [],
+   "note": "BC2024 map (api map list, engine resources)",
+   "signals": {
+    "sources": [
+     "api map list",
+     "engine resources"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "qid": "bc2011-component",
+ "scraper": "scripts/scrape/mit_engine.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://github.com/pwnall/battlecode-server@cfba371fca2347ab1e6d600c7e45efc4b7310998",
+  "https://github.com/elcasteel/battlecode-pancake@c7c90c8b204accc40ca245d850d8dddd41ac63d9"
+ ],
+ "answers": [
+  {
+   "answer": "Antenna",
+   "aliases": [
+    "ANTENNA"
+   ],
+   "note": "BC2011 ComponentType (COMM)",
+   "signals": {
+    "in_source": true,
+    "class": "COMM"
+   }
+  },
+  {
+   "answer": "Armory",
+   "aliases": [
+    "ARMORY"
+   ],
+   "note": "BC2011 ComponentType (BUILDER)",
+   "signals": {
+    "in_source": true,
+    "class": "BUILDER"
+   }
+  },
+  {
+   "answer": "Beam",
+   "aliases": [
+    "BEAM"
+   ],
+   "note": "BC2011 ComponentType (WEAPON)",
+   "signals": {
+    "in_source": true,
+    "class": "WEAPON"
+   }
+  },
+  {
+   "answer": "Blaster",
+   "aliases": [
+    "BLASTER"
+   ],
+   "note": "BC2011 ComponentType (WEAPON)",
+   "signals": {
+    "in_source": true,
+    "class": "WEAPON"
+   }
+  },
+  {
+   "answer": "Bug",
+   "aliases": [
+    "BUG"
+   ],
+   "note": "BC2011 ComponentType (MISC)",
+   "signals": {
+    "in_source": true,
+    "class": "MISC"
+   }
+  },
+  {
+   "answer": "Building chassis",
+   "aliases": [
+    "BUILDING"
+   ],
+   "note": "BC2011 Chassis"
+  },
+  {
+   "answer": "Building Motor",
+   "aliases": [
+    "BUILDING_MOTOR"
+   ],
+   "note": "BC2011 ComponentType (MOTOR)",
+   "signals": {
+    "in_source": true,
+    "class": "MOTOR"
+   }
+  },
+  {
+   "answer": "Building Sensor",
+   "aliases": [
+    "BUILDING_SENSOR"
+   ],
+   "note": "BC2011 ComponentType (SENSOR)",
+   "signals": {
+    "in_source": true,
+    "class": "SENSOR"
+   }
+  },
+  {
+   "answer": "Constructor",
+   "aliases": [
+    "CONSTRUCTOR"
+   ],
+   "note": "BC2011 ComponentType (BUILDER)",
+   "signals": {
+    "in_source": true,
+    "class": "BUILDER"
+   }
+  },
+  {
+   "answer": "Debris chassis",
+   "aliases": [
+    "DEBRIS"
+   ],
+   "note": "BC2011 Chassis"
+  },
+  {
+   "answer": "Dish",
+   "aliases": [
+    "DISH"
+   ],
+   "note": "BC2011 ComponentType (COMM)",
+   "signals": {
+    "in_source": true,
+    "class": "COMM"
+   }
+  },
+  {
+   "answer": "Dropship",
+   "aliases": [
+    "DROPSHIP"
+   ],
+   "note": "BC2011 ComponentType (MISC)",
+   "signals": {
+    "in_source": true,
+    "class": "MISC"
+   }
+  },
+  {
+   "answer": "Dummy",
+   "aliases": [
+    "DUMMY"
+   ],
+   "note": "BC2011 ComponentType (MISC)",
+   "signals": {
+    "in_source": true,
+    "class": "MISC"
+   }
+  },
+  {
+   "answer": "Dummy chassis",
+   "aliases": [
+    "DUMMY"
+   ],
+   "note": "BC2011 Chassis"
+  },
+  {
+   "answer": "Factory",
+   "aliases": [
+    "FACTORY"
+   ],
+   "note": "BC2011 ComponentType (BUILDER)",
+   "signals": {
+    "in_source": true,
+    "class": "BUILDER"
+   }
+  },
+  {
+   "answer": "Flying chassis",
+   "aliases": [
+    "FLYING"
+   ],
+   "note": "BC2011 Chassis"
+  },
+  {
+   "answer": "Flying Motor",
+   "aliases": [
+    "FLYING_MOTOR"
+   ],
+   "note": "BC2011 ComponentType (MOTOR)",
+   "signals": {
+    "in_source": true,
+    "class": "MOTOR"
+   }
+  },
+  {
+   "answer": "Hammer",
+   "aliases": [
+    "HAMMER"
+   ],
+   "note": "BC2011 ComponentType (WEAPON)",
+   "signals": {
+    "in_source": true,
+    "class": "WEAPON"
+   }
+  },
+  {
+   "answer": "Hardened",
+   "aliases": [
+    "HARDENED"
+   ],
+   "note": "BC2011 ComponentType (ARMOR)",
+   "signals": {
+    "in_source": true,
+    "class": "ARMOR"
+   }
+  },
+  {
+   "answer": "Heavy chassis",
+   "aliases": [
+    "HEAVY"
+   ],
+   "note": "BC2011 Chassis"
+  },
+  {
+   "answer": "Iron",
+   "aliases": [
+    "IRON"
+   ],
+   "note": "BC2011 ComponentType (ARMOR)",
+   "signals": {
+    "in_source": true,
+    "class": "ARMOR"
+   }
+  },
+  {
+   "answer": "Jump",
+   "aliases": [
+    "JUMP"
+   ],
+   "note": "BC2011 ComponentType (MISC)",
+   "signals": {
+    "in_source": true,
+    "class": "MISC"
+   }
+  },
+  {
+   "answer": "Large Motor",
+   "aliases": [
+    "LARGE_MOTOR"
+   ],
+   "note": "BC2011 ComponentType (MOTOR)",
+   "signals": {
+    "in_source": true,
+    "class": "MOTOR"
+   }
+  },
+  {
+   "answer": "Light chassis",
+   "aliases": [
+    "LIGHT"
+   ],
+   "note": "BC2011 Chassis"
+  },
+  {
+   "answer": "Medic",
+   "aliases": [
+    "MEDIC"
+   ],
+   "note": "BC2011 ComponentType (WEAPON)",
+   "signals": {
+    "in_source": true,
+    "class": "WEAPON"
+   }
+  },
+  {
+   "answer": "Medium chassis",
+   "aliases": [
+    "MEDIUM"
+   ],
+   "note": "BC2011 Chassis"
+  },
+  {
+   "answer": "Medium Motor",
+   "aliases": [
+    "MEDIUM_MOTOR"
+   ],
+   "note": "BC2011 ComponentType (MOTOR)",
+   "signals": {
+    "in_source": true,
+    "class": "MOTOR"
+   }
+  },
+  {
+   "answer": "Network",
+   "aliases": [
+    "NETWORK"
+   ],
+   "note": "BC2011 ComponentType (COMM)",
+   "signals": {
+    "in_source": true,
+    "class": "COMM"
+   }
+  },
+  {
+   "answer": "Plasma",
+   "aliases": [
+    "PLASMA"
+   ],
+   "note": "BC2011 ComponentType (ARMOR)",
+   "signals": {
+    "in_source": true,
+    "class": "ARMOR"
+   }
+  },
+  {
+   "answer": "Plating",
+   "aliases": [
+    "PLATING"
+   ],
+   "note": "BC2011 ComponentType (ARMOR)",
+   "signals": {
+    "in_source": true,
+    "class": "ARMOR"
+   }
+  },
+  {
+   "answer": "Processor",
+   "aliases": [
+    "PROCESSOR"
+   ],
+   "note": "BC2011 ComponentType (MISC)",
+   "signals": {
+    "in_source": true,
+    "class": "MISC"
+   }
+  },
+  {
+   "answer": "Radar",
+   "aliases": [
+    "RADAR"
+   ],
+   "note": "BC2011 ComponentType (SENSOR)",
+   "signals": {
+    "in_source": true,
+    "class": "SENSOR"
+   }
+  },
+  {
+   "answer": "Railgun",
+   "aliases": [
+    "RAILGUN"
+   ],
+   "note": "BC2011 ComponentType (WEAPON)",
+   "signals": {
+    "in_source": true,
+    "class": "WEAPON"
+   }
+  },
+  {
+   "answer": "Recycler",
+   "aliases": [
+    "RECYCLER"
+   ],
+   "note": "BC2011 ComponentType (BUILDER)",
+   "signals": {
+    "in_source": true,
+    "class": "BUILDER"
+   }
+  },
+  {
+   "answer": "Regen",
+   "aliases": [
+    "REGEN"
+   ],
+   "note": "BC2011 ComponentType (ARMOR)",
+   "signals": {
+    "in_source": true,
+    "class": "ARMOR"
+   }
+  },
+  {
+   "answer": "Satellite",
+   "aliases": [
+    "SATELLITE"
+   ],
+   "note": "BC2011 ComponentType (SENSOR)",
+   "signals": {
+    "in_source": true,
+    "class": "SENSOR"
+   }
+  },
+  {
+   "answer": "Shield",
+   "aliases": [
+    "SHIELD"
+   ],
+   "note": "BC2011 ComponentType (ARMOR)",
+   "signals": {
+    "in_source": true,
+    "class": "ARMOR"
+   }
+  },
+  {
+   "answer": "Sight",
+   "aliases": [
+    "SIGHT"
+   ],
+   "note": "BC2011 ComponentType (SENSOR)",
+   "signals": {
+    "in_source": true,
+    "class": "SENSOR"
+   }
+  },
+  {
+   "answer": "Small Motor",
+   "aliases": [
+    "SMALL_MOTOR"
+   ],
+   "note": "BC2011 ComponentType (MOTOR)",
+   "signals": {
+    "in_source": true,
+    "class": "MOTOR"
+   }
+  },
+  {
+   "answer": "Smg",
+   "aliases": [
+    "SMG"
+   ],
+   "note": "BC2011 ComponentType (WEAPON)",
+   "signals": {
+    "in_source": true,
+    "class": "WEAPON"
+   }
+  },
+  {
+   "answer": "Telescope",
+   "aliases": [
+    "TELESCOPE"
+   ],
+   "note": "BC2011 ComponentType (SENSOR)",
+   "signals": {
+    "in_source": true,
+    "class": "SENSOR"
+   }
+  }
+ ]
+}

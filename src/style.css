@@ -562,6 +562,7 @@ button:disabled { cursor: default; }
 .tier ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px; font-size: 12.5px; line-height: 1.25; color: var(--dim); }
 .tier li { max-width: 100%; padding: 2px 6px; border: 1px solid color-mix(in srgb, var(--tc) 18%, transparent); border-radius: 3px; background: color-mix(in srgb, var(--tc) 5%, transparent); overflow-wrap: anywhere; }
 .tier li[title] { cursor: help; }
+.tier li.more { border-style: dashed; font-family: var(--mono); font-size: 11px; }
 .tier li.you { color: var(--you); font-weight: 600; border-color: var(--you); background: rgba(141, 180, 255, 0.1); }
 .tier li .new { margin-left: 5px; font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t-rare); }
 .foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--hair); text-align: center; }

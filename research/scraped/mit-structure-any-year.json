@@ -1,0 +1,684 @@
+{
+ "qid": "mit-structure-any-year",
+ "scraper": "scripts/scrape/mit_engine.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://ocw.mit.edu/ans7870/6/6.370/contestants/spec/javadoc/robocraft/common/RobotType.html",
+  "https://github.com/ajpalkovic/b2009@2bd3dc9b92c15fdcf1ae579b9caae4045b409ab3",
+  "https://github.com/ckwang/Battlecode-2010@4ed6427e5253ab252b912b78f128726062699e53",
+  "https://github.com/pwnall/battlecode-server@cfba371fca2347ab1e6d600c7e45efc4b7310998",
+  "https://github.com/Cixelyn/bcode2012-bot@22ce9597a8035836d9bc9e5a8ad1558f2679c210",
+  "https://github.com/bovard/battlecode-server-2013-java18@5625ab88ab909334ab9a32055f8a1dafefc15883",
+  "https://github.com/kkme/battlecode-server-2014@9d7cb76ed7a851e47eeabc36eb666edcd3691336",
+  "https://github.com/bovard/battlecode-server-2015@693396a3246126d112873a25325f6142a4c83925",
+  "https://github.com/battlecode/battlecode-server-2016@11a0b09f26a70da19f33a61ebec4ceaf6e161aa3",
+  "https://github.com/battlecode/battlecode-server-2017@165d8a8ef24f03e13a101bb8bc9f5b32dcb33c6c",
+  "https://github.com/battlecode/battlecode-2018@07edcbb892170ce2baa23158a12c12521e5ecc0b",
+  "https://github.com/battlecode/battlecode19@80cf1cc535ec5a30559274aa1b49807ad4859925",
+  "https://github.com/battlecode/battlecode20@7618f6be7d12da39f2e6e25801e578f1fecfbd86",
+  "https://github.com/battlecode/battlecode21@ed39c1a49574db57e5463d720736220506280294",
+  "https://github.com/battlecode/battlecode22@6ed05b679c0822e9bbe332812ff5655812dd023e",
+  "https://github.com/battlecode/battlecode23@af42086ecd09709dc603b2aaa9e9b98312c9ef79",
+  "https://github.com/battlecode/battlecode25@28975a487c1a30ed2b5bed644fe6ecd2c3dd1482",
+  "https://github.com/battlecode/battlecode26@103abf6b67a2cf544e6344dddef9318af9ae9193"
+ ],
+ "answers": [
+  {
+   "answer": "Aerospacelab",
+   "aliases": [
+    "AEROSPACELAB"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "AEROSPACELAB"
+    ]
+   }
+  },
+  {
+   "answer": "Archon",
+   "aliases": [
+    "ARCHON"
+   ],
+   "note": "BC2022 RobotType",
+   "signals": {
+    "years": [
+     "2022"
+    ],
+    "n_years": 1,
+    "constants": [
+     "ARCHON"
+    ]
+   }
+  },
+  {
+   "answer": "Artillery",
+   "aliases": [
+    "ARTILLERY"
+   ],
+   "note": "BC2013 RobotType",
+   "signals": {
+    "years": [
+     "2013"
+    ],
+    "n_years": 1,
+    "constants": [
+     "ARTILLERY"
+    ]
+   }
+  },
+  {
+   "answer": "Aura",
+   "aliases": [
+    "AURA"
+   ],
+   "note": "BC2010 RobotType",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1,
+    "constants": [
+     "AURA"
+    ]
+   }
+  },
+  {
+   "answer": "Barracks",
+   "aliases": [
+    "BARRACKS"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "BARRACKS"
+    ]
+   }
+  },
+  {
+   "answer": "Building chassis",
+   "aliases": [
+    "BUILDING"
+   ],
+   "note": "BC2011 Chassis",
+   "signals": {
+    "years": [
+     "2011"
+    ],
+    "n_years": 1,
+    "constants": [
+     "BUILDING"
+    ]
+   }
+  },
+  {
+   "answer": "Castle",
+   "aliases": [
+    "CASTLE"
+   ],
+   "note": "BC2019 specs.json",
+   "signals": {
+    "years": [
+     "2019"
+    ],
+    "n_years": 1,
+    "constants": [
+     "CASTLE"
+    ]
+   }
+  },
+  {
+   "answer": "Church",
+   "aliases": [
+    "CHURCH"
+   ],
+   "note": "BC2019 specs.json",
+   "signals": {
+    "years": [
+     "2019"
+    ],
+    "n_years": 1,
+    "constants": [
+     "CHURCH"
+    ]
+   }
+  },
+  {
+   "answer": "Comm",
+   "aliases": [
+    "COMM"
+   ],
+   "note": "BC2010 RobotType",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1,
+    "constants": [
+     "COMM"
+    ]
+   }
+  },
+  {
+   "answer": "Defense Tower",
+   "aliases": [
+    "DEFENSE_TOWER",
+    "LEVEL_ONE_DEFENSE_TOWER",
+    "LEVEL_TWO_DEFENSE_TOWER",
+    "LEVEL_THREE_DEFENSE_TOWER"
+   ],
+   "note": "BC2025 UnitType",
+   "signals": {
+    "years": [
+     "2025"
+    ],
+    "n_years": 1,
+    "constants": [
+     "LEVEL_ONE_DEFENSE_TOWER",
+     "LEVEL_TWO_DEFENSE_TOWER",
+     "LEVEL_THREE_DEFENSE_TOWER"
+    ]
+   }
+  },
+  {
+   "answer": "Design School",
+   "aliases": [
+    "DESIGN_SCHOOL"
+   ],
+   "note": "BC2020 RobotType",
+   "signals": {
+    "years": [
+     "2020"
+    ],
+    "n_years": 1,
+    "constants": [
+     "DESIGN_SCHOOL"
+    ]
+   }
+  },
+  {
+   "answer": "Enlightenment Center",
+   "aliases": [
+    "ENLIGHTENMENT_CENTER"
+   ],
+   "note": "BC2021 RobotType",
+   "signals": {
+    "years": [
+     "2021"
+    ],
+    "n_years": 1,
+    "constants": [
+     "ENLIGHTENMENT_CENTER"
+    ]
+   }
+  },
+  {
+   "answer": "Factory",
+   "aliases": [
+    "FACTORY"
+   ],
+   "note": "BC2018 UnitType",
+   "signals": {
+    "years": [
+     "2018"
+    ],
+    "n_years": 1,
+    "constants": [
+     "FACTORY"
+    ]
+   }
+  },
+  {
+   "answer": "Fulfillment Center",
+   "aliases": [
+    "FULFILLMENT_CENTER"
+   ],
+   "note": "BC2020 RobotType",
+   "signals": {
+    "years": [
+     "2020"
+    ],
+    "n_years": 1,
+    "constants": [
+     "FULFILLMENT_CENTER"
+    ]
+   }
+  },
+  {
+   "answer": "Generator",
+   "aliases": [
+    "GENERATOR"
+   ],
+   "note": "BC2013 RobotType",
+   "signals": {
+    "years": [
+     "2013"
+    ],
+    "n_years": 1,
+    "constants": [
+     "GENERATOR"
+    ]
+   }
+  },
+  {
+   "answer": "Handwashstation",
+   "aliases": [
+    "HANDWASHSTATION"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "HANDWASHSTATION"
+    ]
+   }
+  },
+  {
+   "answer": "Headquarters",
+   "aliases": [
+    "HEADQUARTERS"
+   ],
+   "note": "BC2023 RobotType",
+   "signals": {
+    "years": [
+     "2023"
+    ],
+    "n_years": 1,
+    "constants": [
+     "HEADQUARTERS"
+    ]
+   }
+  },
+  {
+   "answer": "Helipad",
+   "aliases": [
+    "HELIPAD"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "HELIPAD"
+    ]
+   }
+  },
+  {
+   "answer": "HQ",
+   "aliases": [],
+   "note": "BC2013 RobotType; BC2014 RobotType; BC2015 RobotType; BC2020 RobotType",
+   "signals": {
+    "years": [
+     "2013",
+     "2014",
+     "2015",
+     "2020"
+    ],
+    "n_years": 4,
+    "constants": [
+     "HQ"
+    ]
+   }
+  },
+  {
+   "answer": "Laboratory",
+   "aliases": [
+    "LABORATORY"
+   ],
+   "note": "BC2022 RobotType",
+   "signals": {
+    "years": [
+     "2022"
+    ],
+    "n_years": 1,
+    "constants": [
+     "LABORATORY"
+    ]
+   }
+  },
+  {
+   "answer": "Medbay",
+   "aliases": [
+    "MEDBAY"
+   ],
+   "note": "BC2013 RobotType",
+   "signals": {
+    "years": [
+     "2013"
+    ],
+    "n_years": 1,
+    "constants": [
+     "MEDBAY"
+    ]
+   }
+  },
+  {
+   "answer": "Minerfactory",
+   "aliases": [
+    "MINERFACTORY"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "MINERFACTORY"
+    ]
+   }
+  },
+  {
+   "answer": "Money Tower",
+   "aliases": [
+    "MONEY_TOWER",
+    "LEVEL_ONE_MONEY_TOWER",
+    "LEVEL_TWO_MONEY_TOWER",
+    "LEVEL_THREE_MONEY_TOWER"
+   ],
+   "note": "BC2025 UnitType",
+   "signals": {
+    "years": [
+     "2025"
+    ],
+    "n_years": 1,
+    "constants": [
+     "LEVEL_ONE_MONEY_TOWER",
+     "LEVEL_TWO_MONEY_TOWER",
+     "LEVEL_THREE_MONEY_TOWER"
+    ]
+   }
+  },
+  {
+   "answer": "Net Gun",
+   "aliases": [
+    "NET_GUN"
+   ],
+   "note": "BC2020 RobotType",
+   "signals": {
+    "years": [
+     "2020"
+    ],
+    "n_years": 1,
+    "constants": [
+     "NET_GUN"
+    ]
+   }
+  },
+  {
+   "answer": "Noisetower",
+   "aliases": [
+    "NOISETOWER"
+   ],
+   "note": "BC2014 RobotType",
+   "signals": {
+    "years": [
+     "2014"
+    ],
+    "n_years": 1,
+    "constants": [
+     "NOISETOWER"
+    ]
+   }
+  },
+  {
+   "answer": "Paint Tower",
+   "aliases": [
+    "PAINT_TOWER",
+    "LEVEL_ONE_PAINT_TOWER",
+    "LEVEL_TWO_PAINT_TOWER",
+    "LEVEL_THREE_PAINT_TOWER"
+   ],
+   "note": "BC2025 UnitType",
+   "signals": {
+    "years": [
+     "2025"
+    ],
+    "n_years": 1,
+    "constants": [
+     "LEVEL_ONE_PAINT_TOWER",
+     "LEVEL_TWO_PAINT_TOWER",
+     "LEVEL_THREE_PAINT_TOWER"
+    ]
+   }
+  },
+  {
+   "answer": "Pastr",
+   "aliases": [
+    "PASTR"
+   ],
+   "note": "BC2014 RobotType",
+   "signals": {
+    "years": [
+     "2014"
+    ],
+    "n_years": 1,
+    "constants": [
+     "PASTR"
+    ]
+   }
+  },
+  {
+   "answer": "Refinery",
+   "aliases": [
+    "REFINERY"
+   ],
+   "note": "BC2020 RobotType",
+   "signals": {
+    "years": [
+     "2020"
+    ],
+    "n_years": 1,
+    "constants": [
+     "REFINERY"
+    ]
+   }
+  },
+  {
+   "answer": "Rocket",
+   "aliases": [
+    "ROCKET"
+   ],
+   "note": "BC2018 UnitType",
+   "signals": {
+    "years": [
+     "2018"
+    ],
+    "n_years": 1,
+    "constants": [
+     "ROCKET"
+    ]
+   }
+  },
+  {
+   "answer": "Shields",
+   "aliases": [
+    "SHIELDS"
+   ],
+   "note": "BC2013 RobotType",
+   "signals": {
+    "years": [
+     "2013"
+    ],
+    "n_years": 1,
+    "constants": [
+     "SHIELDS"
+    ]
+   }
+  },
+  {
+   "answer": "Supplier",
+   "aliases": [
+    "SUPPLIER"
+   ],
+   "note": "BC2013 RobotType",
+   "signals": {
+    "years": [
+     "2013"
+    ],
+    "n_years": 1,
+    "constants": [
+     "SUPPLIER"
+    ]
+   }
+  },
+  {
+   "answer": "Supplydepot",
+   "aliases": [
+    "SUPPLYDEPOT"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "SUPPLYDEPOT"
+    ]
+   }
+  },
+  {
+   "answer": "Tankfactory",
+   "aliases": [
+    "TANKFACTORY"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "TANKFACTORY"
+    ]
+   }
+  },
+  {
+   "answer": "Technologyinstitute",
+   "aliases": [
+    "TECHNOLOGYINSTITUTE"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "TECHNOLOGYINSTITUTE"
+    ]
+   }
+  },
+  {
+   "answer": "Teleporter",
+   "aliases": [
+    "TELEPORTER"
+   ],
+   "note": "BC2010 RobotType",
+   "signals": {
+    "years": [
+     "2010"
+    ],
+    "n_years": 1,
+    "constants": [
+     "TELEPORTER"
+    ]
+   }
+  },
+  {
+   "answer": "Tower",
+   "aliases": [
+    "TOWER"
+   ],
+   "note": "BC2012 RobotType; BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2012",
+     "2015"
+    ],
+    "n_years": 2,
+    "constants": [
+     "TOWER"
+    ]
+   }
+  },
+  {
+   "answer": "Trainingfield",
+   "aliases": [
+    "TRAININGFIELD"
+   ],
+   "note": "BC2015 RobotType",
+   "signals": {
+    "years": [
+     "2015"
+    ],
+    "n_years": 1,
+    "constants": [
+     "TRAININGFIELD"
+    ]
+   }
+  },
+  {
+   "answer": "Vaporator",
+   "aliases": [
+    "VAPORATOR"
+   ],
+   "note": "BC2020 RobotType",
+   "signals": {
+    "years": [
+     "2020"
+    ],
+    "n_years": 1,
+    "constants": [
+     "VAPORATOR"
+    ]
+   }
+  },
+  {
+   "answer": "Watchtower",
+   "aliases": [
+    "WATCHTOWER"
+   ],
+   "note": "BC2022 RobotType",
+   "signals": {
+    "years": [
+     "2022"
+    ],
+    "n_years": 1,
+    "constants": [
+     "WATCHTOWER"
+    ]
+   }
+  },
+  {
+   "answer": "Zombieden",
+   "aliases": [
+    "ZOMBIEDEN"
+   ],
+   "note": "BC2016 RobotType",
+   "signals": {
+    "years": [
+     "2016"
+    ],
+    "n_years": 1,
+    "constants": [
+     "ZOMBIEDEN"
+    ]
+   }
+  }
+ ]
+}

@@ -20,7 +20,14 @@ export interface Question {
   blurb?: string;
   date?: string; // YYYY-MM-DD pin
   answers: Answer[];
+  /** scraped extras (big rule-based lists): matched locally like answers, but not sent to the judge */
+  more?: Answer[];
   sources?: string[];
+}
+
+/** The question as the client plays it: listed answers first (judge indices stay valid), then the scraped extras. */
+export function playable(q: Question): Question {
+  return q.more?.length ? { ...q, answers: [...q.answers, ...q.more], more: undefined } : q;
 }
 
 export const TIERS: Tier[] = ['plankton', 'tooclever', 'schooler', 'rare', 'deepcut'];
@@ -210,6 +217,15 @@ function only(hits: { k: Key; d: number }[]): { k: Key; d: number } | null {
  * two different answers is left alone (the judge can sort it out).
  */
 export function matchAnswer(index: MatchIndex, input: string): MatchResult | null {
+  const r = matchInner(index, input);
+  if (r) return r;
+  // "TowerTracker.java", "voronoi_core.py": a source-file name for a listed class or module
+  const bare = input.trim().replace(SOURCE_EXT, '');
+  return bare !== input.trim() && bare ? matchInner(index, bare) : null;
+}
+const SOURCE_EXT = /\.(java|kt|scala|py|cpp|cc|cxx|c|h|hpp|hh|rs|ts|js|go|ml|cs)$/i;
+
+function matchInner(index: MatchIndex, input: string): MatchResult | null {
   const n = normalize(input);
   if (!n) return null;
   const hit = index.exact.get(n);

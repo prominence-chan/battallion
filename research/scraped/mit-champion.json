@@ -1,0 +1,212 @@
+{
+ "qid": "mit-champion",
+ "scraper": "scripts/scrape/mit_engine.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://battlecode.org/past.html"
+ ],
+ "answers": [
+  {
+   "answer": "Arbitrary Graph Restoration Fund",
+   "aliases": [],
+   "note": "2017 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2017"
+   }
+  },
+  {
+   "answer": "babyducks",
+   "aliases": [],
+   "note": "2021 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2021"
+   }
+  },
+  {
+   "answer": "CDG",
+   "aliases": [],
+   "note": "2005 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2005"
+   }
+  },
+  {
+   "answer": "fun gamers",
+   "aliases": [],
+   "note": "2012 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2012"
+   }
+  },
+  {
+   "answer": "future perfect",
+   "aliases": [],
+   "note": "2016 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2016"
+   }
+  },
+  {
+   "answer": "Gone Sharkin’",
+   "aliases": [
+    "Gone Sharkin'"
+   ],
+   "note": "2024 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2024"
+   }
+  },
+  {
+   "answer": "gtg ice skating lessons",
+   "aliases": [],
+   "note": "2009 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2009"
+   }
+  },
+  {
+   "answer": "Gunface",
+   "aliases": [],
+   "note": "2011 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2011"
+   }
+  },
+  {
+   "answer": "Hyperbola",
+   "aliases": [],
+   "note": "2003 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2003"
+   }
+  },
+  {
+   "answer": "In Memory of James Albrecht",
+   "aliases": [],
+   "note": "2008 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2008"
+   }
+  },
+  {
+   "answer": "Java Best Waifu",
+   "aliases": [],
+   "note": "2020 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2020"
+   }
+  },
+  {
+   "answer": "Just Woke Up",
+   "aliases": [],
+   "note": "2025 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2025"
+   }
+  },
+  {
+   "answer": "MalamalamaWikiwiki",
+   "aliases": [],
+   "note": "2001 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2001"
+   }
+  },
+  {
+   "answer": "Mortar Kombat",
+   "aliases": [],
+   "note": "2006 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2006"
+   }
+  },
+  {
+   "answer": "My Archon Died BellmanFording the Stream",
+   "aliases": [],
+   "note": "2010 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2010"
+   }
+  },
+  {
+   "answer": "My Other Programming Language is Scheme",
+   "aliases": [],
+   "note": "2007 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2007"
+   }
+  },
+  {
+   "answer": "Orbitary Graph",
+   "aliases": [],
+   "note": "2018 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2018"
+   }
+  },
+  {
+   "answer": "Producing Perfection",
+   "aliases": [],
+   "note": "2023 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2023"
+   }
+  },
+  {
+   "answer": "smite",
+   "aliases": [],
+   "note": "2019 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2019"
+   }
+  },
+  {
+   "answer": "Sons of Scion",
+   "aliases": [],
+   "note": "2002 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2002"
+   }
+  },
+  {
+   "answer": "subscribe to caterpillow",
+   "aliases": [],
+   "note": "2026 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2026"
+   }
+  },
+  {
+   "answer": "Teh Nubs",
+   "aliases": [],
+   "note": "2013 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2013"
+   }
+  },
+  {
+   "answer": "that one team",
+   "aliases": [],
+   "note": "2014 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2014"
+   }
+  },
+  {
+   "answer": "the other team",
+   "aliases": [],
+   "note": "2015 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2015"
+   }
+  },
+  {
+   "answer": "wololo",
+   "aliases": [],
+   "note": "2022 champion (battlecode.org/past.html)",
+   "signals": {
+    "year": "2022"
+   }
+  }
+ ]
+}

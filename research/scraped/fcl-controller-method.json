@@ -1,0 +1,1033 @@
+{
+ "qid": "fcl-controller-method",
+ "scraper": "scripts/scrape/fcl.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://pypi.org/project/fcode/ wheels 2.2.0..2.6.0: fcode/_types.py class Controller (public methods)"
+ ],
+ "answers": [
+  {
+   "answer": "build",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "build_barrier",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "build_conveyor",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "build_gunner",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "build_harvester",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "build_launcher",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "build_mine",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 5,
+    "first": "2.5.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "build_sentinel",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "build_spike",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 6,
+    "first": "2.4.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "build_splitter",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_act",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 12,
+    "first": "2.3.3",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_build",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_build_barrier",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_build_conveyor",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_build_gunner",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_build_harvester",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_build_launcher",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_build_mine",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 5,
+    "first": "2.5.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_build_sentinel",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_build_spike",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 6,
+    "first": "2.4.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_build_splitter",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_convert_ammo",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 12,
+    "first": "2.3.3",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_destroy",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_fire",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_fire_from",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_heal",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_launch",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_move",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_rotate",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "can_spawn",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "convert_ammo",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 12,
+    "first": "2.3.3",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "destroy",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "draw_indicator_dot",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "draw_indicator_line",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "fire",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_action_cooldown",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_ammo_amount",
+   "aliases": [],
+   "note": "FCL Controller (removed after fcode 2.2.0)",
+   "signals": {
+    "releases": 1,
+    "first": "2.2.0",
+    "last": "2.2.0",
+    "in_latest": false
+   }
+  },
+  {
+   "answer": "get_ammo_type",
+   "aliases": [],
+   "note": "FCL Controller (removed after fcode 2.2.0)",
+   "signals": {
+    "releases": 1,
+    "first": "2.2.0",
+    "last": "2.2.0",
+    "in_latest": false
+   }
+  },
+  {
+   "answer": "get_attackable_tiles",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_attackable_tiles_from",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_barrier_cost",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_builder_bot_cost",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_conveyor_cost",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_cpu_time_elapsed",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_current_round",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_direction",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_entity_type",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_global_ammo",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 12,
+    "first": "2.3.3",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_global_resources",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_global_voltium",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 6,
+    "first": "2.4.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_gunner_cost",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_gunner_target",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_harvester_cost",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_hp",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_id",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_launcher_cost",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_map_height",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_map_width",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_max_hp",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_mine_cost",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 5,
+    "first": "2.5.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_move_cooldown",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_nearby_buildings",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_nearby_entities",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_nearby_tiles",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_nearby_units",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_pit",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 5,
+    "first": "2.5.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_position",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_scale_percent",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_sentinel_cost",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_spike_cost",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 6,
+    "first": "2.4.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_splitter_cost",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_stored_resource",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_stored_resource_id",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_team",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_tile_builder_bot_id",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_tile_building_id",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_tile_env",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_unit_count",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "get_vision_radius_sq",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "heal",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "is_in_vision",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "is_tile_empty",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "is_tile_passable",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "launch",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "move",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "pit_crossable",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 5,
+    "first": "2.5.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "pit_separates",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 5,
+    "first": "2.5.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "read_store",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "resign",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "rotate",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "self_destruct",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "spawn_builder",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  },
+  {
+   "answer": "write_store",
+   "aliases": [],
+   "note": "FCL Controller",
+   "signals": {
+    "releases": 13,
+    "first": "2.2.0",
+    "last": "2.6.0",
+    "in_latest": true
+   }
+  }
+ ]
+}

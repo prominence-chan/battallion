@@ -1,0 +1,472 @@
+{
+ "qid": "bytefight-map",
+ "scraper": "scripts/scrape/bytefight.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://github.com/ByteFight-GT/Engine2026_Open@6f154ff75c95a9abcd45741899a560fd5e269a91 engine/config/maps.json (2026 Paint)",
+  "https://github.com/ByteFight-GT/app2@d3d5a71da7fa8f365c79df8585f1b7b33a00dcfa public/maps.json (2026 Paint)",
+  "https://github.com/AdityaaMK/bytefight-gt@42c13b7fc06978292b6dabc538f15d1c93b02f30 release/maps.json (2025 Snake)",
+  "https://github.com/samWebster12/ByteFight2025@834cd9f098410ecff51d7869af83edeb317ec9cb maps.json (2025 Snake)",
+  "https://github.com/TheConverseEngineer/AlphaSnake@c54a06b0992c7bc50146e818c4264f566bd18684 maps.json (2025 Snake)",
+  "https://github.com/Ashwagandhae/bytefight-26@629eb344eac6c1e8ea309176986eedf8e6067baa maps.json (2026 Paint)",
+  "https://github.com/Ashwagandhae/bytefight-26@629eb344eac6c1e8ea309176986eedf8e6067baa client_terminal/config/maps.json (2026 Paint)",
+  "https://github.com/Broyojo/bytefight@a863de900a6cceb644bd7c4b3c14f68fa9ed4033 engine/config/maps.json (2026 Paint)",
+  "https://github.com/slug22/ByteFight_2026@9edcdc23a619a235bb2dadafc6f120fd51845ae9 config/maps.json (2026 Paint)"
+ ],
+ "answers": [
+  {
+   "answer": "arena",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "attrition",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "big_spiral",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "boxes",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "butterfly",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map (official repo)",
+   "signals": {
+    "repos": 1,
+    "official": true,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "cage",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake/2026 Paint map (official repo)",
+   "signals": {
+    "repos": 4,
+    "official": true,
+    "games": [
+     "2025 Snake",
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "catzilla",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map (official repo)",
+   "signals": {
+    "repos": 1,
+    "official": true,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "combustible_lemons",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "compasss",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "countdown",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "crossing",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "diamonds",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "disjoint",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "empty",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake/2026 Paint map (official repo)",
+   "signals": {
+    "repos": 4,
+    "official": true,
+    "games": [
+     "2025 Snake",
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "empty_large",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "funnel",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "ghost",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map (official repo)",
+   "signals": {
+    "repos": 1,
+    "official": true,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "great_divide",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake/2026 Paint map (official repo)",
+   "signals": {
+    "repos": 4,
+    "official": true,
+    "games": [
+     "2025 Snake",
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "ladder",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "lol",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "matrix",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "maze",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "pickaxe",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map (official repo)",
+   "signals": {
+    "repos": 1,
+    "official": true,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "pillars",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake/2026 Paint map (official repo)",
+   "signals": {
+    "repos": 4,
+    "official": true,
+    "games": [
+     "2025 Snake",
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "pumpkin",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map (official repo)",
+   "signals": {
+    "repos": 1,
+    "official": true,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "recurve",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "shuriken",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map (official repo)",
+   "signals": {
+    "repos": 1,
+    "official": true,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "snakes",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "spiral",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "squid",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map (official repo)",
+   "signals": {
+    "repos": 1,
+    "official": true,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "ssspiral",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "ssspline",
+   "aliases": [],
+   "note": "ByteFight 2025 Snake map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2025 Snake"
+    ]
+   }
+  },
+  {
+   "answer": "test_map",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "the_complex",
+   "aliases": [
+    "the complex"
+   ],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "the_future",
+   "aliases": [
+    "the future"
+   ],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "the_temple",
+   "aliases": [
+    "the temple"
+   ],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 3,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  },
+  {
+   "answer": "tornado",
+   "aliases": [],
+   "note": "ByteFight 2026 Paint map",
+   "signals": {
+    "repos": 2,
+    "official": false,
+    "games": [
+     "2026 Paint"
+    ]
+   }
+  }
+ ]
+}

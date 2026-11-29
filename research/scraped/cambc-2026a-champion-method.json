@@ -1,0 +1,474 @@
+{
+ "qid": "cambc-2026a-champion-method",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://pypi.org/project/cambc/5.0.1/ cambc-5.0.1-py3-none-manylinux_2_28_x86_64.whl sha256:ea561dc377d239d9 (scripts/cambc embedded xz tarball: sdk/python/cambc/__init__.py)"
+ ],
+ "answers": [
+  {
+   "answer": "abilities",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "attack",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "attack_range",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "attack_tiles",
+   "aliases": [],
+   "note": "inherited from Unit",
+   "signals": {
+    "defined_on": "Unit"
+   }
+  },
+  {
+   "answer": "attack_tiles_into",
+   "aliases": [],
+   "note": "inherited from Unit",
+   "signals": {
+    "defined_on": "Unit"
+   }
+  },
+  {
+   "answer": "base_stats",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "buffs",
+   "aliases": [],
+   "note": "inherited from Unit",
+   "signals": {
+    "defined_on": "Unit"
+   }
+  },
+  {
+   "answer": "buy",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "can_attack",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "can_buy",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "can_cast",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "can_move",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "can_sell",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "cancel_recall",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "cancel_submit_gems",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "champion_name",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "consumables",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "design",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "end_turn",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "focus",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "gem_count",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "gold_count",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "has_completed_turn",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "health",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "is_alive",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "is_ally",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "is_enemy",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "is_recalling",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "is_submitting_gems",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "is_teleporting",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "is_visible",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "item_count",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "max_health",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "move",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "move_absolute",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "move_towards",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "passive",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "place_ward",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "position",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "prev_priority",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "priority",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "recall",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "remaining_channel_time",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "restrictions",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "sell",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "set_priority",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "state",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "strength",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "submit_gems",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "team",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "visible_tiles",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "visible_tiles_from",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "visible_tiles_from_into",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "visible_tiles_into",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "ward_cooldown",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "ward_placement_tiles",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "ward_placement_tiles_into",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  },
+  {
+   "answer": "ward_positions",
+   "aliases": [],
+   "note": "Champion",
+   "signals": {
+    "defined_on": "Champion"
+   }
+  }
+ ]
+}

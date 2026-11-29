@@ -1,0 +1,131 @@
+{
+ "qid": "cambc-2026a-map-things",
+ "scraper": "scripts/scrape/cambc.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://pypi.org/project/cambc/5.0.1/ cambc-5.0.1-py3-none-manylinux_2_28_x86_64.whl sha256:ea561dc377d239d9 (scripts/cambc embedded xz tarball: sdk/python/cambc/__init__.py)",
+  "https://pypi.org/project/cambc/5.0.1/ cambc-5.0.1-py3-none-manylinux_2_28_x86_64.whl sha256:ea561dc377d239d9 (scripts/cambc embedded xz tarball: sdk/python/cambc/game_map.py)"
+ ],
+ "answers": [
+  {
+   "answer": "Altar Lock",
+   "aliases": [
+    "ALTAR_LOCK"
+   ],
+   "note": "ConsumableType.ALTAR_LOCK",
+   "signals": {
+    "kind": "consumable"
+   }
+  },
+  {
+   "answer": "altars",
+   "aliases": [],
+   "note": "cambc.game_map.altars() map-feature bitboard",
+   "signals": {
+    "kind": "map feature"
+   }
+  },
+  {
+   "answer": "bushes",
+   "aliases": [],
+   "note": "cambc.game_map.bushes() map-feature bitboard",
+   "signals": {
+    "kind": "map feature"
+   }
+  },
+  {
+   "answer": "Elk",
+   "aliases": [
+    "ELK"
+   ],
+   "note": "CampType.ELK",
+   "signals": {
+    "kind": "camp"
+   }
+  },
+  {
+   "answer": "Gem Cluster",
+   "aliases": [
+    "GEM_CLUSTER"
+   ],
+   "note": "CampType.GEM_CLUSTER",
+   "signals": {
+    "kind": "camp"
+   }
+  },
+  {
+   "answer": "Gold Cluster",
+   "aliases": [
+    "GOLD_CLUSTER"
+   ],
+   "note": "CampType.GOLD_CLUSTER",
+   "signals": {
+    "kind": "camp"
+   }
+  },
+  {
+   "answer": "Golem",
+   "aliases": [
+    "GOLEM"
+   ],
+   "note": "CampType.GOLEM",
+   "signals": {
+    "kind": "camp"
+   }
+  },
+  {
+   "answer": "holes",
+   "aliases": [],
+   "note": "cambc.game_map.holes() map-feature bitboard",
+   "signals": {
+    "kind": "map feature"
+   }
+  },
+  {
+   "answer": "Monolith",
+   "aliases": [
+    "MONOLITH"
+   ],
+   "note": "CampType.MONOLITH",
+   "signals": {
+    "kind": "camp"
+   }
+  },
+  {
+   "answer": "spawn_region",
+   "aliases": [],
+   "note": "cambc.game_map.spawn_region() map-feature bitboard",
+   "signals": {
+    "kind": "map feature"
+   }
+  },
+  {
+   "answer": "Tp Crystal",
+   "aliases": [
+    "TP_CRYSTAL"
+   ],
+   "note": "ConsumableType.TP_CRYSTAL",
+   "signals": {
+    "kind": "consumable"
+   }
+  },
+  {
+   "answer": "walls",
+   "aliases": [],
+   "note": "cambc.game_map.walls() map-feature bitboard",
+   "signals": {
+    "kind": "map feature"
+   }
+  },
+  {
+   "answer": "Wolf",
+   "aliases": [
+    "WOLF"
+   ],
+   "note": "CampType.WOLF",
+   "signals": {
+    "kind": "camp"
+   }
+  }
+ ]
+}

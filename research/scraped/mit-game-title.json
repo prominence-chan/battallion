@@ -1,0 +1,82 @@
+{
+ "qid": "mit-game-title",
+ "scraper": "scripts/scrape/mit_engine.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://battlecode.org/past.html"
+ ],
+ "answers": [
+  {
+   "answer": "Breadwars",
+   "aliases": [],
+   "note": "Battlecode 2024 (battlecode.org/past.html)",
+   "signals": {
+    "year": "2024"
+   }
+  },
+  {
+   "answer": "Campaign",
+   "aliases": [],
+   "note": "Battlecode 2021 (battlecode.org/past.html)",
+   "signals": {
+    "year": "2021"
+   }
+  },
+  {
+   "answer": "Chromatic Conflict",
+   "aliases": [],
+   "note": "Battlecode 2025 (battlecode.org/past.html)",
+   "signals": {
+    "year": "2025"
+   }
+  },
+  {
+   "answer": "Crusade",
+   "aliases": [],
+   "note": "Battlecode 2019 (battlecode.org/past.html)",
+   "signals": {
+    "year": "2019"
+   }
+  },
+  {
+   "answer": "Escape to Mars",
+   "aliases": [],
+   "note": "Battlecode 2018 (battlecode.org/past.html)",
+   "signals": {
+    "year": "2018"
+   }
+  },
+  {
+   "answer": "Mutation",
+   "aliases": [],
+   "note": "Battlecode 2022 (battlecode.org/past.html)",
+   "signals": {
+    "year": "2022"
+   }
+  },
+  {
+   "answer": "Soup",
+   "aliases": [],
+   "note": "Battlecode 2020 (battlecode.org/past.html)",
+   "signals": {
+    "year": "2020"
+   }
+  },
+  {
+   "answer": "Tempest",
+   "aliases": [],
+   "note": "Battlecode 2023 (battlecode.org/past.html)",
+   "signals": {
+    "year": "2023"
+   }
+  },
+  {
+   "answer": "Uneasy Alliances",
+   "aliases": [],
+   "note": "Battlecode 2026 (battlecode.org/past.html)",
+   "signals": {
+    "year": "2026"
+   }
+  }
+ ]
+}

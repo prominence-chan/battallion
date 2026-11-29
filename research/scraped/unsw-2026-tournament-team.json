@@ -1,0 +1,311 @@
+{
+ "qid": "unsw-2026-tournament-team",
+ "scraper": "scripts/scrape/unsw.py",
+ "generated": "2026-11-29",
+ "sources": [
+  "https://game.battlecode.au/tournaments/sprint/__data.json",
+  "https://game.battlecode.au/tournaments/qualifier/__data.json",
+  "https://game.battlecode.au/tournaments/final/__data.json"
+ ],
+ "answers": [
+  {
+   "answer": "aAah",
+   "aliases": [],
+   "note": "UNSW 2026 qualifier:R16, qualifier:QF, qualifier:SF, qualifier:F, final:Quarter-final, final:Semi-final, final:Final",
+   "signals": {
+    "stages": [
+     "qualifier:R16",
+     "qualifier:QF",
+     "qualifier:SF",
+     "qualifier:F",
+     "final:Quarter-final",
+     "final:Semi-final",
+     "final:Final"
+    ]
+   }
+  },
+  {
+   "answer": "bread first search",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16, qualifier:R16",
+   "signals": {
+    "stages": [
+     "sprint:R16",
+     "qualifier:R16"
+    ]
+   }
+  },
+  {
+   "answer": "Cache me outside",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16",
+   "signals": {
+    "stages": [
+     "sprint:R16"
+    ]
+   }
+  },
+  {
+   "answer": "calc",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16, sprint:QF",
+   "signals": {
+    "stages": [
+     "sprint:R16",
+     "sprint:QF"
+    ]
+   }
+  },
+  {
+   "answer": "chad gdp",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16, sprint:QF, sprint:SF, qualifier:R16, qualifier:QF, qualifier:SF, final:Quarter-final, final:Semi-final, final:Final",
+   "signals": {
+    "stages": [
+     "sprint:R16",
+     "sprint:QF",
+     "sprint:SF",
+     "qualifier:R16",
+     "qualifier:QF",
+     "qualifier:SF",
+     "final:Quarter-final",
+     "final:Semi-final",
+     "final:Final"
+    ]
+   }
+  },
+  {
+   "answer": "Cutlery",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16, sprint:QF, sprint:SF, sprint:F, qualifier:R16, qualifier:QF, qualifier:SF, final:Quarter-final, final:Semi-final, final:3rd place match",
+   "signals": {
+    "stages": [
+     "sprint:R16",
+     "sprint:QF",
+     "sprint:SF",
+     "sprint:F",
+     "qualifier:R16",
+     "qualifier:QF",
+     "qualifier:SF",
+     "final:Quarter-final",
+     "final:Semi-final",
+     "final:3rd place match"
+    ]
+   }
+  },
+  {
+   "answer": "ddabap",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16",
+   "signals": {
+    "stages": [
+     "sprint:R16"
+    ]
+   }
+  },
+  {
+   "answer": "forgot to mention",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16, sprint:QF, qualifier:R16, qualifier:QF, final:Quarter-final, final:Places 5 to 8, semi-final, final:5th place match",
+   "signals": {
+    "stages": [
+     "sprint:R16",
+     "sprint:QF",
+     "qualifier:R16",
+     "qualifier:QF",
+     "final:Quarter-final",
+     "final:Places 5 to 8, semi-final",
+     "final:5th place match"
+    ]
+   }
+  },
+  {
+   "answer": "Goated",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16",
+   "signals": {
+    "stages": [
+     "sprint:R16"
+    ]
+   }
+  },
+  {
+   "answer": "Kaizen",
+   "aliases": [],
+   "note": "UNSW 2026 qualifier:R16",
+   "signals": {
+    "stages": [
+     "qualifier:R16"
+    ]
+   }
+  },
+  {
+   "answer": "larp stock zi balls",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16, sprint:QF, qualifier:R16, qualifier:QF, qualifier:SF, qualifier:F, final:Quarter-final, final:Semi-final, final:3rd place match",
+   "signals": {
+    "stages": [
+     "sprint:R16",
+     "sprint:QF",
+     "qualifier:R16",
+     "qualifier:QF",
+     "qualifier:SF",
+     "qualifier:F",
+     "final:Quarter-final",
+     "final:Semi-final",
+     "final:3rd place match"
+    ]
+   }
+  },
+  {
+   "answer": "larpmaxxing",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16, sprint:QF, sprint:SF",
+   "signals": {
+    "stages": [
+     "sprint:R16",
+     "sprint:QF",
+     "sprint:SF"
+    ]
+   }
+  },
+  {
+   "answer": "PPP",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16, sprint:QF, sprint:SF, sprint:F",
+   "signals": {
+    "stages": [
+     "sprint:R16",
+     "sprint:QF",
+     "sprint:SF",
+     "sprint:F"
+    ]
+   }
+  },
+  {
+   "answer": "Sabotage-d",
+   "aliases": [],
+   "note": "UNSW 2026 qualifier:R16",
+   "signals": {
+    "stages": [
+     "qualifier:R16"
+    ]
+   }
+  },
+  {
+   "answer": "Settlers of Battlecode",
+   "aliases": [],
+   "note": "UNSW 2026 qualifier:R16",
+   "signals": {
+    "stages": [
+     "qualifier:R16"
+    ]
+   }
+  },
+  {
+   "answer": "Sponge(Albert and Bob)",
+   "aliases": [],
+   "note": "UNSW 2026 qualifier:R16, qualifier:QF, final:Opening round, final:Quarter-final, final:Places 5 to 8, semi-final",
+   "signals": {
+    "stages": [
+     "qualifier:R16",
+     "qualifier:QF",
+     "final:Opening round",
+     "final:Quarter-final",
+     "final:Places 5 to 8, semi-final"
+    ]
+   }
+  },
+  {
+   "answer": "SSS",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16, qualifier:R16, final:Opening round",
+   "signals": {
+    "stages": [
+     "sprint:R16",
+     "qualifier:R16",
+     "final:Opening round"
+    ]
+   }
+  },
+  {
+   "answer": "Stockfish",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16",
+   "signals": {
+    "stages": [
+     "sprint:R16"
+    ]
+   }
+  },
+  {
+   "answer": "Team SKKU",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16",
+   "signals": {
+    "stages": [
+     "sprint:R16"
+    ]
+   }
+  },
+  {
+   "answer": "test4",
+   "aliases": [],
+   "note": "UNSW 2026 qualifier:R16, qualifier:QF, final:Opening round, final:Quarter-final, final:Places 5 to 8, semi-final",
+   "signals": {
+    "stages": [
+     "qualifier:R16",
+     "qualifier:QF",
+     "final:Opening round",
+     "final:Quarter-final",
+     "final:Places 5 to 8, semi-final"
+    ]
+   }
+  },
+  {
+   "answer": "TTT is All You Need",
+   "aliases": [],
+   "note": "UNSW 2026 qualifier:R16, final:Opening round",
+   "signals": {
+    "stages": [
+     "qualifier:R16",
+     "final:Opening round"
+    ]
+   }
+  },
+  {
+   "answer": "UnderTheC",
+   "aliases": [],
+   "note": "UNSW 2026 sprint:R16",
+   "signals": {
+    "stages": [
+     "sprint:R16"
+    ]
+   }
+  },
+  {
+   "answer": "WeHaveQuizzes",
+   "aliases": [],
+   "note": "UNSW 2026 qualifier:R16, qualifier:QF, final:Quarter-final, final:Places 5 to 8, semi-final, final:5th place match",
+   "signals": {
+    "stages": [
+     "qualifier:R16",
+     "qualifier:QF",
+     "final:Quarter-final",
+     "final:Places 5 to 8, semi-final",
+     "final:5th place match"
+    ]
+   }
+  },
+  {
+   "answer": "y",
+   "aliases": [],
+   "note": "UNSW 2026 qualifier:R16",
+   "signals": {
+    "stages": [
+     "qualifier:R16"
+    ]
+   }
+  }
+ ]
+}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   normalize, buildIndex, matchAnswer, questionsForDay, dayNumberFor, nyDate, dateForDay,
-  shareText, bandFor, GRADE_INFO, MAX_SCORE, type Question,
+  shareText, bandFor, GRADE_INFO, MAX_SCORE, playable, type Question,
 } from '../src/lib/core.ts';
 
 const q: Question = {
@@ -80,6 +80,25 @@ test('smarter autocorrect', () => {
   assert.equal(mm('manager'), null);
   assert.equal(mm('bugnav algorithm'), 'Bug Nav');
   assert.equal(mm('dijkstra'), null);
+});
+
+test('scraped extras play after the listed answers; source-file names match their module', () => {
+  const q3 = playable({
+    id: 't3', prompt: 'p',
+    answers: [{ answer: 'RobotPlayer', aliases: ['robotplayer.java'], tier: 'plankton' }, { answer: 'voronoi_core', tier: 'deepcut', gem: true }],
+    more: [{ answer: 'TowerTracker', tier: 'deepcut' }, { answer: 'AntColony', tier: 'deepcut' }],
+  });
+  assert.equal(q3.answers.length, 4);
+  assert.equal(q3.answers[0].answer, 'RobotPlayer'); // judge indices (listed answers) unchanged
+  const ix = buildIndex(q3);
+  const mm = (s: string) => { const r = matchAnswer(ix, s); return r ? q3.answers[r.idx].answer : null; };
+  assert.equal(mm('TowerTracker'), 'TowerTracker');
+  assert.equal(mm('tower tracker'), 'TowerTracker');
+  assert.equal(mm('TowerTracker.java'), 'TowerTracker');
+  assert.equal(mm('ant_colony.py'), 'AntColony');
+  assert.equal(mm('voronoi_core.py'), 'voronoi_core');
+  assert.equal(mm('robotplayer.java'), 'RobotPlayer');
+  assert.equal(mm('nothing.java'), null);
 });
 
 test('day numbers use New York date', () => {
