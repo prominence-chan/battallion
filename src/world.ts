@@ -229,7 +229,7 @@ export class World {
         row = el(
           'div',
           `row${lm}`,
-          `<span class="r-rank">#${rank}</span><span class="r-name"><span class="r-team">${landmark ? escHtml(landmark.name) : ''}</span><span class="r-tag">${landmark ? escHtml(landmark.tag) : ''}</span></span><span class="r-rt">${Math.round(rating)}</span>${landmark ? `<span class="r-note" aria-hidden="true">${escHtml(landmark.caption)}</span>` : ''}`,
+          `<span class="r-rank">#${rank}</span><span class="r-name"><span class="r-team">${landmark ? escHtml(landmark.name) : ''}</span><span class="r-tag">${landmark ? escHtml(landmark.tag) : ''}</span>${landmark?.members?.length ? `<span class="r-mem">${escHtml(landmark.members.join(', '))}</span>` : ''}</span><span class="r-rt">${Math.round(rating)}</span>${landmark ? `<span class="r-note" aria-hidden="true">${escHtml(landmark.caption)}</span>` : ''}`,
         );
       }
       if (landmark) row.title = landmark.caption;
