@@ -448,7 +448,8 @@ function renderAsk() {
   const before = totalScore(s);
   world.setMode('play');
   world.setAnswer('');
-  world.setLines(before);
+  // the ladder stays neutral while you think; the tier lines open when you answer
+  world.setLines(null);
   const size = q.prompt.length > 110 ? ' xlong' : q.prompt.length > 64 ? ' long' : '';
   app.innerHTML = `<main class="screen play ask">
     ${hud(s, i, before)}
@@ -630,9 +631,9 @@ function launch(from: DOMRect | undefined, text: string): boolean {
   world.root.classList.add('ans-hidden');
   const a = f.animate(
     [
-      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-      { transform: `translate(${dx * 0.4}px, ${dy * 0.55 - 30}px) scale(0.95)`, opacity: 1, offset: 0.5 },
-      { transform: `translate(${dx}px, ${dy}px) scale(0.82)`, opacity: 1 },
+      { transform: 'translate(0, 0) scale(1)' },
+      { transform: `translate(${dx * 0.35}px, ${dy * 0.6}px) scale(0.92)`, offset: 0.55 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.8)`, backgroundColor: 'rgba(28, 41, 66, 0)', borderColor: 'rgba(141, 180, 255, 0)' },
     ],
     { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' },
   );
@@ -657,8 +658,8 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
   const why =
     g.grade === 'miss'
       ? typed
-        ? ''
-        : 'Time ran out.'
+        ? `Last guess: <s>${esc(typed)}</s>`
+        : 'No answer in time.'
       : g.extra
         ? 'New answer, accepted by the judge.'
         : a && g.fuzzy
@@ -667,13 +668,13 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
   const places = rankFor(before) - rankFor(after);
   const miss = g.grade === 'miss';
   world.setMode('play');
-  if (!animate) world.setLines(before);
+  world.setLines(before);
   app.innerHTML = `<main class="screen play reveal g-${g.grade}">
     ${hud(s, i, animate ? before : after, animate ? i : -1)}
     <section class="readout" aria-live="polite">
-      ${miss ? `<p class="ro-ans miss">${typed ? `<s>${esc(typed)}</s>` : 'No answer'}</p>` : `<p class="ro-ans">“${esc(shown)}”</p>`}
+      ${miss ? '<p class="ro-ans miss">Time’s up</p>' : `<p class="ro-ans">“${esc(shown)}”</p>`}
       <p class="ro-tier">${tierName(g.grade)}<span class="ro-pts">+${g.points}</span>${places > 0 ? `<span class="ro-up">${places} place${places === 1 ? '' : 's'} up</span>` : miss ? '<span class="ro-up">rank held</span>' : ''}</p>
-      ${why ? `<p class="ro-why">${esc(why)}</p>` : ''}
+      ${why ? `<p class="ro-why">${miss ? why : esc(why)}</p>` : ''}
       <p class="sr-only">${esc(info.name)}. ${g.points ? `Plus ${g.points} points.` : 'No points.'} Rank ${rankFor(after)}.</p>
     </section>
     <div class="fill"></div>
@@ -746,7 +747,7 @@ function fullList(q: Question, g: Guess): string {
       add +
       inTier
         .filter((x) => !reasoned.includes(x))
-        .map(({ a, idx }) => `<li class="${idx === hitIdx ? 'you' : ''}${a.answer.length > 24 ? ' long' : ''}"${a.note ? ` title="${esc(a.note)}"` : ''}>${esc(a.answer)}</li>`)
+        .map(({ a, idx }) => `<li class="${idx === hitIdx ? 'you' : ''}"${a.note ? ` title="${esc(a.note)}"` : ''}>${esc(a.answer)}</li>`)
         .join('');
     const why = reasoned
       .map(({ a, idx }) => `<p class="why"><b class="${idx === hitIdx ? 'you' : ''}">${esc(a.answer)}</b> ${esc(a.gem_reason || a.note || '')}</p>`)
@@ -848,9 +849,9 @@ function renderResults() {
       <p class="eyebrow"><span>${esc(when)}</span><span>Complete</span></p>
       <div class="big-row">
         <p class="big-score" aria-label="${score} of ${MAX_SCORE} points"><span class="num">${score}</span><span class="of">/ ${MAX_SCORE}</span></p>
-        <p class="big-rank${rank === 1 ? ' top' : ''}"><span class="num">#${rank}</span><span class="of">final rank</span></p>
+        <p class="big-rank${rank === 1 ? ' top' : ''}"><span class="num">#${rank}</span><span class="of">${rank === 1 ? 'Top of the ladder' : `↑ ${rankFor(0) - rank} places`}</span></p>
       </div>
-      <p class="sub">#${rankFor(0)} → #${rank} · ${rankFor(0) - rank} places climbed · rating ${ratingFor(score)}</p>
+      <p class="sub">Final rank on the simulated ladder · rating ${ratingFor(score)} · started at #${rankFor(0)}</p>
       <div class="band"><p><b>${esc(band.title)}</b> <span class="range">${bandRange(band)} pts</span></p><p class="band-line">${esc(band.line)}</p></div>
       <div class="share-row">
         <button class="btn primary share">Copy result</button>

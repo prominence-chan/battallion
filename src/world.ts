@@ -20,7 +20,7 @@ export const rankFor = (score: number) =>
 
 const GAP = 6; // min points between sampled rival rows
 const FLOOR = -110; // rivals continue below a fresh start
-const SWAP_MS = 220;
+const SWAP_MS = 240;
 const LINE_MS = 420;
 
 const ADJ = [
@@ -56,8 +56,8 @@ interface Seat {
   rank: number;
   el: HTMLElement;
   rankEl: HTMLElement;
+  /** visually below you (its overtake has played) */
   passed: boolean;
-  swapAt: number | null;
   /** rank label already bumped (+1) for this overtake */
   bumped: boolean;
   near: boolean;
@@ -115,7 +115,11 @@ export class World {
   private anchor = 0; // screen y of your row
   private anchorTarget = 0;
   private cam = 0; // px
-  private passed = 0;
+  private passed = 0; // rows visually below you
+  private logical = 0; // rows your score has actually passed
+  /** overtakes waiting to play, one at a time, so each one reads */
+  private queue: number[] = [];
+  private cur: { j: number; t0: number; dur: number } | null = null;
   private score = 0;
   private mode: WorldMode = 'home';
   private raf = 0;
@@ -168,7 +172,7 @@ export class World {
         `<span class="r-rank">#${rank}</span><span class="r-name">${handleFor(rank)}</span><span class="r-rt">${Math.floor(1200 + 2 * s)}</span>`,
       );
       frag.appendChild(row);
-      return { s, rank, el: row, rankEl: row.firstElementChild as HTMLElement, passed: false, swapAt: null, bumped: false, near: false };
+      return { s, rank, el: row, rankEl: row.firstElementChild as HTMLElement, passed: false, bumped: false, near: false };
     });
     this.rowsEl.appendChild(frag);
     this.rowsEl.appendChild(el('div', 'summit', '<span>Top of the ladder</span>'));
@@ -245,10 +249,11 @@ export class World {
     this.climbing = null;
     this.landPending = null;
     this.score = score;
-    this.passed = this.countPassed(score);
+    this.passed = this.logical = this.countPassed(score);
+    this.queue = [];
+    this.cur = null;
     this.seats.forEach((st, j) => {
       st.passed = j < this.passed;
-      st.swapAt = null;
       st.bumped = st.passed;
       st.rankEl.textContent = `#${st.passed ? st.rank + 1 : st.rank}`;
       st.el.classList.remove('passing');
@@ -428,10 +433,20 @@ export class World {
     if (active) this.raf = requestAnimationFrame((t) => this.loop(t));
   }
 
+  private swapProgress(now: number): number {
+    return this.cur ? easeInOut(clamp((now - this.cur.t0) / this.cur.dur, 0, 1)) : 0;
+  }
+
   private youY(now: number): number {
-    let y = this.passed;
-    for (const st of this.seats) if (st.swapAt !== null) y -= 1 - easeInOut(clamp((now - st.swapAt) / SWAP_MS, 0, 1));
-    return y;
+    return this.passed + this.swapProgress(now);
+  }
+
+  private startSwap(now: number) {
+    const j = this.queue.shift()!;
+    // a backlog plays faster so the row never falls far behind the score
+    const dur = clamp(SWAP_MS / (1 + 0.9 * this.queue.length), 45, SWAP_MS);
+    this.cur = { j, t0: now, dur };
+    this.seats[j].el.classList.add('passing');
   }
 
   /** One frame. Returns true while anything is still moving. */
@@ -448,13 +463,9 @@ export class World {
       if (c.to > c.from) {
         this.score = c.from + (c.to - c.from) * climbEase(k);
         if (k >= 1) this.score = c.to;
-        while (this.passed < this.seats.length && this.seats[this.passed].s <= this.score + 1e-9) {
-          const st = this.seats[this.passed];
-          st.passed = true;
-          st.swapAt = now;
-          st.bumped = false;
-          st.el.classList.add('passing');
-          this.passed++;
+        while (this.logical < this.seats.length && this.seats[this.logical].s <= this.score + 1e-9) {
+          this.seats[this.logical].bumped = false;
+          this.queue.push(this.logical++);
         }
       }
       if (k >= 1) {
@@ -463,19 +474,33 @@ export class World {
       }
     }
 
-    // what your row and the HUD show: a row still sliding down past you keeps its
-    // place (and its rating stays above yours) until it has actually crossed you
+    // overtakes: one row at a time slides down past you
+    if (!this.cur && this.queue.length) this.startSwap(now);
+    while (this.cur) {
+      const st = this.seats[this.cur.j];
+      const p = (now - this.cur.t0) / this.cur.dur;
+      this.dirty.add(st);
+      if (p >= 0.5 && !st.bumped) {
+        st.bumped = true;
+        st.rankEl.textContent = `#${st.rank + 1}`;
+      }
+      if (p < 1) break;
+      st.passed = true;
+      st.el.classList.remove('passing');
+      this.passed++;
+      this.cur = null;
+      if (this.queue.length) this.startSwap(now);
+    }
+    if (this.cur || this.queue.length) active = true;
+
+    // what your row and the HUD show: a row still above you keeps its place
+    // (and its rating stays above yours) until it has actually crossed you
     const opts = c?.opts ?? this.landPending;
     if (opts) {
       let shown = this.score;
-      for (const st of this.seats) {
-        if (st.swapAt === null) continue;
-        if (now - st.swapAt < SWAP_MS / 2) shown = Math.min(shown, st.s - 0.01);
-        else if (!st.bumped) {
-          st.bumped = true;
-          st.rankEl.textContent = `#${st.rank + 1}`;
-        }
-      }
+      const pc = this.cur ? (now - this.cur.t0) / this.cur.dur : 1;
+      if (this.cur && pc < 0.5) shown = Math.min(shown, this.seats[this.cur.j].s - 0.01);
+      else if (this.queue.length) shown = Math.min(shown, this.seats[this.queue[0]].s - 0.01);
       this.paintYou(shown);
       opts.onTick?.(shown, rankFor(shown));
     }
@@ -496,25 +521,11 @@ export class World {
       this.layoutDirty = true;
     }
 
-    // swaps in flight
-    for (const st of this.seats) {
-      if (st.swapAt === null) continue;
-      this.dirty.add(st);
-      if (now - st.swapAt >= SWAP_MS) {
-        st.swapAt = null;
-        if (!st.bumped) {
-          st.bumped = true;
-          st.rankEl.textContent = `#${st.rank + 1}`;
-        }
-        st.el.classList.remove('passing');
-      } else active = true;
-    }
-
     // your row, the camera and the anchor
     const yY = this.youY(now);
     this.youPx = this.pxOf(yY);
     const target = this.youPx;
-    const moving = !!c || !!this.landPending || this.seats.some((st) => st.swapAt !== null);
+    const moving = !!c || !!this.landPending || !!this.cur || this.queue.length > 0;
     if (moving) this.following = true;
     if (reduced() || !this.following) this.cam = target;
     else {
@@ -539,7 +550,7 @@ export class World {
     const all = this.layoutDirty;
     const paintSeat = (st: Seat, j: number) => {
       let y = st.passed ? j : j + 1;
-      if (st.swapAt !== null) y += 1 - easeInOut(clamp((now - st.swapAt) / SWAP_MS, 0, 1));
+      if (this.cur && this.cur.j === j) y = j + 1 - this.swapProgress(now);
       st.el.style.transform = `translate3d(0, ${(-this.pxOf(y)).toFixed(1)}px, 0)`;
     };
     if (all) {
@@ -572,8 +583,7 @@ export class World {
     }
 
     // land once the last overtake has settled
-    const swapping = this.seats.some((st) => st.swapAt !== null);
-    if (this.landPending && !swapping) {
+    if (this.landPending && !this.cur && !this.queue.length) {
       const opts = this.landPending;
       this.land((this.you.dataset.g ?? 'miss') as Grade, opts);
     } else if (this.landPending) active = true;
