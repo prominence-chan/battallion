@@ -1,4 +1,7 @@
 import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
 import './style.css';
 import {
   GRADE_INFO,
@@ -22,7 +25,7 @@ import {
   normalize,
 } from './lib/core.ts';
 import { World, rankFor, ratingFor } from './world.ts';
-import { LANDMARKS, ratingOfRank, scoreAt } from './lib/ladder.ts';
+import { LANDMARKS } from './lib/ladder.ts';
 import type { Team } from './lib/teams.ts';
 import {
   computeStats,
@@ -79,6 +82,17 @@ const ALL_GRADES: Grade[] = ['gem', 'deepcut', 'rare', 'schooler', 'tooclever', 
 const tierName = (g: Grade, cls = '') => `<span class="tn g-${g} ${cls}">${esc(GRADE_INFO[g].name)}</span>`;
 /** a row of small dots, one per round, coloured by tier */
 const dots = (grades: Grade[]) => `<span class="dots" aria-hidden="true">${grades.map((g) => `<i class="g-${g}"></i>`).join('')}</span>`;
+
+/** two-digit round numbers for the mono labels: 01, 07 */
+const pad2 = (n: number) => String(n).padStart(2, '0');
+/** a counter with its leading zeros dimmed: 070 */
+function counter(n: number, width = 3): string {
+  const s = String(Math.round(n));
+  const z = Math.max(0, width - s.length);
+  return z ? `<i class="lz">${'0'.repeat(z)}</i>${s}` : s;
+}
+/** places gained, as an arrow and a count */
+const delta = (places: number) => (places > 0 ? `↑${places}` : '–');
 
 function fmtDate(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number);
@@ -310,10 +324,12 @@ function goHome() {
   world.setLines(done ? null : score);
   app.innerHTML = `<main class="screen home enter">
     <section class="hero">
-      <p class="eyebrow"><span>#${today}</span><span>${fmtDate(dateForDay(today))}</span>${s.streak ? `<span>${s.streak}-day streak</span>` : ''}</p>
+      <i class="frame" aria-hidden="true"></i>
+      <p class="eyebrow"><span>Daily #${today}</span><span>${fmtDate(dateForDay(today))}</span>${s.streak ? `<span class="hot">${s.streak}-day streak</span>` : ''}</p>
       <h1 class="wordmark">Battallion</h1>
       <p class="tag">Seven Battlecode prompts a day. The rarer your answer, the higher you climb.</p>
-      <button class="btn primary big" data-act="daily">${label}</button>
+      <button class="btn primary big" data-act="daily">${label}<span class="kbd" aria-hidden="true">↵</span></button>
+      <p class="spec"><span>${ROUNDS} prompts</span><span>${ROUND_SECONDS}s each</span><span>max ${MAX_SCORE}</span></p>
       <nav class="links">
         <button data-act="unlimited">Unlimited</button>
         <button data-act="archive">Archive</button>
@@ -405,8 +421,8 @@ function hud(s: Session, round: number, score: number, pending = -1): string {
   return `<header class="hud">
     <button class="icon-btn" data-act="menu" aria-label="Menu">${ICON_MENU}</button>
     <div class="hud-stat"><span class="k">Rank</span><b class="h-rank">#${rankFor(score)}</b></div>
-    <div class="hud-mid"><div class="pips" role="img" aria-label="Round ${round + 1} of ${s.questions.length}">${pips}</div><span class="k">${s.mode === 'unlimited' ? 'Unlimited · ' : ''}${round + 1} / ${s.questions.length}</span></div>
-    <div class="hud-stat right"><span class="k">Points</span><b class="h-score">${score}</b></div>
+    <div class="hud-mid"><span class="k">${s.mode === 'unlimited' ? 'Unlimited · ' : ''}Round <b>${pad2(round + 1)}</b>/${pad2(s.questions.length)}</span><div class="pips" role="img" aria-label="Round ${round + 1} of ${s.questions.length}">${pips}</div></div>
+    <div class="hud-stat right"><span class="k">Points</span><b class="h-score" data-v="${score}">${counter(score)}</b></div>
   </header>`;
 }
 
@@ -416,7 +432,10 @@ function paintHud(score: number, rank = rankFor(score)) {
   const rs = `#${rank}`;
   const ss = String(Math.round(score));
   if (r && r.textContent !== rs) r.textContent = rs;
-  if (sc && sc.textContent !== ss) sc.textContent = ss;
+  if (sc && sc.dataset.v !== ss) {
+    sc.dataset.v = ss;
+    sc.innerHTML = counter(score);
+  }
 }
 
 // ---------- judge ----------
@@ -475,8 +494,8 @@ function renderAsk() {
   const size = q.prompt.length > 110 ? ' xlong' : q.prompt.length > 64 ? ' long' : '';
   app.innerHTML = `<main class="screen play ask">
     ${hud(s, i, before)}
-    <section class="card prompt-card enter-card">
-      ${q.category ? `<p class="meta">${esc(catLabel(q.category))}</p>` : ''}
+    <section class="card prompt-card reg enter-card">
+      <p class="meta"><span>Prompt ${pad2(i + 1)}<i>/${pad2(s.questions.length)}</i></span>${q.category ? `<span>${esc(catLabel(q.category))}</span>` : ''}<span class="meta-r">${esc(sessionLabel(s))}</span></p>
       <h1 class="prompt${size}">${esc(q.prompt)}</h1>
       ${i === 0 ? '<p class="hint">Rarer answers climb higher.</p>' : ''}
     </section>
@@ -489,6 +508,7 @@ function renderAsk() {
             <svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="19"/><circle class="arc" cx="22" cy="22" r="19" stroke-dasharray="${RING.toFixed(2)}"/></svg>
             <span class="sec">${ROUND_SECONDS}</span>
           </div>
+          <span class="caret" aria-hidden="true">›</span>
           <input name="a" type="text" maxlength="80" placeholder="Type one answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Your answer" />
           <button class="btn primary submit" type="submit">Submit</button>
         </div>
@@ -697,9 +717,12 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
   app.innerHTML = `<main class="screen play reveal g-${g.grade}">
     ${hud(s, i, animate ? before : after, animate ? i : -1)}
     <section class="readout" aria-live="polite">
-      ${miss ? '<p class="ro-ans miss">Time’s up</p>' : `<p class="ro-ans">“${esc(shown)}”</p>`}
-      <p class="ro-tier">${tierName(g.grade)}<span class="ro-pts">+${g.points}</span>${places > 0 ? `<span class="ro-up">${places} place${places === 1 ? '' : 's'} up</span>` : miss ? '<span class="ro-up">rank held</span>' : ''}</p>
-      ${why ? `<p class="ro-why">${miss ? why : esc(why)}</p>` : ''}
+      <div class="ro-panel">
+        <p class="ro-k"><span>Round ${pad2(i + 1)}<i>/${pad2(s.questions.length)}</i></span><span>${miss ? (typed ? 'no match' : 'timed out') : g.extra ? 'judge accepted' : 'locked in'}</span></p>
+        ${miss ? '<p class="ro-ans miss">Time’s up</p>' : `<p class="ro-ans">“${esc(shown)}”</p>`}
+        <p class="ro-tier">${tierName(g.grade)}<span class="ro-pts">+${g.points}<i> pts</i></span>${places > 0 ? `<span class="ro-up">↑${places} place${places === 1 ? '' : 's'}</span>` : miss ? '<span class="ro-up">rank held</span>' : ''}</p>
+        ${why ? `<p class="ro-why">${miss ? why : esc(why)}</p>` : ''}
+      </div>
       <p class="sr-only">${esc(info.name)}. ${g.points ? `Plus ${g.points} points.` : 'No points.'} Rank ${rankFor(after)}.</p>
     </section>
     <div class="fill"></div>
@@ -783,41 +806,65 @@ function fullList(q: Question, g: Guess): string {
   return `<div class="tiers">${groups}</div>`;
 }
 
-/** Rank after each round on the ladder's own scale: #1001 at the bottom, #1 at the top. */
+/**
+ * Rating after each round on a linear rating axis, with the landmarks it passed (or is chasing) drawn as
+ * dashed lines. Plot coordinates are percent: the svg stretches, the labels are html so they don't.
+ */
 function climbChart(s: Session): string {
   const n = s.questions.length;
-  // plot coordinates in percent; the svg stretches, labels are html so they don't
-  const x = (k: number) => 4 + (k / n) * 92;
-  const y = (score: number) => 4 + (1 - world.ladderPos(score)) * 92;
-  // gridlines at a few ranks, and the two summit landmarks by name
-  const grid = [
-    { label: `#${rankFor(0)}`, yy: y(0) },
-    { label: "#100", yy: y(scoreAt(ratingOfRank(100))) },
-    { label: 'Pantheon', yy: y(scoreAt(3201)) },
-    { label: 'test', yy: y(MAX_SCORE) },
-  ];
+  const ratings = [ratingFor(0)];
   let cum = 0;
-  let d = `M${x(0)} ${y(0).toFixed(2)}`;
-  const pts: string[] = [];
-  const cols: string[] = [];
-  s.p.guesses.forEach((g, k) => {
-    cum += g.points;
-    const xx = x(k + 1);
-    const yy = y(cum);
-    d += ` L${xx.toFixed(2)} ${yy.toFixed(2)}`;
-    pts.push(`<i class="c-dot g-${g.grade}" style="left:${xx.toFixed(2)}%;top:${yy.toFixed(2)}%"></i>`);
-    cols.push(
-      `<a class="c-col" href="#round-${k + 1}" style="left:${xx.toFixed(2)}%" aria-label="Round ${k + 1}: ${esc(GRADE_INFO[g.grade].name)}, ${g.points} points, rank ${rankFor(cum)}. Show answers."><span class="c-x">${k + 1}</span><span class="c-p g-${g.grade}">+${g.points}</span></a>`,
-    );
-  });
+  for (const g of s.p.guesses) ratings.push(ratingFor((cum += g.points)));
+  const lo = Math.floor(ratings[0] / 500) * 500;
+  const top = Math.max(...ratings);
+  const hi = Math.max(lo + 500, Math.ceil((top + 60) / 500) * 500);
+  const step = hi - lo <= 2500 ? 500 : 1000;
+  const x = (k: number) => 3 + (k / n) * 94;
+  const y = (r: number) => (1 - (r - lo) / (hi - lo)) * 100;
+  const f = (v: number) => v.toFixed(2);
+  let grid = '';
+  for (let r = lo; r <= hi; r += step) grid += `<span class="c-grid" style="top:${f(y(r))}%"><span>${r}</span></span>`;
+  let vgrid = '';
+  for (let k = 0; k <= n; k++) vgrid += `<i class="c-v" style="left:${f(x(k))}%"></i>`;
+  // landmarks: the highest one reached first, then the next one up, then the rest; never two labels too close
+  const inRange = LANDMARKS.filter((l) => l.rating > lo && l.rating < hi).sort((a, b) => b.rating - a.rating);
+  const reached = inRange.filter((l) => l.rating <= top);
+  const ahead = inRange.filter((l) => l.rating > top).reverse();
+  const order = [...reached.slice(0, 1), ...ahead.slice(0, 1), ...reached.slice(1), ...ahead.slice(1)];
+  const picked: typeof LANDMARKS = [];
+  for (const l of order) {
+    if (picked.length >= 3) break;
+    if (picked.every((p) => Math.abs(y(p.rating) - y(l.rating)) >= 13)) picked.push(l);
+  }
+  const lms = picked
+    .map(
+      (l, j) =>
+        `<span class="c-lm lm-${l.id}${l.rating <= top ? ' got' : ''}${j === 2 ? ' x3' : ''}" style="top:${f(y(l.rating))}%"><span><b>${esc(l.name)}</b> ${l.rating}</span></span>`,
+    )
+    .join('');
+  const pts = ratings.map((r, k) => `${f(x(k))},${f(y(r))}`);
+  const dots = s.p.guesses
+    .map((g, k) => `<i class="c-dot g-${g.grade}" style="left:${f(x(k + 1))}%;top:${f(y(ratings[k + 1]))}%"></i>`)
+    .join('');
+  let c = 0;
+  const cols = s.p.guesses
+    .map((g, k) => {
+      c += g.points;
+      return `<a class="c-col" href="#round-${k + 1}" style="left:${f(x(k + 1))}%;width:${f(94 / n)}%" aria-label="Round ${k + 1}: ${esc(GRADE_INFO[g.grade].name)}, ${g.points} points, rating ${ratings[k + 1]}, rank ${rankFor(c)}. Show answers."><span class="c-x">R${k + 1}</span><span class="c-p g-${g.grade}">+${g.points}</span></a>`;
+    })
+    .join('');
   return `<figure class="chart">
     <div class="chart-plot">
-      ${grid.map((g) => `<span class="c-grid" style="top:${g.yy.toFixed(2)}%"><span>${g.label}</span></span>`).join('')}
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="c-line" d="${d}" pathLength="1"/></svg>
-      <i class="c-dot start" style="left:${x(0)}%;top:${y(0).toFixed(2)}%"></i>
-      ${pts.join('')}
+      ${grid}${vgrid}${lms}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="c-area" d="M${pts[0]} L${pts.slice(1).join(' L')} L${f(x(n))},100 L${f(x(0))},100 Z"/>
+        <path class="c-line" d="M${pts[0]} L${pts.slice(1).join(' L')}"/>
+      </svg>
+      <i class="c-dot start" style="left:${f(x(0))}%;top:${f(y(ratings[0]))}%"></i>
+      ${dots}
+      <span class="c-x0" style="left:${f(x(0))}%">start</span>
+      ${cols}
     </div>
-    <div class="chart-x">${cols.join('')}</div>
   </figure>`;
 }
 
@@ -838,6 +885,7 @@ function renderResults() {
   world.setLines(null);
   world.setScore(score);
   world.setAnswer('');
+  let run = 0;
   const rows = s.questions
     .map((q, i) => {
       const g = s.p.guesses[i];
@@ -848,38 +896,45 @@ function renderResults() {
         : g.input.trim()
           ? `<s>${esc(g.input.trim())}</s>`
           : '<span class="muted">No answer</span>';
-      return `<details class="round" id="round-${i + 1}">
+      const places = rankFor(run) - rankFor(run + g.points);
+      run += g.points;
+      return `<details class="round g-${g.grade}" id="round-${i + 1}">
         <summary>
-          <div class="rd-main">
-            <p class="rd-n">Round ${i + 1}</p>
-            <p class="rd-q">${esc(q.prompt)}</p>
-            <p class="rd-a"><span class="mine">${mine}</span>${tierName(g.grade)}</p>
-            ${note && g.grade !== 'gem' ? `<p class="rd-note">${esc(note)}</p>` : ''}
-          </div>
-          <span class="rd-pts g-${g.grade}">+${g.points}</span>
-          <span class="rd-more" aria-hidden="true">All answers</span>
+          <span class="rd-n">${pad2(i + 1)}</span>
+          <span class="rd-main"><span class="rd-a">${mine}</span><span class="rd-q">${esc(q.prompt)}</span></span>
+          <span class="rd-t">${tierName(g.grade)}</span>
+          <span class="rd-pts">+${g.points}</span>
+          <span class="rd-d${places > 0 ? ' up' : ''}" aria-label="${places > 0 ? `${places} places up` : 'rank held'}">${delta(places)}</span>
+          <span class="rd-x" aria-hidden="true"></span>
         </summary>
-        ${q.blurb ? `<p class="blurb">${esc(q.blurb)}</p>` : ''}
-        ${fullList(q, g)}
-        <p class="count">${q.answers.length} accepted answers</p>
+        <div class="rd-body">
+          ${note && g.grade !== 'gem' ? `<p class="rd-note"><b>${a ? esc(a.answer) : ''}</b> ${esc(note)}</p>` : ''}
+          ${q.blurb ? `<p class="blurb">${esc(q.blurb)}</p>` : ''}
+          ${fullList(q, g)}
+          <p class="count">${q.answers.length} accepted answers</p>
+        </div>
       </details>`;
     })
     .join('');
-  const when = s.mode === 'unlimited' ? 'Unlimited' : `#${s.p.day} · ${fmtDate(dateForDay(s.p.day))}`;
+  const when = s.mode === 'unlimited' ? 'Unlimited' : `Daily #${s.p.day} · ${fmtDate(dateForDay(s.p.day))}`;
   const rank = rankFor(score);
+  const hits = grades.filter((g) => g !== 'miss').length;
   app.innerHTML = `<main class="screen results enter">
     <header class="topbar">
-      <button class="brand" data-act="home" aria-label="Battallion home">Battallion</button>
+      <button class="brand" data-act="home" aria-label="Battallion home">Battallion<span>/ match report</span></button>
       <button class="icon-btn" data-act="menu" aria-label="Menu">${ICON_MENU}</button>
     </header>
-    <section class="summary">
-      <p class="eyebrow"><span>${esc(when)}</span><span>Complete</span></p>
-      <div class="big-row">
-        <p class="big-score" aria-label="${score} of ${MAX_SCORE} points"><span class="num">${score}</span><span class="of">/ ${MAX_SCORE}</span></p>
-        <p class="big-rank${rank === 1 ? ' top' : ''}"><span class="num">#${rank}</span><span class="of">${rank === 1 ? 'Top of the ladder' : `↑ ${rankFor(0) - rank} places`}</span></p>
+    <section class="report reg">
+      <p class="rp-k"><span>${esc(when)}</span><span class="ok">Complete</span></p>
+      <div class="rp-metrics">
+        <div class="m m-score"><span class="k">Score</span><p class="big-score" aria-label="${score} of ${MAX_SCORE} points"><span class="num">${score}</span><span class="of">/${MAX_SCORE}</span></p></div>
+        <div class="m m-rank${rank === 1 ? ' top' : ''}"><span class="k">Final rank</span><b class="num">#${rank}</b><span class="d">${rank === 1 ? 'top of the ladder' : `↑${rankFor(0) - rank} places`}</span></div>
+        <div class="m m-rt"><span class="k">Rating</span><b class="num">${ratingFor(score)}</b><span class="d">from ${ratingFor(0)} · #${rankFor(0)}</span></div>
       </div>
-      <p class="sub">Final rating ${ratingFor(score)} on the simulated ladder · started at ${ratingFor(0)} (#${rankFor(0)})</p>
-      <div class="band"><p><b>${esc(band.title)}</b> <span class="range">${bandRange(band)} pts</span></p><p class="band-line">${esc(band.line)}</p></div>
+      <div class="band">
+        <p class="band-h"><b>${esc(band.title)}</b><span class="range">${bandRange(band)} pts</span><span class="hits">${hits}/${grades.length} on the list</span></p>
+        <p class="band-line">${esc(band.line)}</p>
+      </div>
       <div class="share-row">
         <button class="btn primary share">Copy result</button>
         ${s.mode === 'unlimited' ? '<button class="btn" data-act="unlimited">Play again</button>' : '<button class="btn" data-act="unlimited">Unlimited</button>'}
@@ -887,11 +942,12 @@ function renderResults() {
       <pre class="share-preview" hidden>${esc(text)}</pre>
     </section>
     <section class="block">
-      <h2 class="sect">The climb</h2>
+      <h2 class="sect"><span class="sn">01</span>Rating climb<span class="sr">rating by round</span></h2>
       ${climbChart(s)}
     </section>
     <section class="block">
-      <h2 class="sect">Every answer</h2>
+      <h2 class="sect"><span class="sn">02</span>Round log<span class="sr">select a round for every answer</span></h2>
+      <div class="rl-head" aria-hidden="true"><span>Rnd</span><span>Your answer</span><span>Tier</span><span>Pts</span><span>Rank</span><span></span></div>
       <div class="rounds">${rows}</div>
     </section>
     <footer class="foot">
