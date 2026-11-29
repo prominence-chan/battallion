@@ -543,7 +543,8 @@ function renderAsk() {
     const t = input.value.trim();
     if (timedOut) return lock(!t && misses.length ? misses[misses.length - 1] : input.value, true);
     const m = matchAnswer(s.indexes[i], t);
-    if (m && !m.fuzzy) return lock(input.value, false);
+    // only the canonical name locks straight away; aliases and near-misses fill the box first so you can decide
+    if (m && m.exact) return lock(input.value, false);
     if (pendingNew && normalize(t) === normalize(pendingNew.a.answer)) return lock(input.value, false);
     if (m) return autocorrect(t, m.idx);
     // nothing close by spelling: ask the judge whether it's one of the listed answers said differently.

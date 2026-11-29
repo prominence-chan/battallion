@@ -93,14 +93,14 @@ button:disabled { cursor: default; }
 .row .r-tag { flex: none; font-size: 10.5px; font-weight: 500; letter-spacing: 0.02em; opacity: 0.62; }
 .row .r-tag:empty { display: none; }
 .row .r-rank { opacity: 0.9; }
-.row::after { content: ''; position: absolute; top: -0.5px; left: 50%; width: 100vw; height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(160, 182, 212, 0.045) 22%, rgba(160, 182, 212, 0.045) 78%, transparent); }
+.row::after { content: ''; position: absolute; top: -0.5px; left: 50%; width: 100vw; height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(160, 182, 212, 0.045) 34%, rgba(160, 182, 212, 0.045) 66%, transparent); }
 .row.mid { color: rgba(184, 198, 218, 0.5); }
 .row.near { color: rgba(222, 230, 242, 0.88); }
-.row.near::after { background: linear-gradient(90deg, transparent, rgba(160, 182, 212, 0.085) 22%, rgba(160, 182, 212, 0.085) 78%, transparent); }
+.row.near::after { background: linear-gradient(90deg, transparent, rgba(160, 182, 212, 0.085) 34%, rgba(160, 182, 212, 0.085) 66%, transparent); }
 .you-band .row::after { display: none; }
 .row .r-rt { text-align: right; }
 .row.passing { color: rgba(241, 245, 252, 0.92); transition: none; }
-.row.ghost::after { background: linear-gradient(90deg, transparent, rgba(160, 182, 212, 0.025) 30%, rgba(160, 182, 212, 0.025) 70%, transparent); }
+.row.ghost::after { background: linear-gradient(90deg, transparent, rgba(160, 182, 212, 0.025) 38%, rgba(160, 182, 212, 0.025) 62%, transparent); }
 
 /* landmark teams: name in their colour, a thin bar, a tick on the ruler */
 .row.lm .r-team { color: var(--lc); font-weight: 650; opacity: 0.55; transition: opacity 0.4s; }
@@ -563,7 +563,7 @@ button:disabled { cursor: default; }
   /* the dashed line runs from the row's top-left corner out into the left gutter */
   /* the dashed line runs from the row's top-left corner all the way to the left edge; the blurb hangs under it */
   .row .r-note {
-    left: auto; right: 100%; bottom: auto; top: -0.5px; width: calc((100vw - 720px) / 2 - 16px); max-width: none;
+    left: auto; right: 100%; bottom: auto; top: 9px; width: calc((100vw - 720px) / 2 - 16px); max-width: none;
     padding: 5px 18px 0 0; border-bottom: 0; border-top: 1px dashed color-mix(in srgb, var(--lc, #a4b2c6) 50%, transparent);
     text-align: left; -webkit-line-clamp: 3; background: none;
   }
