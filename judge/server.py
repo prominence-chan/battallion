@@ -18,7 +18,12 @@ SCHEMA = os.path.join(HOME, "schema.json")
 INSTRUCTIONS = os.path.join(HOME, "judge_instructions.md")
 SECRET = open(os.path.join(HOME, "secret")).read().strip()
 OFF = ["shell_tool", "unified_exec", "shell_snapshot", "goals", "tool_suggest", "sleep_tool",
-       "apps", "plugins", "memories", "browser_use", "computer_use", "skill_search", "hooks"]
+       "apps", "plugins", "memories", "browser_use", "computer_use", "skill_search", "hooks",
+       "multi_agent", "collaboration_modes", "image_generation", "view_image", "code_mode_host", "in_app_browser",
+       "deferred_tool_world_state"]
+# drop the context blocks codex adds for coding sessions (skills list, sandbox notes, cwd/shell, mode text)
+TRIM = ["include_permissions_instructions=false", "include_environment_context=false",
+        "skills.include_instructions=false", "include_collaboration_mode_instructions=false"]
 SLOTS = threading.Semaphore(int(os.environ.get("JUDGE_SLOTS", "4")))
 
 _pool, _pool_at, _lock = {}, 0.0, threading.Lock()
@@ -70,6 +75,8 @@ def judge(q, extra, guess):
                "--output-schema", SCHEMA, "-o", path, "-c", f"model_instructions_file={json.dumps(INSTRUCTIONS)}"]
         for f in OFF:
             cmd += ["--disable", f]
+        for c in TRIM:
+            cmd += ["-c", c]
         subprocess.run(cmd + [prompt(q, extra, guess)], cwd=WORK, env={**os.environ, "CODEX_HOME": HOME},
                        stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=20)
         out = json.loads(open(path).read() or "{}")
