@@ -8,7 +8,7 @@ def norm(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]", "", s)
 qs, seen = [], set()
-for f in ["mit_history", "algorithms_meta", "cambc_lore", "cross_comp", "other_comps"]:
+for f in ["mit_history", "algorithms_meta", "cambc_lore", "cross_comp", "other_comps", "discord_lore"]:
     d = json.load(open(R / f"{f}.json"))
     fix = json.load(open(R / f"luna_{f}.json")) if (R / f"luna_{f}.json").exists() else {}
     byid = {q["id"]: q for q in d["questions"]}

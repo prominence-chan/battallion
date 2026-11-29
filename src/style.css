@@ -561,6 +561,11 @@ button:disabled { cursor: default; }
 .mark .mk-note { left: var(--colL); right: var(--colR); max-width: 692px; margin: 0 auto; bottom: 8px; border-bottom: 0; text-align: center; }
 @media (min-width: 1180px) {
   /* the dashed line runs from the row's top-left corner out into the left gutter */
-  .row .r-note { left: auto; right: 100%; width: min(300px, calc((100vw - 720px) / 2 - 48px)); text-align: right; padding-right: 2px; -webkit-line-clamp: 3; background: none; }
+  /* the dashed line runs from the row's top-left corner all the way to the left edge; the blurb hangs under it */
+  .row .r-note {
+    left: auto; right: 100%; bottom: auto; top: -0.5px; width: calc((100vw - 720px) / 2 - 16px); max-width: none;
+    padding: 5px 18px 0 0; border-bottom: 0; border-top: 1px dashed color-mix(in srgb, var(--lc, #a4b2c6) 50%, transparent);
+    text-align: left; -webkit-line-clamp: 3; background: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) { .row .r-note { transition: none; } }
