@@ -23,6 +23,9 @@ import {
   type MatchIndex,
   type Question,
   normalize,
+  judgePauses,
+  wrongPenaltyMs,
+  NO_PAUSE_AFTER,
 } from './lib/core.ts';
 import { World, rankFor, ratingFor } from './world.ts';
 import { LANDMARKS } from './lib/ladder.ts';
@@ -228,6 +231,7 @@ function openHelp() {
     `<ol class="rules">
       <li><b>${ROUNDS} prompts a day,</b> each about the world of Battlecode. Type one answer.</li>
       <li><b>${ROUND_SECONDS} seconds each.</b> Not on the list? Keep trying until one lands or the clock runs out. Close spellings get autocorrected: press Enter again to lock it in.</li>
+      <li><b>Misses cost time.</b> Each wrong guess in a row takes a bit more off the clock (${(wrongPenaltyMs(1) / 1000).toFixed(1)}s, then ${(wrongPenaltyMs(2) / 1000).toFixed(1)}s, up to ${(wrongPenaltyMs(99) / 1000).toFixed(0)}s). The clock pauses while the judge checks, until about ${NO_PAUSE_AFTER} misses in a row.</li>
       <li><b>Rarer scores more.</b> Every point climbs you up a ladder of real Battlecode team names. The top is steep: a strong day reaches Pantheon (3201), only a perfect one catches test at 4481.</li>
     </ol>
     <h3>Tiers</h3>
@@ -242,17 +246,17 @@ function openHelp() {
       <dt>What's a test answer?</dt>
       <dd>A clever answer that technically gets around the question: correct on a technicality. It scores a little, and most prompts don't have one.</dd>
       <dt>My answer is right but not on the list?</dt>
-      <dd>Guesses that don't match get sent to an AI judge. Very occasionally, if it's sure the answer is correct, it accepts it as new and grades how obscure it is.</dd>
+      <dd>Guesses that don't match get sent to an AI judge, and the clock pauses while it thinks. Very occasionally, if it's sure the answer is correct, it accepts it as new and grades how obscure it is. Unlimited skips the judge: spelling matches only.</dd>
       <dt>Who decides the tiers?</dt>
       <dd>Tiers are hand-graded guesses at how many Battlecode players would think of each answer. Champion picks are chosen for being satisfying to land.</dd>
       <dt>Can I replay?</dt>
-      <dd>The daily set is locked once you start: refreshing won't reroll it. Use Archive for past days or Unlimited for random practice rounds drawn from prompts that already went out.</dd>
+      <dd>The daily set is locked once you start: refreshing won't reroll it. Use Archive for past days or Unlimited for random practice rounds drawn from prompts that already went out (no judge there, so it's listed answers only).</dd>
       <dt>Who's on the ladder?</dt>
       <dd>Real team names from past MIT Battlecode, Cambridge, UNSW, Florent Code League and ByteFight ladders, about half of them from deep in the rankings, shuffled into one simulated season. The ratings are made up. The landmarks aren't (much): ${LANDMARKS.map((l) => `${esc(l.name)} at ${l.rating}`).join(', ')}.</dd>
       <dt>How does score turn into rating?</dt>
       <dd>On a curve that gets steeper near the top. You start at ${ratingFor(0)} (#${rankFor(0)}). Six finalist answers (${6 * GRADE_INFO.deepcut.points} points) reach Pantheon at 3201; above that the curve stretches out, and the last thousand or so rating points need champion picks.</dd>
       <dt>Is my data sent anywhere?</dt>
-      <dd>Progress and stats live in your browser's local storage. Guesses that aren't close to a listed answer are sent to the judge to check.</dd>
+      <dd>Progress and stats live in your browser's local storage. Guesses that aren't close to a listed answer are sent to the judge to check, along with a short-lived session token tied to your network address.</dd>
     </dl>
     <button class="btn primary wide" data-modal-close>Got it</button>`,
     markHelpSeen,
@@ -445,19 +449,67 @@ const JUDGE_URL = 'https://q76wo44gmzyvpzvxqzsvgmzdhi0fxual.lambda-url.us-east-1
 type Verdict = { idx: number | null; extra?: Answer; note?: string };
 const judged = new Map<string, Verdict>();
 
-async function judgeGuess(qid: string, guess: string): Promise<Verdict> {
+// The judge wants a session token (signed by the Lambda, tied to your address and today's set). It's
+// fetched quietly before the first guess and re-fetched whenever the judge says it's expired or spent.
+const TOKEN_KEY = 'battallion:judge-token';
+let judgeTok: { token: string; exp: number } | null = (() => {
+  try {
+    return JSON.parse(sessionStorage.getItem(TOKEN_KEY) ?? 'null');
+  } catch {
+    return null;
+  }
+})();
+let tokenReq: Promise<string | null> | null = null;
+
+function judgeToken(mode: Mode, fresh = false): Promise<string | null> {
+  if (!fresh && judgeTok && judgeTok.exp * 1000 - Date.now() > 60_000) return Promise.resolve(judgeTok.token);
+  tokenReq ??= (async () => {
+    try {
+      const r = await fetch(`${JUDGE_URL}token`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ mode }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!r.ok) return null;
+      const j = await r.json();
+      if (typeof j.token !== 'string' || !Number.isFinite(j.exp)) return null;
+      judgeTok = { token: j.token, exp: j.exp };
+      try {
+        sessionStorage.setItem(TOKEN_KEY, JSON.stringify(judgeTok));
+      } catch {
+        /* private mode: keep it in memory */
+      }
+      return j.token as string;
+    } catch {
+      return null;
+    } finally {
+      tokenReq = null;
+    }
+  })();
+  return tokenReq;
+}
+
+async function judgeGuess(mode: Mode, qid: string, guess: string): Promise<Verdict> {
   const k = `${qid}\n${guess.toLowerCase()}`;
   const hit = judged.get(k);
   if (hit) return hit;
   const ctl = new AbortController();
   const t = window.setTimeout(() => ctl.abort(), 16000);
   try {
-    const r = await fetch(JUDGE_URL, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ qid, guess }),
-      signal: ctl.signal,
-    });
+    let r: Response | null = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const token = await judgeToken(mode, attempt > 0);
+      if (!token) return { idx: null, note: 'judge unavailable' };
+      r = await fetch(JUDGE_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ qid, guess, mode, token }),
+        signal: ctl.signal,
+      });
+      if (r.status !== 401) break; // expired, spent, or the address changed: get a new token and retry once
+    }
+    if (!r) return { idx: null, note: 'judge unavailable' };
     if (r.status === 429) return { idx: null, note: 'judge rate limited' };
     if (!r.ok) return { idx: null, note: 'judge unavailable' };
     const j = await r.json();
@@ -522,6 +574,7 @@ function renderAsk() {
   const arc = app.querySelector<SVGCircleElement>('.timer .arc')!;
   const sec = app.querySelector<HTMLElement>('.sec')!;
   const clock = app.querySelector<HTMLElement>('.timer')!;
+  if (s.mode !== 'unlimited') void judgeToken(s.mode); // have a judge token ready before the first guess
   input.focus({ preventScroll: true });
   const tried = app.querySelector<HTMLElement>('.tried')!;
   const fix = app.querySelector<HTMLElement>('.fix')!;
@@ -530,6 +583,7 @@ function renderAsk() {
   const misses: string[] = [];
   let submitted = false;
   let checking = false;
+  let paused = false;
   let badT = 0;
   const shake = () => {
     form.classList.remove('shake');
@@ -549,9 +603,23 @@ function renderAsk() {
     input.focus();
     input.select();
   };
+  // each wrong guess in a row takes a little more off the clock (persisted, so a refresh doesn't reset it)
+  const penalize = (): number => {
+    s.p.fails = (s.p.fails ?? 0) + 1;
+    const ms = wrongPenaltyMs(s.p.fails);
+    deadline -= ms;
+    if (s.p.startedAt !== null) s.p.startedAt -= ms;
+    persist();
+    clock.classList.remove('hit');
+    void clock.offsetWidth;
+    clock.classList.add('hit');
+    return ms;
+  };
   const miss = (t: string) => {
+    const ms = penalize();
     if (!misses.some((x) => x.toLowerCase() === t.toLowerCase())) misses.push(t);
-    tried.innerHTML = `Not on the list: ${misses.map((x) => `<s>${esc(x)}</s>`).join(', ')}`;
+    const nopause = s.mode !== 'unlimited' && !judgePauses(s.p.fails ?? 0) ? ' · clock no longer pauses' : '';
+    tried.innerHTML = `Not on the list: ${misses.map((x) => `<s>${esc(x)}</s>`).join(', ')} <span class="k pen">−${(ms / 1000).toFixed(1)}s${nopause}</span>`;
     fix.textContent = '';
     input.value = '';
     syncFilled();
@@ -581,20 +649,25 @@ function renderAsk() {
     if (m && m.exact) return lock(input.value, false);
     if (pendingNew && normalize(t) === normalize(pendingNew.a.answer)) return lock(input.value, false);
     if (m) return autocorrect(t, m.idx);
+    // Unlimited is spelling-only: no judge
+    if (s.mode === 'unlimited') return miss(t);
     // nothing close by spelling: ask the judge whether it's one of the listed answers said differently.
-    // the clock pauses while it thinks
+    // the clock pauses while it thinks, unless you've already missed a lot in a row
     checking = true;
+    paused = judgePauses(s.p.fails ?? 0);
     const pausedAt = Date.now();
     input.disabled = btn.disabled = true;
     btn.textContent = 'Checking';
-    fix.innerHTML = '<span class="k">Checking with the judge · clock paused</span>';
-    clock.classList.add('paused');
-    const v = await judgeGuess(q.id, t);
-    const paused = Date.now() - pausedAt;
-    deadline += paused;
-    if (s.p.startedAt !== null) s.p.startedAt += paused;
-    persist();
-    checking = false;
+    fix.innerHTML = `<span class="k">Checking with the judge · clock ${paused ? 'paused' : 'running'}</span>`;
+    clock.classList.toggle('paused', paused);
+    const v = await judgeGuess(s.mode, q.id, t);
+    if (paused) {
+      const held = Date.now() - pausedAt;
+      deadline += held;
+      if (s.p.startedAt !== null) s.p.startedAt += held;
+      persist();
+    }
+    checking = paused = false;
     input.disabled = btn.disabled = false;
     btn.textContent = 'Submit';
     fix.textContent = '';
@@ -617,16 +690,17 @@ function renderAsk() {
     }
     void submit(false);
   });
-  const tick = () => {
-    if (checking) return; // the clock is paused: don't drain the ring
+  function tick() {
+    if (paused) return; // the clock is paused: don't drain the ring
     const left = Math.max(0, deadline - Date.now());
     const frac = left / (ROUND_SECONDS * 1000);
     arc.style.strokeDashoffset = String(RING * (1 - frac));
     const secs = String(Math.ceil(left / 1000));
     clock.classList.toggle('crit', left <= 5000);
     if (sec.textContent !== secs) sec.textContent = secs;
+    // out of time mid-check (clock running): the verdict still lands first, then this locks whatever's in the box
     if (left <= 0 && !checking) void submit(true);
-  };
+  }
   stopTimer();
   tick();
   if (!submitted) timer = window.setInterval(tick, 100);
@@ -650,6 +724,7 @@ function grade(input: string, timedOut: boolean, extra?: { typed: string; a: Ans
   }
   s.p.guesses.push(g);
   s.p.startedAt = null;
+  delete s.p.fails;
   persist();
   if (s.p.guesses.length >= s.questions.length && s.mode !== 'unlimited') {
     recordResult({ day: s.p.day, score: totalScore(s), grades: s.p.guesses.map((x) => x.grade), live: s.p.live });

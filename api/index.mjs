@@ -3,15 +3,29 @@
 // shared secret. It answers {kind:'match', idx} (a listed answer), {kind:'none'}, or rarely {kind:'new', answer, tier, note}
 // for a correct answer the list missed. Accepted new answers are kept per question (x:<qid>) and fed back
 // to the worker so later variants land on the same one.
+//
+// POST /token {mode} mints a session token (HMAC, bound to the caller's address bucket, the battallion day,
+// the mode, and a 2h expiry). POST / {qid, guess, mode, token} judges a guess; it needs a valid token, and
+// refuses Unlimited (local matching only). Limits count uncached verdicts per address bucket (IPv4 address
+// or IPv6 /64) per battallion day (New York midnight), per minute, per token, and globally per day.
+//
+// Deploy: cd api && zip -q /tmp/judge.zip index.mjs lib.mjs &&
+//   aws lambda update-function-code --function-name battallion-judge --zip-file fileb:///tmp/judge.zip --region us-east-1
 import { DynamoDBClient, UpdateItemCommand, GetItemCommand, PutItemCommand } from '@aws-sdk/client-dynamodb';
+import { addrKey, judgeMode, nyDay, signToken, verifyToken } from './lib.mjs';
 
 const TABLE = 'battallion-judge';
 const WORKER = process.env.WORKER_URL; // http://<eip>:8787/
 const SECRET = process.env.WORKER_SECRET;
 const DATA_URL = 'https://battallion.pantheonofducks.com/data/questions.json';
-const IP_MIN = Number(process.env.IP_MIN ?? 10); // judged guesses per IP per minute
-const IP_DAY = Number(process.env.IP_DAY ?? 100); // per IP per day
-const GLOBAL_DAY = Number(process.env.GLOBAL_DAY ?? 3000); // everyone, per day
+const TOKEN_SECRET = process.env.TOKEN_SECRET;
+const IP_MIN = Number(process.env.IP_MIN ?? 10); // judged guesses per address bucket per minute
+const IP_DAY = Number(process.env.IP_DAY ?? 250); // per address bucket per battallion day
+const GLOBAL_DAY = Number(process.env.GLOBAL_DAY ?? 3000); // everyone, per battallion day
+const TOKEN_CAP = Number(process.env.TOKEN_CAP ?? 60); // judged guesses per session token
+const TOKEN_TTL = Number(process.env.TOKEN_TTL ?? 2 * 3600); // seconds
+const MINT_MIN = Number(process.env.MINT_MIN ?? 6); // tokens per address bucket per minute
+const MINT_DAY = Number(process.env.MINT_DAY ?? 100); // per address bucket per battallion day
 const WAIT_MS = 14000;
 const TIERS = ['schooler', 'rare', 'deepcut'];
 
@@ -50,6 +64,15 @@ async function cached(key) {
   return r.Item?.verdict ? JSON.parse(r.Item.verdict.S) : null;
 }
 
+async function mint(body, addr, day) {
+  if (!judgeMode(body.mode)) return reply(403, { error: 'no judge in this mode' });
+  const minute = new Date().toISOString().slice(0, 16);
+  if ((await bump(`km:${addr}:${minute}`, 120)) > MINT_MIN) return reply(429, { error: 'slow down' });
+  if ((await bump(`kd:${addr}:${day}`, 2 * 86400)) > MINT_DAY) return reply(429, { error: 'daily limit' });
+  const exp = Math.floor(Date.now() / 1000) + TOKEN_TTL;
+  return reply(200, { token: signToken(TOKEN_SECRET, { addr, day, mode: body.mode, exp }), exp });
+}
+
 export const handler = async (event) => {
   let body;
   try {
@@ -57,6 +80,15 @@ export const handler = async (event) => {
   } catch {
     return reply(400, { error: 'bad json' });
   }
+  if (!body || typeof body !== 'object') return reply(400, { error: 'bad json' });
+  if (!TOKEN_SECRET) return reply(503, { error: 'judge unavailable' });
+  const addr = addrKey(event.requestContext?.http?.sourceIp);
+  const day = nyDay();
+  if (event.rawPath === '/token') return mint(body, addr, day);
+
+  if (!judgeMode(body.mode)) return reply(403, { error: 'no judge in this mode' });
+  const tok = verifyToken(TOKEN_SECRET, body.token, { addr, day });
+  if (!tok.ok) return reply(401, { error: 'token', reason: tok.reason });
   const qid = typeof body.qid === 'string' ? body.qid.slice(0, 80) : '';
   const guess = typeof body.guess === 'string' ? body.guess.trim().slice(0, 80) : '';
   if (!qid || !norm(guess)) return reply(400, { error: 'missing qid/guess' });
@@ -70,13 +102,15 @@ export const handler = async (event) => {
   // list sizes in the key so edits to a question's list (or a newly accepted answer) don't serve stale verdicts
   const key = `m:${qid}:${q.answers.length}:${extra.length}:${norm(guess)}`;
   const hit = await cached(key);
-  if (hit) return reply(200, hit);
+  if (hit) return reply(200, hit); // cached verdicts don't count against any limit
 
-  const ip = event.requestContext?.http?.sourceIp ?? 'unknown';
-  const iso = new Date().toISOString();
-  if ((await bump(`r:${ip}:${iso.slice(0, 16)}`, 120)) > IP_MIN) return reply(429, { error: 'slow down' });
-  if ((await bump(`r:${ip}:${iso.slice(0, 10)}`, 2 * 86400)) > IP_DAY) return reply(429, { error: 'daily limit' });
-  if ((await bump(`g:${iso.slice(0, 10)}`, 2 * 86400)) > GLOBAL_DAY) return reply(429, { error: 'judge is off for today' });
+  // the token's own budget first: when it's spent the page mints a new one and retries, without having
+  // burned the address's minute/day budget on the rejected attempt
+  if ((await bump(`t:${tok.t.i}`, TOKEN_TTL + 600)) > TOKEN_CAP) return reply(401, { error: 'token', reason: 'spent' });
+  const minute = new Date().toISOString().slice(0, 16);
+  if ((await bump(`r:${addr}:${minute}`, 120)) > IP_MIN) return reply(429, { error: 'slow down' });
+  if ((await bump(`ad:${addr}:${day}`, 2 * 86400)) > IP_DAY) return reply(429, { error: 'daily limit' });
+  if ((await bump(`gd:${day}`, 2 * 86400)) > GLOBAL_DAY) return reply(429, { error: 'judge is off for today' });
 
   let v;
   try {

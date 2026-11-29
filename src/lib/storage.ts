@@ -19,6 +19,8 @@ export interface DayProgress {
   guesses: Guess[];
   /** epoch ms when the current (guesses.length-th) prompt was shown; null between prompts */
   startedAt: number | null;
+  /** wrong guesses in a row on the current prompt (drives the clock penalty); reset between prompts */
+  fails?: number;
   live: boolean; // started from the "today" button on its own day
 }
 
