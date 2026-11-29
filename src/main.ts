@@ -22,6 +22,8 @@ import {
   normalize,
 } from './lib/core.ts';
 import { World, rankFor, ratingFor } from './world.ts';
+import { LANDMARKS, ratingOfRank, scoreAt } from './lib/ladder.ts';
+import type { Team } from './lib/teams.ts';
 import {
   computeStats,
   loadHistory,
@@ -212,7 +214,7 @@ function openHelp() {
     `<ol class="rules">
       <li><b>${ROUNDS} prompts a day,</b> each about the world of Battlecode. Type one answer.</li>
       <li><b>${ROUND_SECONDS} seconds each.</b> Not on the list? Keep trying until one lands or the clock runs out. Close spellings get autocorrected: press Enter again to lock it in.</li>
-      <li><b>Rarer scores more.</b> Every point climbs you up a simulated ladder. A perfect day ends at #1.</li>
+      <li><b>Rarer scores more.</b> Every point climbs you up a ladder of real Battlecode team names. The top is steep: a strong day reaches Pantheon (3201), only a perfect one catches test at 4481.</li>
     </ol>
     <h3>Tiers</h3>
     <ul class="tier-list">${rows}</ul>
@@ -230,7 +232,9 @@ function openHelp() {
       <dt>Can I replay?</dt>
       <dd>The daily set is locked once you start: refreshing won't reroll it. Use Archive for past days or Unlimited for random practice rounds.</dd>
       <dt>Who's on the ladder?</dt>
-      <dd>Nobody real. The leaderboard behind the game is simulated: your score maps to a rank between #1001 and #1.</dd>
+      <dd>Real team names from past MIT Battlecode, Cambridge, UNSW, Florent Code League and ByteFight ladders, about half of them from deep in the rankings, shuffled into one simulated season. The ratings are made up. The landmarks aren't (much): ${LANDMARKS.map((l) => `${esc(l.name)} at ${l.rating}`).join(', ')}.</dd>
+      <dt>How does score turn into rating?</dt>
+      <dd>On a curve that gets steeper near the top. You start at ${ratingFor(0)} (#${rankFor(0)}). A day of mostly finalist and one-shot answers lands around Pantheon; the last thousand or so rating points need champion picks.</dd>
       <dt>Is my data sent anywhere?</dt>
       <dd>Progress and stats live in your browser's local storage. Guesses that aren't close to a listed answer are sent to the judge to check.</dd>
     </dl>
@@ -298,6 +302,7 @@ function goHome() {
   const s = computeStats(today);
   const score = prog ? prog.guesses.reduce((t, g) => t + g.points, 0) : 0;
   world.setMode('home');
+  world.setSeed(`day:${today}`);
   world.setScore(score);
   world.setAnswer('');
   world.setLines(done ? null : score);
@@ -346,6 +351,7 @@ function startDay(day: number, mode: Mode) {
     saveProgress(p);
   }
   session = makeSession(mode, qs as Question[], p);
+  world.setSeed(`day:${day}`);
   world.setScore(totalScore(session));
   resume();
 }
@@ -353,6 +359,7 @@ function startDay(day: number, mode: Mode) {
 function startUnlimited() {
   const qs = randomQuestions(pool);
   session = makeSession('unlimited', qs, { day: 0, ids: qs.map((q) => q.id), guesses: [], startedAt: null, live: false });
+  world.setSeed(`unlimited:${qs.map((q) => q.id).join(',')}`);
   world.setScore(0);
   resume();
 }
@@ -764,12 +771,13 @@ function climbChart(s: Session): string {
   // plot coordinates in percent; the svg stretches, labels are html so they don't
   const x = (k: number) => 4 + (k / n) * 92;
   const y = (score: number) => 4 + (1 - world.ladderPos(score)) * 92;
-  const seat = (r: number) => MAX_SCORE * (1 - Math.sqrt((r - 1) / 1000));
-  const grid = [1001, 500, 200, 50, 1]
-    .map((r) => {
-      const yy = y(r === 1001 ? 0 : seat(r));
-      return { r, yy };
-    });
+  // gridlines at a few ranks, and the two summit landmarks by name
+  const grid = [
+    { label: `#${rankFor(0)}`, yy: y(0) },
+    ...[100, 10].map((r) => ({ label: `#${r}`, yy: y(scoreAt(ratingOfRank(r))) })),
+    { label: 'Pantheon', yy: y(scoreAt(3201)) },
+    { label: 'test', yy: y(MAX_SCORE) },
+  ];
   let cum = 0;
   let d = `M${x(0)} ${y(0).toFixed(2)}`;
   const pts: string[] = [];
@@ -786,7 +794,7 @@ function climbChart(s: Session): string {
   });
   return `<figure class="chart">
     <div class="chart-plot">
-      ${grid.map((g) => `<span class="c-grid" style="top:${g.yy.toFixed(2)}%"><span>#${g.r}</span></span>`).join('')}
+      ${grid.map((g) => `<span class="c-grid" style="top:${g.yy.toFixed(2)}%"><span>${g.label}</span></span>`).join('')}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="c-line" d="${d}" pathLength="1"/></svg>
       <i class="c-dot start" style="left:${x(0)}%;top:${y(0).toFixed(2)}%"></i>
       ${pts.join('')}
@@ -852,7 +860,7 @@ function renderResults() {
         <p class="big-score" aria-label="${score} of ${MAX_SCORE} points"><span class="num">${score}</span><span class="of">/ ${MAX_SCORE}</span></p>
         <p class="big-rank${rank === 1 ? ' top' : ''}"><span class="num">#${rank}</span><span class="of">${rank === 1 ? 'Top of the ladder' : `↑ ${rankFor(0) - rank} places`}</span></p>
       </div>
-      <p class="sub">Final rank on the simulated ladder · rating ${ratingFor(score)} · started at #${rankFor(0)}</p>
+      <p class="sub">Final rating ${ratingFor(score)} on the simulated ladder · started at ${ratingFor(0)} (#${rankFor(0)})</p>
       <div class="band"><p><b>${esc(band.title)}</b> <span class="range">${bandRange(band)} pts</span></p><p class="band-line">${esc(band.line)}</p></div>
       <div class="share-row">
         <button class="btn primary share">Copy result</button>
@@ -911,6 +919,11 @@ async function copy(text: string) {
 // ---------- boot ----------
 
 async function boot() {
+  // real team names for the ladder: nice to have, never blocks the game
+  const teams = fetch(`${import.meta.env.BASE_URL}data/teams.json`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d: { teams?: Team[] } | null) => d?.teams ?? [])
+    .catch(() => [] as Team[]);
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}data/questions.json`, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -918,6 +931,7 @@ async function boot() {
     pool = data.questions;
     byId = new Map(pool.map((q) => [q.id, q]));
     frozenDays = data.days ?? {};
+    world.setTeams(await teams);
   } catch (e) {
     app.innerHTML = `<main class="screen home"><section class="hero"><h1 class="wordmark">Battallion</h1><p class="err">Couldn't load today's prompts (${esc(String(e))}). Check your connection and refresh.</p></section></main>`;
     return;
