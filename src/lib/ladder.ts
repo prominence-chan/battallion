@@ -1,0 +1,242 @@
+// The simulated ladder's numbers, all in one place: how a day's score turns into
+// a rating, how a rating turns into a rank, and the landmark teams that sit at
+// fixed ratings. Self-contained (no DOM) so Node can load it for tests.
+//
+// Tuning: edit SCORE_CURVE (score -> rating) and RANK_CURVE (rating -> teams
+// above you). Both are knot tables; values between knots are interpolated
+// (monotone cubic for the score curve, log-linear for the rank curve), so any
+// monotone set of knots stays smooth and never goes backwards.
+
+export const MAX_POINTS = 700;
+
+/**
+ * Score -> rating. Flat-ish at the bottom (a nudge per easy answer), steady
+ * through the middle, steep at the top: a day of finalist/one-shot answers lands
+ * around Pantheon (3201); the last stretch to 4481 needs champion picks.
+ */
+export const SCORE_CURVE: [score: number, rating: number][] = [
+  [0, 1000],
+  [35, 1170],
+  [80, 1360],
+  [150, 1620],
+  [240, 1960],
+  [340, 2350],
+  [440, 2780],
+  [540, 3201], // Pantheon: six finalists and a lectureplayer (four finalists + three one-shots is #3)
+  [600, 3480],
+  [640, 3720],
+  [670, 3980],
+  [690, 4250],
+  [700, 4481], // test: perfect day only
+];
+
+/**
+ * Rating -> how many teams sit above that rating (continuous). Above Pantheon
+ * there is only test: the void. Below, the ladder thickens fast.
+ */
+export const RANK_CURVE: [rating: number, above: number][] = [
+  [3201, 1], // Pantheon is #2
+  [3099, 2], // Merch Trader #3
+  [3034, 3], // Intercontinental Fish #4
+  [2960, 4],
+  [2800, 6],
+  [2600, 11],
+  [2400, 22],
+  [2200, 42],
+  [2000, 80],
+  [1800, 150],
+  [1600, 280],
+  [1500, 390],
+  [1400, 540],
+  [1300, 720],
+  [1200, 900],
+  [1100, 1060],
+  [1000, 1190],
+  [900, 1290],
+  [800, 1360],
+  [650, 1420],
+];
+
+export const TOP_RATING = 4481;
+/** lowest rating the ladder draws (rivals continue below a fresh start) */
+export const FLOOR_RATING = 700;
+/** minimum rating between two drawn rows (deep ranks get sampled, the summit is every rank) */
+export const ROW_GAP = 15;
+/** rating between the empty rungs drawn in the void above Pantheon */
+export const VOID_STEP = 180;
+
+export type LandmarkKind = 'team' | 'mark';
+
+export interface Landmark {
+  id: string;
+  rating: number;
+  /** team name on the row ('team') or the marker label ('mark') */
+  name: string;
+  /** short caption shown when you pass it */
+  caption: string;
+  /** subtle tag in the competition column */
+  tag: string;
+  kind: LandmarkKind;
+}
+
+/**
+ * Landmarks. Teams are real rows on the ladder; marks are thin rules. Captions
+ * exaggerate a little: it's flavor.
+ */
+export const LANDMARKS: Landmark[] = [
+  { id: 'test', rating: 4481, name: 'test', tag: 'exploit', kind: 'team', caption: 'Highest elo ever. Reached after the competition ended, by exploiting.' },
+  { id: 'pantheon', rating: 3201, name: 'Pantheon', tag: 'cambc ’26', kind: 'team', caption: 'Highest elo ever reached legitimately.' },
+  { id: 'merch-trader', rating: 3099, name: 'Merch Trader', tag: 'FCL', kind: 'team', caption: 'Top of the Florent Code League ladder.' },
+  { id: 'ifish', rating: 3034, name: 'Intercontinental Fish', tag: 'cambc ’26', kind: 'team', caption: 'cambc Autumn’s #1 seed going into Finals.' },
+  { id: 'chad-gdp', rating: 2705, name: 'chad gdp', tag: 'UNSW ’26', kind: 'team', caption: 'UNSW Grand Final champion, at its peak.' },
+  { id: 'smite', rating: 2438, name: 'smite', tag: 'MIT ’22', kind: 'team', caption: 'Top of the 2022 MIT ladder: the highest MIT ladder score on record.' },
+  { id: 'better-efp', rating: 1877, name: 'betterexamplefuncsplayer', tag: 'MIT ’25', kind: 'team', caption: 'examplefuncsplayer, but better. Peaked here after a thousand ranked games.' },
+  { id: 'lectureplayer', rating: 1538, name: 'lectureplayer', tag: 'MIT ’24', kind: 'team', caption: 'The lecture bot. Sits just above the starting line, smugly.' },
+  { id: 'cambc-start', rating: 1500, name: 'Starting rating', tag: '', kind: 'mark', caption: 'Every new cambc team starts at 1500. So does nearly every other ladder.' },
+  { id: 'dev-test', rating: 1250, name: 'dev_test', tag: 'ByteFight ’26', kind: 'team', caption: 'ByteFight’s TA bot. Never once cracked 1500.' },
+  { id: 'examplefuncsplayer', rating: 1173, name: 'examplefuncsplayer', tag: 'reference', kind: 'team', caption: 'Moves randomly, sometimes wins. MIT’s reference player ended 2023 at 1173.' },
+];
+
+// ---------- interpolation ----------
+
+/** Fritsch–Carlson monotone cubic through (xs, ys). */
+function monotone(xs: number[], ys: number[]): (x: number) => number {
+  const n = xs.length;
+  const d: number[] = [];
+  const m: number[] = new Array(n);
+  for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
+  m[0] = d[0];
+  m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) {
+      m[i] = m[i + 1] = 0;
+      continue;
+    }
+    const a = m[i] / d[i];
+    const b = m[i + 1] / d[i];
+    const s = a * a + b * b;
+    if (s > 9) {
+      const t = 3 / Math.sqrt(s);
+      m[i] = t * a * d[i];
+      m[i + 1] = t * b * d[i];
+    }
+  }
+  return (x: number) => {
+    if (x <= xs[0]) return ys[0] + m[0] * (x - xs[0]);
+    if (x >= xs[n - 1]) return ys[n - 1] + m[n - 1] * (x - xs[n - 1]);
+    let i = 0;
+    while (x > xs[i + 1]) i++;
+    const h = xs[i + 1] - xs[i];
+    const t = (x - xs[i]) / h;
+    const t2 = t * t;
+    const t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * ys[i] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * ys[i + 1] + (t3 - t2) * h * m[i + 1];
+  };
+}
+
+const ratingCurve = monotone(
+  SCORE_CURVE.map((k) => k[0]),
+  SCORE_CURVE.map((k) => k[1]),
+);
+
+/** Continuous rating for a (possibly fractional) score. */
+export function ratingAt(score: number): number {
+  return ratingCurve(score);
+}
+
+export const ratingFor = (score: number) => Math.round(ratingAt(score));
+
+/** Inverse of ratingAt (bisection; the curve is monotone). */
+export function scoreAt(rating: number): number {
+  let lo = -400;
+  let hi = MAX_POINTS + 50;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (ratingAt(mid) < rating) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+/** Continuous count of teams strictly above a rating. */
+export function teamsAbove(rating: number): number {
+  if (rating >= TOP_RATING) return 0;
+  if (rating >= RANK_CURVE[0][0]) return 1;
+  const K = RANK_CURVE;
+  for (let i = 0; i < K.length - 1; i++) {
+    const [r0, a0] = K[i];
+    const [r1, a1] = K[i + 1];
+    if (rating >= r1) {
+      const t = (r0 - rating) / (r0 - r1);
+      return Math.exp(Math.log(a0) + t * (Math.log(a1) - Math.log(a0)));
+    }
+  }
+  // below the last knot: keep the last slope
+  const [r0, a0] = K[K.length - 2];
+  const [r1, a1] = K[K.length - 1];
+  return a1 + ((a1 - a0) / (r0 - r1)) * (r1 - rating);
+}
+
+/** Rank for a rating: one more than the teams above it (ties with a row count as passing it). */
+export const rankAtRating = (rating: number) => 1 + Math.ceil(teamsAbove(rating) - 1e-9);
+
+const TEAM_MARKS = () => LANDMARKS.filter((l) => l.kind === 'team').map((l) => ({ rating: l.rating, rank: rankAtRating(l.rating) }));
+let teamMarks: { rating: number; rank: number }[] | null = null;
+
+/**
+ * Rank for a rating, never level with a landmark team still above you
+ * (landmarks sit at their own ratings, slightly off the smooth curve).
+ */
+export function rankAtRatingShown(rating: number): number {
+  teamMarks ??= TEAM_MARKS();
+  let r = rankAtRating(rating);
+  for (const m of teamMarks) if (m.rating > rating + 1e-9) r = Math.max(r, m.rank + 1);
+  return r;
+}
+
+/** Rank for a day's score. */
+export const rankFor = (score: number) => rankAtRatingShown(ratingAt(score));
+
+/** The rating where rank k starts (lowest rating that still holds rank k). */
+export function ratingOfRank(k: number): number {
+  if (k <= 1) return TOP_RATING;
+  if (k === 2) return RANK_CURVE[0][0];
+  // teamsAbove is decreasing in rating: find r with teamsAbove(r) = k - 1
+  let lo = FLOOR_RATING - 600;
+  let hi = RANK_CURVE[0][0];
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (teamsAbove(mid) > k - 1) lo = mid;
+    else hi = mid;
+  }
+  return hi;
+}
+
+/** Ratings of the rows drawn on the ladder (summit first), with their ranks. */
+export function ladderRows(): { rating: number; rank: number; landmark?: Landmark }[] {
+  const rows: { rating: number; rank: number; landmark?: Landmark }[] = [];
+  const teams = LANDMARKS.filter((l) => l.kind === 'team');
+  let k = 1;
+  let last = Infinity;
+  for (;;) {
+    const r = ratingOfRank(k);
+    if (r < FLOOR_RATING) break;
+    if (last - r >= ROW_GAP || k <= 2) {
+      rows.push({ rating: r, rank: k });
+      last = r;
+    }
+    k++;
+  }
+  // landmark teams take their rank's row; generic rows crowding them step aside
+  for (const t of teams) {
+    const rank = rankAtRating(t.rating);
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const row = rows[i];
+      if (!row.landmark && (row.rank === rank || Math.abs(row.rating - t.rating) < ROW_GAP * 0.6)) rows.splice(i, 1);
+    }
+    rows.push({ rating: t.rating, rank, landmark: t });
+  }
+  rows.sort((a, b) => b.rating - a.rating);
+  return rows;
+}
