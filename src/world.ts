@@ -218,6 +218,7 @@ export class World {
           `<span class="r-rank">#${rank}</span><span class="r-name"><span class="r-team">${landmark ? escHtml(landmark.name) : ''}</span><span class="r-tag">${landmark ? escHtml(landmark.tag) : ''}</span></span><span class="r-rt">${Math.round(rating)}</span>`,
         );
       }
+      if (landmark) row.title = landmark.caption;
       frag.appendChild(row);
       return {
         s: scoreAt(rating),
