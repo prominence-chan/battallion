@@ -343,13 +343,15 @@ export interface ScoreBand {
 }
 
 export const BANDS: ScoreBand[] = [
-  { min: 700, title: 'Flawless Victory', line: 'Seven champion picks. The devs would like a word.' },
-  { min: 550, title: 'Grand Finals', line: 'Livestream-worthy. Somebody clip this.' },
-  { min: 430, title: 'Finalist', line: 'You know where the bodies (and the bytecode) are buried.' },
-  { min: 320, title: 'Qualified', line: 'Solid bracket run. Your bot would make the stream.' },
-  { min: 220, title: 'Ladder Grinder', line: 'Respectable elo. Keep scrimming.' },
-  { min: 140, title: 'Sprint Survivor', line: 'You made it past the first sprint.' },
-  { min: 70, title: 'examplefuncsplayer', line: 'It moves randomly and sometimes wins.' },
+  { min: 700, title: 'Flawless Victory', line: 'Seven champion picks. You caught test at 4481, and you didn’t even need an exploit.' },
+  { min: 640, title: 'Into the Void', line: 'Above Pantheon. Nobody has been up here legitimately. Until now?' },
+  { min: 540, title: 'Pantheon Territory', line: 'The highest legit elo ever, matched. Somebody clip this.' },
+  { min: 440, title: 'Grand Finals', line: 'Top ten. Your bot is on the livestream.' },
+  { min: 340, title: 'Finalist', line: 'You know where the bodies (and the bytecode) are buried.' },
+  { min: 240, title: 'Qualified', line: 'Solid bracket run. Top hundred, comfortably.' },
+  { min: 150, title: 'Ladder Grinder', line: 'Respectable elo. Keep scrimming.' },
+  { min: 80, title: 'Sprint Survivor', line: 'You beat examplefuncsplayer and made it past the first sprint.' },
+  { min: 30, title: 'examplefuncsplayer', line: 'It moves randomly and sometimes wins.' },
   { min: 0, title: 'Died on Turn 1', line: 'Exception in thread "main". Try again tomorrow.' },
 ];
 
