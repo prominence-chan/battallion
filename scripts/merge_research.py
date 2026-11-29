@@ -39,6 +39,10 @@ for f in ["mit_history", "algorithms_meta", "cambc_lore", "cross_comp", "other_c
     for q in d["questions"]:
         if q["id"] in DROP or q["id"] in seen: continue
         seen.add(q["id"]); qs.append(q)
+# hand-redone prompts that replace the original research outright
+for f in ["bot_module_v2"]:
+    for nq in json.load(open(R / f"{f}.json"))["questions"]:
+        qs = [nq if q["id"] == nq["id"] else q for q in qs]
 def fixups(q):
     A = q["answers"]
     if q["id"] == "game-action-exception-type":
