@@ -234,7 +234,7 @@ function openHelp() {
     <ul class="tier-list">${rows}</ul>
     <p class="small">Max score ${MAX_SCORE}. A new set unlocks at midnight New York time.</p>
     <h3>Landmarks on the ladder</h3>
-    <ul class="tier-list">${LANDMARKS.map((l) => `<li><span class="tl-name">${esc(l.name)}${l.members?.length ? `<span class="tl-mem">${esc(l.members.join(', '))}</span>` : ''}</span><span class="tl-pts">${l.rating}</span><span class="tl-d">${esc(l.caption)}</span></li>`).join('')}</ul>
+    <ul class="tier-list">${LANDMARKS.map((l) => `<li><span class="tl-name">${esc(l.name)}</span><span class="tl-pts">${l.rating}</span><span class="tl-d">${esc(l.caption)}</span></li>`).join('')}</ul>
     <h3>FAQ</h3>
     <dl class="faq">
       <dt>Do I need exact spelling?</dt>
