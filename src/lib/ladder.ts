@@ -11,8 +11,9 @@ export const MAX_POINTS = 700;
 
 /**
  * Score -> rating. Flat-ish at the bottom (a nudge per easy answer), steady
- * through the middle, steep at the top: a day of finalist/one-shot answers lands
- * around Pantheon (3201); the last stretch to 4481 needs champion picks.
+ * through the middle, steep at the top: six finalists (510) reach Pantheon (3201),
+ * the stretch just above it is gentler, and the last climb to 4481 needs champion
+ * picks (only a perfect 700 gets there).
  */
 export const SCORE_CURVE: [score: number, rating: number][] = [
   [0, 700],
@@ -23,16 +24,16 @@ export const SCORE_CURVE: [score: number, rating: number][] = [
   [205, 1420],
   [240, 1500], // the 1500 start line
   [260, 1538], // lectureplayer
-  [310, 1800],
-  [370, 2150],
-  [430, 2560],
-  [470, 2840],
-  [505, 3010],
-  [540, 3201], // Pantheon: six finalists and a lectureplayer
-  [600, 3480],
-  [640, 3720],
-  [670, 3980],
-  [690, 4250],
+  [305, 1790],
+  [360, 2140],
+  [410, 2500],
+  [450, 2790],
+  [480, 2995],
+  [510, 3201], // Pantheon: six finalists
+  [560, 3420],
+  [610, 3680],
+  [650, 3950],
+  [680, 4220],
   [700, 4481], // test: perfect day only
 ];
 
@@ -69,8 +70,27 @@ export const TOP_RATING = 4481;
 export const FLOOR_RATING = 560;
 /** minimum rating between two drawn rows (deep ranks get sampled, the summit is every rank) */
 export const ROW_GAP = 15;
-/** rating between the empty rungs drawn in the void above Pantheon */
-export const VOID_STEP = 180;
+/** rating from Pantheon up to the first empty rung drawn in the void */
+export const VOID_STEP = 90;
+/** each rung in the void is this much further (in rating) above the last: the void draws compressed, tighter the higher you go */
+export const VOID_GROWTH = 1.35;
+
+/**
+ * Ratings of the empty rungs between Pantheon and test. A handful, spaced wider and
+ * wider so the whole void is only a few rows tall: land just past Pantheon and test
+ * is already on screen above you. Purely visual: the score curve decides who gets there.
+ */
+export function voidRungs(): number[] {
+  const out: number[] = [];
+  let r = RANK_CURVE[0][0];
+  let step = VOID_STEP;
+  while (r + step < TOP_RATING - step * 0.55) {
+    r += step;
+    out.push(r);
+    step *= VOID_GROWTH;
+  }
+  return out;
+}
 
 export type LandmarkKind = 'team' | 'mark';
 

@@ -345,7 +345,7 @@ export interface ScoreBand {
 export const BANDS: ScoreBand[] = [
   { min: 700, title: 'Flawless Victory', line: 'Seven champion picks. You caught test at 4481, and you didn’t even need an exploit.' },
   { min: 640, title: 'Into the Void', line: 'Above Pantheon. Nobody has been up here legitimately. Until now?' },
-  { min: 540, title: 'Pantheon Territory', line: 'The highest legit elo ever, matched. Somebody clip this.' },
+  { min: 510, title: 'Pantheon Territory', line: 'The highest legit elo ever, matched. Somebody clip this.' },
   { min: 440, title: 'Grand Finals', line: 'Top ten. Your bot is on the livestream.' },
   { min: 340, title: 'Finalist', line: 'You know where the bodies (and the bytecode) are buried.' },
   { min: 240, title: 'Qualified', line: 'Solid bracket run. Top hundred, comfortably.' },
