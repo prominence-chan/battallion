@@ -70,26 +70,20 @@ export const TOP_RATING = 4481;
 export const FLOOR_RATING = 560;
 /** minimum rating between two drawn rows (deep ranks get sampled, the summit is every rank) */
 export const ROW_GAP = 15;
-/** rating from Pantheon up to the first empty rung drawn in the void */
-export const VOID_STEP = 90;
-/** each rung in the void is this much further (in rating) above the last: the void draws compressed, tighter the higher you go */
-export const VOID_GROWTH = 1.35;
+/** empty rungs drawn in the void between Pantheon and test: enough that test stays well off-screen through any six rounds (600) */
+export const VOID_ROWS = 36;
+/** after the final answer the void between you and test folds down to this many rows */
+export const FOLD_ROWS = 1.4;
 
 /**
- * Ratings of the empty rungs between Pantheon and test. A handful, spaced wider and
- * wider so the whole void is only a few rows tall: land just past Pantheon and test
- * is already on screen above you. Purely visual: the score curve decides who gets there.
+ * Ratings of the empty rungs between Pantheon and test: evenly spaced, so the void is
+ * a long empty climb and test sits far off-screen above you while you play. Once the
+ * day is done the world folds the unclimbed part of it (see World.fold). Purely
+ * visual: the score curve decides who gets there.
  */
 export function voidRungs(): number[] {
-  const out: number[] = [];
-  let r = RANK_CURVE[0][0];
-  let step = VOID_STEP;
-  while (r + step < TOP_RATING - step * 0.55) {
-    r += step;
-    out.push(r);
-    step *= VOID_GROWTH;
-  }
-  return out;
+  const p = RANK_CURVE[0][0];
+  return Array.from({ length: VOID_ROWS }, (_, i) => p + ((TOP_RATING - p) * (i + 1)) / (VOID_ROWS + 1));
 }
 
 export type LandmarkKind = 'team' | 'mark';

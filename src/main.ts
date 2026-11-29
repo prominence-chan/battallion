@@ -320,6 +320,7 @@ function goHome() {
   world.setMode('home');
   world.setSeed(`day:${today}`);
   world.setScore(score);
+  if (done) world.foldVoid(false);
   world.setAnswer('');
   world.setLines(done ? null : score);
   app.innerHTML = `<main class="screen home enter">
@@ -733,6 +734,21 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
   const main = app.querySelector<HTMLElement>('main')!;
   const nextBtn = app.querySelector<HTMLButtonElement>('.next')!;
   world.setAnswer(miss ? '' : shown);
+  /** after the final answer the void folds up and the card steps aside so test stays in sight */
+  const foldUp = (animate: boolean) => {
+    if (!main.isConnected || world.busy) return;
+    const above = world.foldVoid(animate);
+    if (above === null) return;
+    const ro = main.querySelector<HTMLElement>('.readout')!;
+    const hudEl = main.querySelector<HTMLElement>('.hud');
+    const base = (ro.offsetParent ?? main).getBoundingClientRect().top + ro.offsetTop;
+    const anchor = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--anchor')) || window.innerHeight * 0.7;
+    const room = base - (hudEl ? hudEl.getBoundingClientRect().bottom : 0) - 8;
+    const lift = Math.max(0, Math.min(base + ro.offsetHeight - (anchor - above) + 6, room));
+    if (lift < 1) return;
+    main.style.setProperty('--lift', `${Math.round(lift)}px`);
+    main.classList.add('lifted');
+  };
   const landed = () => {
     main.classList.add('landed');
     nextBtn.classList.remove('ghost');
@@ -744,6 +760,8 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
     }
     paintHud(after);
     if (document.activeElement === document.body || document.activeElement === nextBtn) nextBtn.focus({ preventScroll: true });
+    // a beat to take in the landing, then the ladder folds up
+    if (last) window.setTimeout(() => foldUp(true), reducedMotion() ? 0 : 520);
   };
   if (animate) {
     const flying = launch(from, miss ? '' : shown);
@@ -755,6 +773,7 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
   } else {
     world.setScore(after);
     main.classList.add('landed', 'instant');
+    if (last) foldUp(false);
   }
   let leaving = false;
   const next = () => {
@@ -883,6 +902,7 @@ function renderResults() {
   world.setMode('results');
   world.setLines(null);
   world.setScore(score);
+  world.foldVoid(false);
   world.setAnswer('');
   let run = 0;
   const rows = s.questions

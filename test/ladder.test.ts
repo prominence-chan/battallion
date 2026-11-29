@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LANDMARKS, MAX_POINTS, ladderRows, rankFor, ratingFor, scoreAt, voidRungs } from '../src/lib/ladder.ts';
+import { LANDMARKS, MAX_POINTS, ladderRows, rankFor, ratingFor, scoreAt, voidRungs, VOID_ROWS, FOLD_ROWS } from '../src/lib/ladder.ts';
 import { dealNames, type Team } from '../src/lib/teams.ts';
 import { MAX_SCORE } from '../src/lib/core.ts';
 
@@ -74,12 +74,13 @@ test('team names: real list, half deep, deterministic, no repeats', () => {
   });
 });
 
-test('the void: a few rungs, wider apart the higher they go, test still needs a perfect day', () => {
+test('the void: a long, even climb between Pantheon and test, test still needs a perfect day', () => {
   const r = voidRungs();
-  assert.ok(r.length >= 3 && r.length <= 7, `${r.length} rungs`);
+  assert.equal(r.length, VOID_ROWS);
   const pts = [3201, ...r, 4481];
-  for (let i = 1; i < pts.length; i++) assert.ok(pts[i] > pts[i - 1]);
-  for (let i = 2; i < pts.length - 1; i++) assert.ok(pts[i] - pts[i - 1] > pts[i - 1] - pts[i - 2], 'rungs should spread out going up');
+  const step = (4481 - 3201) / (VOID_ROWS + 1);
+  for (let i = 1; i < pts.length; i++) assert.ok(Math.abs(pts[i] - pts[i - 1] - step) < 1e-6, 'rungs are evenly spaced');
+  assert.ok(FOLD_ROWS > 0 && FOLD_ROWS < 3);
   assert.ok(ratingFor(699) < 4481);
   assert.equal(rankFor(699), 2);
 });

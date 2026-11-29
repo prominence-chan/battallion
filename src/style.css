@@ -258,7 +258,8 @@ button:disabled { cursor: default; }
 .tick { position: absolute; right: 10px; top: 0; width: 5px; border-top: 1px solid rgba(160, 182, 212, 0.22); }
 .tick.major { width: 10px; border-color: rgba(160, 182, 212, 0.42); }
 /* scale break above Pantheon: two short slashes across the ruler, the void above is compressed */
-.tick.brk { width: 12px; right: 9px; height: 7px; margin-top: -3.5px; border: 0; border-top: 1px solid rgba(160, 182, 212, 0.4); border-bottom: 1px solid rgba(160, 182, 212, 0.4); background: var(--bg); transform-origin: center; }
+.tick.brk { display: none; width: 12px; right: 9px; height: 7px; margin-top: -3.5px; border: 0; border-top: 1px solid rgba(160, 182, 212, 0.4); border-bottom: 1px solid rgba(160, 182, 212, 0.4); background: var(--bg); transform-origin: center; opacity: var(--fold, 0); }
+.world.folding .tick.brk, .world.folded .tick.brk { display: block; }
 .world.wide .tick.brk::before { display: none; }
 .tick.lm { width: 16px; right: 8px; margin-top: -1px; border-top: 2px solid var(--lc); opacity: 0.85; }
 .world.wide .tick.lm::before { display: none; }
@@ -713,3 +714,18 @@ button:disabled { cursor: default; }
   }
 }
 @media (prefers-reduced-motion: reduce) { .row .r-note { transition: none; } }
+
+/* the fold: once the day is done the unclimbed void collapses to a crease and test drops into view.
+   Rungs, ticks and the void note inside it fade as they squeeze together. */
+.world .in-fold { opacity: calc(1 - var(--fold, 0)); }
+.crease { display: none; position: absolute; top: 0; left: var(--colL); right: var(--colR); max-width: 720px; margin: 0 auto; height: 0; opacity: var(--fold, 0); pointer-events: none; }
+.world.folding .crease, .world.folded .crease { display: block; }
+.crease::before, .crease::after { content: ''; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%); height: 0; border-top: 1px dashed rgba(160, 182, 212, 0.22); }
+.crease::before { top: -3px; }
+.crease::after { top: 3px; }
+.crease span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); z-index: 1; padding: 0 10px; background: var(--bg); font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(164, 178, 198, 0.55); white-space: nowrap; }
+.world.folded .row.lm-test .r-note { opacity: 0.92; }
+/* the reveal card steps up out of the way so test's row and blurb stay visible above you */
+.reveal.lifted .readout { transform: translateY(calc(-1 * var(--lift, 0px))); transition-duration: 0.45s, 0.95s; }
+.reveal.lifted.instant .readout { transition: none; }
+.world.folded .summit { opacity: 0; }
