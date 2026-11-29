@@ -459,14 +459,16 @@ function renderAsk() {
     </section>
     <div class="fill"></div>
     <footer class="dock">
-      <div class="feedback" aria-live="polite"><p class="fix"></p><p class="tried"></p></div>
       <form class="answer" autocomplete="off">
-        <div class="timer" aria-hidden="true">
-          <svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="19"/><circle class="arc" cx="22" cy="22" r="19" stroke-dasharray="${RING.toFixed(2)}"/></svg>
-          <span class="sec">${ROUND_SECONDS}</span>
+        <div class="feedback" aria-live="polite"><p class="fix"></p><p class="tried"></p></div>
+        <div class="answer-row">
+          <div class="timer" aria-hidden="true">
+            <svg viewBox="0 0 44 44"><circle class="track" cx="22" cy="22" r="19"/><circle class="arc" cx="22" cy="22" r="19" stroke-dasharray="${RING.toFixed(2)}"/></svg>
+            <span class="sec">${ROUND_SECONDS}</span>
+          </div>
+          <input name="a" type="text" maxlength="80" placeholder="Type one answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Your answer" />
+          <button class="btn primary submit" type="submit">Submit</button>
         </div>
-        <input name="a" type="text" maxlength="80" placeholder="Type one answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Your answer" />
-        <button class="btn primary submit" type="submit">Submit</button>
       </form>
     </footer>
   </main>`;
@@ -620,10 +622,10 @@ function launch(from: DOMRect | undefined, text: string): boolean {
   const f = document.createElement('div');
   f.className = 'launch';
   f.textContent = `“${text}”`;
-  f.style.left = `${from.left + 16}px`;
-  f.style.top = `${from.top + from.height / 2 - 11}px`;
+  f.style.left = `${from.left - 2}px`;
+  f.style.top = `${from.top + from.height / 2 - 14}px`;
   document.body.appendChild(f);
-  const dx = to.left - (from.left + 16);
+  const dx = to.left - from.left - 6;
   const dy = to.top + to.height / 2 - (from.top + from.height / 2);
   world.root.classList.add('ans-hidden');
   const a = f.animate(
@@ -632,7 +634,7 @@ function launch(from: DOMRect | undefined, text: string): boolean {
       { transform: `translate(${dx * 0.4}px, ${dy * 0.55 - 30}px) scale(0.95)`, opacity: 1, offset: 0.5 },
       { transform: `translate(${dx}px, ${dy}px) scale(0.82)`, opacity: 1 },
     ],
-    { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' },
+    { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' },
   );
   a.onfinish = () => {
     world.root.classList.remove('ans-hidden');
@@ -655,9 +657,7 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
   const why =
     g.grade === 'miss'
       ? typed
-        ? g.timedOut
-          ? 'Time ran out. Not on the list.'
-          : 'Not on the list.'
+        ? ''
         : 'Time ran out.'
       : g.extra
         ? 'New answer, accepted by the judge.'
@@ -695,11 +695,12 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
       pip.className = `g-${g.grade} pop`;
     }
     paintHud(after);
+    if (document.activeElement === document.body || document.activeElement === nextBtn) nextBtn.focus({ preventScroll: true });
   };
   if (animate) {
     const flying = launch(from, miss ? '' : shown);
     world.climb(before, after, g.grade, {
-      delay: flying ? 420 : 160,
+      delay: flying ? 400 : 160,
       onTick: paintHud,
       onLand: landed,
     });
@@ -729,7 +730,7 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
     next();
   });
   window.scrollTo(0, 0);
-  nextBtn.focus({ preventScroll: true });
+  if (!animate) nextBtn.focus({ preventScroll: true });
 }
 
 // ---------- results ----------
@@ -745,7 +746,7 @@ function fullList(q: Question, g: Guess): string {
       add +
       inTier
         .filter((x) => !reasoned.includes(x))
-        .map(({ a, idx }) => `<li class="${idx === hitIdx ? 'you' : ''}"${a.note ? ` title="${esc(a.note)}"` : ''}>${esc(a.answer)}</li>`)
+        .map(({ a, idx }) => `<li class="${idx === hitIdx ? 'you' : ''}${a.answer.length > 24 ? ' long' : ''}"${a.note ? ` title="${esc(a.note)}"` : ''}>${esc(a.answer)}</li>`)
         .join('');
     const why = reasoned
       .map(({ a, idx }) => `<p class="why"><b class="${idx === hitIdx ? 'you' : ''}">${esc(a.answer)}</b> ${esc(a.gem_reason || a.note || '')}</p>`)
@@ -822,8 +823,8 @@ function renderResults() {
           : '<span class="muted">No answer</span>';
       return `<section class="round" id="round-${i + 1}" tabindex="-1">
         <header>
-          <span class="rd-n">${i + 1}</span>
           <div class="rd-main">
+            <p class="rd-n">Round ${i + 1}</p>
             <p class="rd-q">${esc(q.prompt)}</p>
             <p class="rd-a"><span class="mine">${mine}</span>${tierName(g.grade)}</p>
             ${note && g.grade !== 'gem' ? `<p class="rd-note">${esc(note)}</p>` : ''}
