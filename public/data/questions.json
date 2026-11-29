@@ -7220,9 +7220,9 @@
   },
   {
    "id": "bc-bot-module",
-   "prompt": "Name a class or module you'd find in a top Battlecode bot's source code",
-   "category": "algorithms",
-   "blurb": "XSquare's file lists barely change year to year: Robot, Pathfinding, BugNav, BFS, Explore, Util.",
+   "prompt": "Name a class or module you'd find in a top battlecode bot's source code (any competition)",
+   "category": "cross",
+   "blurb": "Every competition rediscovers Pathfinding, Comms and Util, but only Pantheon shipped their own Voronoi engine.",
    "answers": [
     {
      "answer": "RobotPlayer",
@@ -7232,7 +7232,21 @@
      ],
      "tier": "plankton",
      "gem": false,
-     "note": "Required entry point in every scaffold"
+     "note": "Required MIT Battlecode entry point; in every MIT bot ever"
+    },
+    {
+     "answer": "main",
+     "aliases": [
+      "main.py",
+      "main.cpp",
+      "main.cc",
+      "main.rs",
+      "main.ml",
+      "main.java"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "Entry point for cambc / FCL (main.py with class Player), UNSW (main.cpp), XSquare's BC25/26 Main.java"
     },
     {
      "answer": "Pathfinding",
@@ -7240,72 +7254,89 @@
       "pathfinder",
       "pathfinding.java",
       "pathfinder.java",
+      "pathing",
+      "pathing.py",
+      "pathing.cc",
       "nav",
       "nav.java",
-      "navigation"
+      "nav.h",
+      "navigation",
+      "navigator",
+      "pathfind"
      ],
-     "tier": "schooler",
+     "tier": "plankton",
      "gem": false,
-     "note": "XSquare 2021-2026; TheDuck314 Nav.java"
+     "note": "XSquare Pathfinding 2021-26; 5/4 Musketeers Nav; Pantheon pathing.py (cambc Khaos, FCL); Blue Dragon pathing/"
     },
     {
      "answer": "Comms",
      "aliases": [
       "comm",
       "comms.java",
+      "comms.py",
+      "comms.cc",
+      "comm.java",
       "communication",
+      "communications",
       "communicationmanager",
+      "communicator",
       "messages",
       "messages.java",
-      "comm.java"
+      "messageboard",
+      "radio",
+      "radio.cc"
      ],
-     "tier": "schooler",
+     "tier": "plankton",
      "gem": false,
-     "note": "chenyx512 2024 Comms.java; XSquare Communication.java"
-    },
-    {
-     "answer": "BugNav",
-     "aliases": [
-      "bugnav.java",
-      "bugpath",
-      "bugpath.java",
-      "bug"
-     ],
-     "tier": "schooler",
-     "gem": false,
-     "note": "XSquare BC25/BC26 BugNav.java, Battlecode23 BugPath.java"
-    },
-    {
-     "answer": "BFS",
-     "aliases": [
-      "bfs.java",
-      "bfs20",
-      "localbfs",
-      "bfsmanager"
-     ],
-     "tier": "schooler",
-     "gem": false,
-     "note": "XSquare BFS.java; chenyx512 BFS20.java"
+     "note": "Gone Sharkin' Comms; XSquare Communication(Manager); Pantheon comms.py; TheDuck314 MessageBoard"
     },
     {
      "answer": "Util",
      "aliases": [
       "util.java",
       "utils",
-      "utilities"
+      "utilities",
+      "util.h",
+      "helper",
+      "helpers",
+      "helper.hpp",
+      "helpers.py"
      ],
      "tier": "schooler",
      "gem": false,
-     "note": "In nearly every listing"
+     "note": "In nearly every MIT listing; UNSW toolkit helper.hpp; AlexT101 helpers.py (cambc)"
     },
     {
      "answer": "Constants",
      "aliases": [
-      "constants.java"
+      "constants.java",
+      "constants.py",
+      "commsconstants",
+      "gameplayconstants"
      ],
      "tier": "schooler",
      "gem": false,
-     "note": "XSquare, chenyx512, Gone Fishin'"
+     "note": "XSquare, Gone Sharkin', Gone Fishin', om nom"
+    },
+    {
+     "answer": "Config / tuning params",
+     "aliases": [
+      "config",
+      "config.py",
+      "_config",
+      "_config.py",
+      "params",
+      "params.h",
+      "params.hpp",
+      "tuning",
+      "tuning.h",
+      "tuning.hpp",
+      "weights",
+      "weights.rs"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Pantheon _config.py (Khaos) and params.h (cambc Autumn finals); Leviathan tuning.hpp (UNSW); BF26 Rust bot weights.rs"
     },
     {
      "answer": "Robot (base class)",
@@ -7315,23 +7346,98 @@
       "myrobot",
       "myunit",
       "unit",
+      "unit.java",
+      "bot",
       "bot.java",
-      "unit.java"
+      "bot.cc",
+      "runnablebot",
+      "robotlogic"
      ],
      "tier": "schooler",
      "gem": false,
-     "note": "XSquare's abstract Robot with initTurn/play/endTurn"
+     "note": "XSquare's abstract Robot/MyUnit with initTurn/play/endTurn; Producing Perfection RunnableBot; Pantheon bot.cc (cambc Autumn)"
+    },
+    {
+     "answer": "A unit-type class (Soldier, Carrier, BabyRat...)",
+     "aliases": [
+      "soldier",
+      "miner",
+      "carrier",
+      "launcher",
+      "archon",
+      "headquarters",
+      "headquarter",
+      "hq",
+      "sage",
+      "watchtower",
+      "laboratory",
+      "amplifier",
+      "builder",
+      "builder.py",
+      "mopper",
+      "splasher",
+      "tower",
+      "babyrat",
+      "ratking",
+      "politician",
+      "muckraker",
+      "enlightenment",
+      "beaver",
+      "core.py",
+      "builder_bot"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "One class per unit is the default structure (MIT every year); cambc bots use units/builder.py + units/core.py"
+    },
+    {
+     "answer": "BugNav",
+     "aliases": [
+      "bugnav.java",
+      "bugpath",
+      "bugpath.java",
+      "bug",
+      "bugnavigator",
+      "bugpathing",
+      "bug0",
+      "bug2",
+      "bug.java"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "XSquare BugNav/BugPath; camel_case BugNavigator; Complex Merlin Bug0/Bug2; Blue Dragon bugpathing.py (cambc)"
+    },
+    {
+     "answer": "BFS",
+     "aliases": [
+      "bfs.java",
+      "bfs20",
+      "bfs10",
+      "bfs34",
+      "localbfs",
+      "bfsmanager",
+      "bfs_nav",
+      "bitbfs",
+      "reachability_bfs",
+      "bfsgreedy"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "XSquare BFS/BFSManager; Gone Sharkin' BFS20; 4 Musketeers BFS20/BFS34; Demeter bfs_nav.py (Pantheon, cambc)"
     },
     {
      "answer": "Explore",
      "aliases": [
       "explore.java",
+      "explore.py",
       "explorer",
-      "explorationmanager"
+      "exploration",
+      "explorationmanager",
+      "initial_exploration"
      ],
      "tier": "schooler",
      "gem": false,
-     "note": "XSquare Explore.java; chenyx512 Explorer.java"
+     "note": "XSquare Explore; Gone Sharkin' Explorer; Pantheon explore state; Blue Dragon exploration/"
     },
     {
      "answer": "Micro",
@@ -7339,46 +7445,139 @@
       "micro.java",
       "micromanager",
       "microattacker",
-      "micromanagersoldier"
+      "micromanagersoldier",
+      "attackmicro",
+      "micro.h",
+      "babyratmicro",
+      "kingmicro"
      ],
      "tier": "schooler",
      "gem": false,
-     "note": "XSquare MicroManager; chenyx512 Micro.java"
+     "note": "XSquare MicroManager*; Gone Sharkin' Micro; om nom AttackMicro; conqueror_of_openai micro/ (cambc Autumn)"
     },
     {
-     "answer": "MapData / MapRecorder",
+     "answer": "Symmetry",
+     "aliases": [
+      "symmetrymanager",
+      "symmetrychecker",
+      "symmetry manager",
+      "symmetry.py",
+      "symmetry.hpp",
+      "symmetry.java"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "XSquare SymmetryManager/Checker; 5 Musketeers Symmetry; om nom SymmetryChecker; Blue Dragon symmetry.py; zitian symmetry.hpp (UNSW)"
+    },
+    {
+     "answer": "MapData / MapTracker",
      "aliases": [
       "mapdata",
-      "maprecorder",
       "maptracker",
+      "maprecorder",
       "map.java",
-      "mapanalysis"
+      "map.py",
+      "mapanalysis",
+      "map",
+      "map.h"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "XSquare MapData/MapTracker; Gone Fishin'/Sharkin'/Whalin MapRecorder; TheDuck314 MapAnalysis; Demeter map.py"
+    },
+    {
+     "answer": "map_info",
+     "aliases": [
+      "mapinfo",
+      "map_info.py",
+      "mapinfo.java"
      ],
      "tier": "rare",
      "gem": false,
-     "note": "XSquare MapData/MapTracker; chenyx512 & Gone Fishin' MapRecorder"
+     "note": "Pantheon's bitmasked big-int map layer (cambc Khaos, carried into FCL); also Producing Perfection 2022 MapInfo.java"
+    },
+    {
+     "answer": "World",
+     "aliases": [
+      "world.h",
+      "world.cc",
+      "world.hpp",
+      "world model"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Pantheon model/world.cc (cambc Autumn finals); conqueror_of_openai game/world.h; Leviathan world.hpp (UNSW)"
+    },
+    {
+     "answer": "Combat",
+     "aliases": [
+      "combat.java",
+      "combat.py",
+      "combat.h",
+      "fight",
+      "fight.cc"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "TheDuck314 Combat.java (2015); Complex Merlin Combat; Pantheon Demeter combat.py and combat/fight.cc (cambc Autumn)"
     },
     {
      "answer": "Debug",
      "aliases": [
       "debug.java",
+      "debug.py",
       "debugstring",
-      "indicator manager"
+      "indicator manager",
+      "debugline",
+      "debugline.hpp"
      ],
-     "tier": "rare",
+     "tier": "schooler",
      "gem": false,
-     "note": "TheDuck314 Debug.java; XSquare DebugString"
+     "note": "TheDuck314 Debug; XSquare DebugString; 4/5 Musketeers Debug; zitian debugline.hpp (UNSW)"
     },
     {
-     "answer": "SymmetryManager",
+     "answer": "Log / Logger",
      "aliases": [
-      "symmetry",
-      "symmetrychecker",
-      "symmetry manager"
+      "log",
+      "log.py",
+      "logger",
+      "logger.java",
+      "flog"
      ],
      "tier": "rare",
      "gem": false,
-     "note": "XSquare BC25 SymmetryManager, BC26 SymmetryChecker"
+     "note": "Pantheon log.py (cambc Khaos/FCL); camel_case & confused Logger.java"
+    },
+    {
+     "answer": "AStar",
+     "aliases": [
+      "astar",
+      "a*",
+      "a star",
+      "astar.py",
+      "a_star_nav",
+      "bidirectional_astar",
+      "astar_conveyor"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Blue Dragon albiorix pathing/astar*.py (cambc); Pantheon dragonfruit a_star_nav.py; Pantheon's Starter used A*"
+    },
+    {
+     "answer": "FastIntSet / FastLocSet",
+     "aliases": [
+      "fastintset",
+      "fastlocset",
+      "fastiterableintset",
+      "fastiterablelocset",
+      "fast set",
+      "fastset",
+      "fastlocintmap",
+      "fastintintmap"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "5/4 Musketeers fast lib, copied by Gone Fishin'/Sharkin'/Whalin, SPAARK 2026, XSquare BC26"
     },
     {
      "answer": "FastMath",
@@ -7388,86 +7587,188 @@
      ],
      "tier": "rare",
      "gem": false,
-     "note": "TheDuck314 2016; 4 Musketeers fast lib"
-    },
-    {
-     "answer": "FastIntSet / FastLocSet",
-     "aliases": [
-      "fastintset",
-      "fastlocset",
-      "fastiterableintset",
-      "fastiterablelocset",
-      "fast set"
-     ],
-     "tier": "rare",
-     "gem": false,
-     "note": "4 Musketeers' fast lib, copied by Gone Fishin'; XSquare BC26 FastIntSet"
+     "note": "TheDuck314 2016; Musketeers; Gone Sharkin'; SPAARK 2026"
     },
     {
      "answer": "MovementManager",
      "aliases": [
       "movement manager",
-      "movementmanager",
+      "movement",
+      "movement.java",
       "motion",
       "motion.java"
      ],
      "tier": "rare",
      "gem": false,
-     "note": "XSquare BTC24/BC25/BC26; SPAARK Motion.java"
+     "note": "XSquare BTC24/BC25/BC26; SPAARK Motion.java; confused/Gravy/Complex Merlin Movement"
     },
     {
      "answer": "AttackManager",
      "aliases": [
       "attack manager",
       "attacker",
-      "combat",
-      "combat.java"
+      "attacker.java",
+      "attack",
+      "attack.py"
      ],
      "tier": "rare",
      "gem": false,
-     "note": "XSquare BTC24 AttackManager; TheDuck314 Combat.java"
+     "note": "XSquare BTC24 AttackManager, Attacker 2022/23; Gone Whalin Attacker; Pantheon attack state (cambc)"
     },
     {
      "answer": "SpawnManager",
      "aliases": [
       "spawner",
       "spawn manager",
-      "build order"
+      "spawning",
+      "spawn",
+      "spawn.py",
+      "spawn_plan",
+      "spawn_plan.py"
      ],
      "tier": "rare",
      "gem": false,
-     "note": "XSquare BTC24 SpawnManager; Battlecode23 Spawner"
+     "note": "XSquare BTC24 SpawnManager / BC23 Spawner; Complex Merlin Spawning; Pantheon units/spawn_plan.py (cambc Khaos)"
     },
     {
      "answer": "Cache",
      "aliases": [
-      "cache.java"
+      "cache.java",
+      "ttl cache"
      ],
-     "tier": "deepcut",
+     "tier": "rare",
      "gem": false,
-     "note": "chenyx512 2024"
+     "note": "Producing Perfection 2022/23; Gone Sharkin' 2024; Gone Whalin 2025"
+    },
+    {
+     "answer": "Random / Rng",
+     "aliases": [
+      "random.java",
+      "rng",
+      "rng.py",
+      "randomutils"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Producing Perfection Random.java; SPAARK; Complex Merlin Rng; camel_case RandomUtils; Pantheon FCL rng.py"
+    },
+    {
+     "answer": "VisionManager",
+     "aliases": [
+      "vision manager",
+      "visibletilesmanager",
+      "vision",
+      "vision.py",
+      "vision_v2"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "XSquare BC25/26 (VisibleTilesManager 2023); Pantheon Demeter vision.py (cambc); HTTP 418 vision_v2.py (FCL)"
+    },
+    {
+     "answer": "CommsTemplate / generated comms",
+     "aliases": [
+      "commstemplate",
+      "gen_comms",
+      "comms template"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "4 Musketeers 2023, Gone Sharkin', Gone Whalin: Python-generated bit-packed comms"
+    },
+    {
+     "answer": "BFSUnrolled",
+     "aliases": [
+      "bfsunrolled",
+      "bfs unrolled",
+      "gen_bfs",
+      "bfsvision",
+      "unroller",
+      "virtualbug2unrolled",
+      "gen_pathing"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "5 Musketeers BFSUnrolled20; PP BFSVision; Gone Sharkin' gen_bfs; Complex Merlin unroller: codegen'd bytecode-saving BFS"
+    },
+    {
+     "answer": "Globals",
+     "aliases": [
+      "globals.java",
+      "g.java",
+      "g",
+      "globals.py"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "TheDuck314 2016; camel_case/confused Globals; SPAARK G.java; AlexT101 globals.py (cambc)"
+    },
+    {
+     "answer": "Safety",
+     "aliases": [
+      "safety.cc",
+      "safety.h",
+      "safety.hpp",
+      "brain_safety"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Pantheon model/safety (cambc Autumn finals); zitian safety.hpp (UNSW); Complex Merlin Safety (BC26)"
+    },
+    {
+     "answer": "Draft",
+     "aliases": [
+      "draft.cc",
+      "draft.h",
+      "lineup",
+      "draft_model"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "cambc Autumn champion draft: Pantheon draft/, conqueror_of_openai draft/, cambc-olympus draft/lineup"
+    },
+    {
+     "answer": "Turret classes (turret_gunner etc.)",
+     "aliases": [
+      "turret_gunner",
+      "turret_sentinel",
+      "turret_breach",
+      "turret_launcher",
+      "turret_spike",
+      "gunner",
+      "sentinel",
+      "sentry",
+      "guns",
+      "guns.py"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Pantheon units/turret_*.py (cambc Khaos, FCL); Blue Dragon gunner.py/sentry.py; HTTP 418 guns.py (FCL)"
     },
     {
      "answer": "EnemyTracker",
      "aliases": [
       "enemy tracker",
       "hqtracker",
+      "enemyhqtracker",
+      "enemyhqguesser",
       "radar",
       "radar.java"
      ],
      "tier": "deepcut",
      "gem": false,
-     "note": "chenyx512 EnemyTracker; TheDuck314 Radar.java"
+     "note": "Gone Sharkin' EnemyTracker; XSquare HQTracker; PP EnemyHqGuesser; TheDuck314 Radar"
     },
     {
      "answer": "RoleAssigner",
      "aliases": [
       "role assigner",
-      "roles"
+      "roles",
+      "roles.py"
      ],
      "tier": "deepcut",
      "gem": false,
-     "note": "chenyx512 2024"
+     "note": "Gone Sharkin' 2024 (BC24 1st)"
     },
     {
      "answer": "KillRecorder",
@@ -7476,28 +7777,146 @@
      ],
      "tier": "deepcut",
      "gem": false,
-     "note": "chenyx512 2024"
+     "note": "Gone Sharkin' 2024"
     },
     {
      "answer": "IfSorting",
      "aliases": [
       "ifsorting.java",
-      "if sort"
-     ],
-     "tier": "deepcut",
-     "gem": true,
-     "note": "XSquare Battlecode23",
-     "gem_reason": "The if-sort folk trick existing as an actual file in XSquare's 2023 bot is a perfect reward for repo spelunkers."
-    },
-    {
-     "answer": "VisionManager",
-     "aliases": [
-      "vision manager",
-      "visibletilesmanager"
+      "if sort",
+      "if sorting"
      ],
      "tier": "deepcut",
      "gem": false,
-     "note": "XSquare BC25/BC26; VisibleTilesManager 2023"
+     "note": "XSquare Battlecode23"
+    },
+    {
+     "answer": "LambdaUtil",
+     "aliases": [
+      "lambda util",
+      "lambdautil.java"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Producing Perfection 2022/23, Gone Sharkin', Gone Whalin, SPAARK 2026"
+    },
+    {
+     "answer": "WellTracker",
+     "aliases": [
+      "well tracker"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Producing Perfection 2023 (BC23 1st)"
+    },
+    {
+     "answer": "SectorDatabase",
+     "aliases": [
+      "sector database",
+      "sectorinfo"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "4 Musketeers 2023"
+    },
+    {
+     "answer": "FastQueue",
+     "aliases": [
+      "fasterqueue",
+      "fastminqueue",
+      "fastqueuewithremove",
+      "fastmaplocationqueue"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5/4 Musketeers; Producing Perfection 2023"
+    },
+    {
+     "answer": "NeighborTracker / MaskLoad",
+     "aliases": [
+      "neighbortracker",
+      "neighborloader",
+      "maskload",
+      "tileloader"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "om nom 2023/2024; Om Nom 2025 TileLoader"
+    },
+    {
+     "answer": "GreedyPath",
+     "aliases": [
+      "greedy path",
+      "greedynav"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "om nom 2023/24; Complex Merlin GreedyNav"
+    },
+    {
+     "answer": "Heist",
+     "aliases": [
+      "heist.java"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "om nom 2024 (flag stealing)"
+    },
+    {
+     "answer": "BellmanFordNavigator",
+     "aliases": [
+      "bellmanford",
+      "bellman ford navigator",
+      "generate_bellman_ford"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "camel_case 2024; confused 2025"
+    },
+    {
+     "answer": "FlagManager",
+     "aliases": [
+      "flag manager",
+      "flagmicro"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Gone Sharkin' 2024; om nom FlagMicro"
+    },
+    {
+     "answer": "TrapManager / StunManager",
+     "aliases": [
+      "trapmanager",
+      "stunmanager",
+      "trapmicro"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "XSquare BTC24; om nom 2024"
+    },
+    {
+     "answer": "HealManager",
+     "aliases": [
+      "heal manager",
+      "heal",
+      "heal.py",
+      "heal_builders"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "XSquare BTC24; Pantheon heal state (cambc); Blue Dragon heal_builders.py"
+    },
+    {
+     "answer": "ObjectiveManager / GoalManager",
+     "aliases": [
+      "objectivemanager",
+      "goalmanager",
+      "goal",
+      "goal manager"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "XSquare BTC24; The Kragle 2025"
     },
     {
      "answer": "MapLocationHashSet",
@@ -7512,7 +7931,8 @@
     {
      "answer": "Supply",
      "aliases": [
-      "supply.java"
+      "supply.java",
+      "botsupplyrunner"
      ],
      "tier": "deepcut",
      "gem": false,
@@ -7530,7 +7950,8 @@
     {
      "answer": "AntiTurtleCharge",
      "aliases": [
-      "anti turtle charge"
+      "anti turtle charge",
+      "antiturtlechargeplan"
      ],
      "tier": "deepcut",
      "gem": false,
@@ -7543,77 +7964,429 @@
      ],
      "tier": "deepcut",
      "gem": true,
-     "note": "XSquare BC26, for tracking the NPC cats",
-     "gem_reason": "Most fun filename of 2026: a whole class devoted to spying on cats."
+     "note": "XSquare BC26 (Old But Gold), for tracking the NPC cats",
+     "gem_reason": "Most fun filename of 2026: a whole class devoted to spying on the cats."
     },
     {
      "answer": "SqueakManager",
      "aliases": [
-      "squeak manager"
+      "squeak manager",
+      "squeak",
+      "squeakinfo"
      ],
      "tier": "deepcut",
      "gem": false,
-     "note": "XSquare BC26"
+     "note": "XSquare BC26; Complex Merlin; uravt Squeak/SqueakInfo"
     },
     {
      "answer": "ThrowManager",
      "aliases": [
       "throwhelper",
-      "throw manager"
+      "throw manager",
+      "throwing",
+      "throwrat"
      ],
      "tier": "deepcut",
      "gem": false,
-     "note": "XSquare BC26 (rat throwing)"
+     "note": "XSquare BC26 (rat throwing); Complex Merlin Throwing"
     },
     {
-     "answer": "TrapManager / StunManager",
+     "answer": "KingMaker / KingSacrifice",
      "aliases": [
-      "trapmanager",
-      "stunmanager"
+      "kingmaker",
+      "kingsacrifice",
+      "morekings"
      ],
      "tier": "deepcut",
      "gem": false,
-     "note": "XSquare BTC24"
+     "note": "The Complex Merlin 2026"
     },
     {
-     "answer": "HealManager",
+     "answer": "ActionNetwork",
      "aliases": [
-      "heal manager"
+      "action network",
+      "movementnetwork",
+      "convolution",
+      "mapconvolutionencoder"
      ],
      "tier": "deepcut",
      "gem": false,
-     "note": "XSquare BTC24"
+     "note": "ProofOfConcept 2026: a neural-net bot in Java"
     },
     {
-     "answer": "FlagManager",
+     "answer": "voronoi_core",
      "aliases": [
-      "flag manager"
+      "voronoi core",
+      "voronoi",
+      "voronoicore"
      ],
      "tier": "deepcut",
-     "gem": false,
-     "note": "chenyx512 2024 (capture the flag)"
+     "gem": true,
+     "note": "Team Pantheon's computational geometry engine (cambc spring 2026, Khaos/Hades) feeding chokepoint detection",
+     "gem_reason": "Team Pantheon rewrote an entire computational geometry engine themselves (restructuring the Foronoi algorithm from scratch) because outside libraries are banned."
     },
     {
-     "answer": "Globals",
+     "answer": "geometry_core",
      "aliases": [
-      "globals.java",
-      "g.java"
+      "geometry core",
+      "geometry",
+      "geometry.py",
+      "geom",
+      "geom.py"
      ],
      "tier": "deepcut",
      "gem": false,
-     "note": "TheDuck314 2016 static globals class"
+     "note": "Pantheon's raster geometry layer beside voronoi_core (cambc Khaos); HTTP 418 geometry.py (FCL)"
+    },
+    {
+     "answer": "chokepoint",
+     "aliases": [
+      "chokepoint.py",
+      "chokepoints",
+      "chokepoint detection"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon Khaos (cambc 2026 Grand Finals winner)"
+    },
+    {
+     "answer": "turret_priority",
+     "aliases": [
+      "turret priority",
+      "turret_priority.py"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon target-priority scoring (cambc Khaos, FCL)"
+    },
+    {
+     "answer": "harvest",
+     "aliases": [
+      "harvest.py",
+      "harvest_ore",
+      "farm",
+      "farm.cc",
+      "harvest.hpp",
+      "harvest.cc"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Pantheon harvest state (cambc); Blue Dragon harvest_ore.py; Pantheon farm.cc (Autumn); zitian harvest.hpp (UNSW)"
+    },
+    {
+     "answer": "route",
+     "aliases": [
+      "route.py",
+      "routing",
+      "routing.cc"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon conveyor-route state (cambc Khaos); cambc-olympus nav/routing.cc"
+    },
+    {
+     "answer": "disrupt / sabotage",
+     "aliases": [
+      "disrupt",
+      "disrupt.py",
+      "sabotage",
+      "sabotage.py",
+      "conveyor_attack",
+      "intercept"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon Lethe sabotage / Khaos disrupt; Blue Dragon conveyor_attack.py"
+    },
+    {
+     "answer": "chatgpt_bidirection_astar",
+     "aliases": [
+      "chatgpt astar",
+      "gemini_astar_bidirectional"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Blue Dragon albiorix pathing/ (cambc 2026) - yes, really"
+    },
+    {
+     "answer": "strategies",
+     "aliases": [
+      "strategy",
+      "strategies.py",
+      "strategy_methods",
+      "strategy.rs"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Team Muteki uewomirudake (cambc 2026 finalist); BF26 Rust bot strategy.rs"
+    },
+    {
+     "answer": "payg",
+     "aliases": [
+      "payg.py",
+      "pay as you go"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon FCL bot: pay-as-you-go cost bookkeeping"
+    },
+    {
+     "answer": "chip_solve",
+     "aliases": [
+      "chip solve",
+      "chip_solve.py",
+      "chip_lookup",
+      "chip_tables"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon FCL: exact retrograde solver for the chip endgame"
+    },
+    {
+     "answer": "conveyor_plan",
+     "aliases": [
+      "conveyor plan",
+      "conveyor_plan.py"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon FCL: Steiner-tree conveyor plan sent over comms"
+    },
+    {
+     "answer": "relaygeom",
+     "aliases": [
+      "relay",
+      "relay.py",
+      "relaygeom.py"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon FCL launcher-relay geometry (port of team Tyr's relay)"
+    },
+    {
+     "answer": "ringcut / ringhold",
+     "aliases": [
+      "ringcut",
+      "ringhold",
+      "ringcut.py"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon FCL builder states for cutting/sealing the enemy core ring"
+    },
+    {
+     "answer": "hivemind",
+     "aliases": [
+      "hivemind.py",
+      "hive mind"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Team HTTP 418 (FCL 2026 Stockholm finalist)"
+    },
+    {
+     "answer": "mapdb / hardcoded map tables",
+     "aliases": [
+      "mapdb",
+      "mapdb.hpp",
+      "hardcode",
+      "herberts_hardcoding",
+      "mapdata.py"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Leviathan mapdb.hpp (UNSW); Tyr's mapdata.py (FCL); herberts_hardcoding.py (Pantheon pong, cambc)"
+    },
+    {
+     "answer": "Opening book",
+     "aliases": [
+      "book",
+      "book.cc",
+      "opening",
+      "openers",
+      "opener",
+      "open_plan"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Pantheon book/ and open_plan (cambc Autumn 2026 winner); Tyr openers (FCL)"
+    },
+    {
+     "answer": "turn_order",
+     "aliases": [
+      "turn order",
+      "ordering",
+      "turn_order.cc"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon model/turn_order (cambc Autumn finals); conqueror_of_openai; cambc-olympus turn/ordering"
+    },
+    {
+     "answer": "bank",
+     "aliases": [
+      "bank.cc",
+      "banking",
+      "bank_engine"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon economy/bank.cc; conqueror_of_openai brain/banking (cambc Autumn)"
+    },
+    {
+     "answer": "shop",
+     "aliases": [
+      "shop.cc",
+      "shop.h",
+      "items"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon economy/shop.cc; conqueror_of_openai shop.h; cambc-olympus items (cambc Autumn)"
+    },
+    {
+     "answer": "camps",
+     "aliases": [
+      "camps.cc",
+      "camp_monolith",
+      "camp_clearing",
+      "camp_siege"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon / conqueror_of_openai / cambc-olympus (cambc Autumn)"
+    },
+    {
+     "answer": "fight_sim",
+     "aliases": [
+      "fight sim",
+      "fightmodel",
+      "fightmodel2",
+      "fight_sim.cc"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "cambc-olympus threat/fight_sim; conqueror_of_openai fightmodel2 (cambc Autumn)"
+    },
+    {
+     "answer": "enemy_reach",
+     "aliases": [
+      "enemy reach",
+      "reach",
+      "reach.cc",
+      "enemy_reach.hpp"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon cambc Autumn finals; zitian enemy_reach.hpp (UNSW)"
+    },
+    {
+     "answer": "escape",
+     "aliases": [
+      "escape.cc",
+      "escape.hpp",
+      "flee",
+      "retreat"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Pantheon cambc Autumn finals; zitian escape.hpp (UNSW); SPAARK 2026 Flee/Retreat"
+    },
+    {
+     "answer": "gossip / sonar",
+     "aliases": [
+      "gossip",
+      "gossip.hpp",
+      "sonar",
+      "sonarkey",
+      "sonarkey.hpp",
+      "listen"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "zitian UNSW Battlecode 2026 (sonar comms)"
+    },
+    {
+     "answer": "rooms",
+     "aliases": [
+      "rooms.hpp",
+      "roomsplit",
+      "roomexit"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "zitian UNSW 2026"
+    },
+    {
+     "answer": "ram / rammodel",
+     "aliases": [
+      "ram",
+      "rammodel",
+      "ram.hpp"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "zitian UNSW 2026"
+    },
+    {
+     "answer": "PlayerController",
+     "aliases": [
+      "controller",
+      "controller.py",
+      "player controller",
+      "controller_impl"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight's required class in controller.py (nosindawoo, 4th ByteFight 2025)"
+    },
+    {
+     "answer": "beam_search",
+     "aliases": [
+      "beam search",
+      "beam_eval",
+      "beam_gen_moves"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "ByteFight 2026 Rust bot (Ashwagandhae)"
+    },
+    {
+     "answer": "evaluator",
+     "aliases": [
+      "eval",
+      "evaluation",
+      "evaluator.rs"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "ByteFight 2026 Rust bot; staple of every game-tree bot"
     }
    ],
    "sources": [
-    "https://github.com/IvanGeffner (battlecode2021/thirtyone, BC22/wammawink, Battlecode23/fortytwo, BTC24, BC25/basic45, BC26/basic51)",
-    "https://github.com/chenyx512/battlecode24/tree/main/src/bot1",
-    "https://github.com/maxwelljones14/BattleCode2023/tree/main/src/MPWorking/fast",
-    "https://github.com/carlguo866/battlecode23-gonefishin",
+    "https://github.com/battlecode-archive (2022-2026 finalist repos: Producing Perfection, 4/5 Musketeers, om nom, Gone Fishin'/Sharkin'/Whalin, camel_case, confused, The Kragle, SPAARK, Just Woke Up, Old But Gold, The Complex Merlin, ProofOfConcept)",
+    "https://github.com/IvanGeffner (battlecode2021, BC22, Battlecode23, BTC24, BC25, BC26)",
+    "https://github.com/chenyx512/battlecode24",
     "https://github.com/TheDuck314/battlecode2015",
     "https://github.com/TheDuck314/battlecode2016",
-    "https://battlecode.org/assets/files/battlecode-guide-xsquare.pdf",
-    "https://battlecode.org/assets/files/postmortem-2025-spaark.pdf",
-    "https://battlecode.org/assets/files/postmortem-2025-the-kragle.pdf"
+    "https://github.com/uravt/Battlecode26",
+    "https://battlecode.org/assets/files/postmortem-2026-generalized-strokes-theorem.pdf",
+    "https://github.com/HerbertTheBird/Cambridge-Battlecode (Pantheon cambc 2026: Khaos, Hades, Lethe, Demeter, Artemis; postmortem)",
+    "/Users/yufan/Downloads/Hades (local Hades with voronoi_core)",
+    "/Users/yufan/Desktop/Development/FlorentCodeLeague/postmortem.pdf",
+    "https://github.com/AlexT101/cambc-autumn (Pantheon, cambc Autumn 2026 winner)",
+    "https://github.com/AlexT101/battlecode26-cam",
+    "/Users/yufan/Desktop/Development/cambc-olympus-oss",
+    "https://github.com/hphehe/CambridgeBattlecode",
+    "https://github.com/lxorb/muteki",
+    "https://github.com/BenjaminKovacs/Blue-Dragon-2026-Cambridge-Battlecode",
+    "/Users/yufan/Desktop/Development/FlorentCodeLeague/bots",
+    "https://github.com/HerbertTheBird/FlorentCodeLeague",
+    "https://github.com/slowTake/FCL2026-Finalist-Bot",
+    "https://github.com/zitianqin/unsw-battlecode-2026",
+    "https://github.com/jemankalita/UNSW-BATTLECODE-2026",
+    "https://github.com/chethasp/nosindawoo-bytefight-2025",
+    "https://github.com/Ashwagandhae/bytefight-26"
    ]
   },
   {
