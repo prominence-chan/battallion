@@ -48,8 +48,8 @@ export const MAX_SCORE = ROUNDS * GRADE_INFO.gem.points;
 
 // ---------- wrong-guess clock ----------
 // Each wrong guess in a row takes a little more off the clock, and once you've missed NO_PAUSE_AFTER
-// in a row the clock stops pausing while the judge checks, so spamming guesses can't stall a round.
-// The streak is per round: it resets when the round ends (a correct answer, or the clock).
+// in a row the clock stops pausing while the judge checks, so spamming guesses can't stall a prompt.
+// The streak is per prompt: it resets when that prompt ends (a correct answer, or the clock).
 
 export const PENALTY_STEP_MS = 300;
 export const PENALTY_MAX_MS = 3000;
