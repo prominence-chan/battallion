@@ -7,7 +7,7 @@ import { MAX_SCORE } from '../src/lib/core.ts';
 
 test('score -> rating curve', () => {
   assert.equal(MAX_POINTS, MAX_SCORE);
-  assert.equal(ratingFor(0), 1000);
+  assert.equal(ratingFor(0), 700);
   assert.equal(ratingFor(700), 4481); // only a perfect day reaches test
   assert.ok(ratingFor(685) < 4481);
   // a day of finalist and one-shot answers lands around Pantheon
