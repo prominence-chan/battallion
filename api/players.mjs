@@ -1,0 +1,294 @@
+// Player accounts and the daily player ladder (routed from index.mjs).
+//
+// Sign-in: GET /auth/<provider>?o=<site origin> sets a short nonce cookie and redirects to Discord or
+// Google; GET /auth/<provider>/callback checks the signed state against that cookie, swaps the code for
+// the provider's user id, upserts the user, and sends the browser back to <origin>/#auth=<session>.
+// We keep only the provider and its user id (no email, no name), plus the nickname you pick.
+//
+// POST /me {session}                       -> {nick, provider, today}
+// POST /nick {session, nick}               -> {nick} (unique, checked, case/punctuation-insensitive)
+// POST /submit {session, token, day, ids, guesses} -> {nick, score, grades, already?}
+//      today's set only; needs the judge session token (same address, same day); the score is re-graded here
+// POST /board {day}                        -> {day, players: [{nick, score}]}
+//
+// Table battallion-players (pk, sk): u#<uid>/p the user, n#<nick key>/n a nickname claim, d#<day>/<uid> a score.
+// Secrets come from SSM under /battallion/ (see loadConfig).
+import { randomBytes } from 'node:crypto';
+import {
+  DynamoDBClient,
+  GetItemCommand,
+  QueryCommand,
+  PutItemCommand,
+  UpdateItemCommand,
+  DeleteItemCommand,
+  TransactWriteItemsCommand,
+} from '@aws-sdk/client-dynamodb';
+import { SSMClient, GetParametersByPathCommand } from '@aws-sdk/client-ssm';
+import { PROVIDERS, authorizeUrl, checkNick, googleSub, returnOrigin, sign, signSession, unsign, verifySession, STATE_TTL } from './accounts.mjs';
+import { addrKey, verifyToken } from './lib.mjs';
+import { gradeDay } from './score.mjs';
+import { todayNumber } from './core.mjs';
+
+const TABLE = 'battallion-players';
+const ddb = new DynamoDBClient({ region: 'us-east-1' });
+const ssm = new SSMClient({ region: 'us-east-1' });
+const SUBMIT_DAY = Number(process.env.SUBMIT_DAY ?? 12); // score submissions per address bucket per day
+const NICK_DAY = 12; // nickname changes per user per day
+const AUTH_MIN = 20; // sign-ins started per address bucket per minute
+const BOARD_CAP = 400;
+
+const json = (code, body) => ({ statusCode: code, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }, body: JSON.stringify(body) });
+const go = (location, cookies = []) => ({ statusCode: 302, headers: { location, 'cache-control': 'no-store' }, cookies, body: '' });
+
+// ---------- config ----------
+
+let cfg = null;
+/** /battallion/auth/secret, /battallion/auth/base, /battallion/oauth/<provider>/client_id|client_secret */
+async function loadConfig() {
+  if (cfg) return cfg;
+  const out = {};
+  let next;
+  do {
+    const r = await ssm.send(new GetParametersByPathCommand({ Path: '/battallion/', Recursive: true, WithDecryption: true, NextToken: next }));
+    for (const p of r.Parameters ?? []) out[p.Name.replace('/battallion/', '')] = p.Value;
+    next = r.NextToken;
+  } while (next);
+  cfg = {
+    secret: out['auth/secret'],
+    base: (out['auth/base'] ?? '').replace(/\/$/, ''),
+    discord: { id: out['oauth/discord/client_id'], secret: out['oauth/discord/client_secret'] },
+    google: { id: out['oauth/google/client_id'], secret: out['oauth/google/client_secret'] },
+  };
+  return cfg;
+}
+
+// ---------- OAuth ----------
+
+const cookieOf = (event, name) => {
+  for (const c of event.cookies ?? []) {
+    const i = c.indexOf('=');
+    if (i > 0 && c.slice(0, i).trim() === name) return c.slice(i + 1).trim();
+  }
+  return null;
+};
+const NONCE = 'bt_oauth';
+const setNonce = (n) => `${NONCE}=${n}; Path=/; Max-Age=${STATE_TTL}; HttpOnly; Secure; SameSite=Lax`;
+const clearNonce = `${NONCE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
+
+export async function oauthGet(event, { bump }) {
+  const c = await loadConfig();
+  const m = /^\/auth\/(discord|google)(\/callback)?$/.exec(event.rawPath);
+  const q = event.queryStringParameters ?? {};
+  if (!m || !c.secret || !c.base) return json(404, { error: 'not found' });
+  const provider = m[1];
+  const app = c[provider];
+  if (!app.id || !app.secret) return json(503, { error: `${provider} sign-in is not set up` });
+  const redirectUri = `${c.base}/auth/${provider}/callback`;
+
+  if (!m[2]) {
+    const addr = addrKey(event.requestContext?.http?.sourceIp);
+    if ((await bump(`as:${addr}:${new Date().toISOString().slice(0, 16)}`, 120)) > AUTH_MIN) return json(429, { error: 'slow down' });
+    const n = randomBytes(16).toString('base64url');
+    const state = sign(c.secret, 'bst', { p: provider, n, o: returnOrigin(q.o), e: Math.floor(Date.now() / 1000) + STATE_TTL });
+    return go(authorizeUrl(provider, { clientId: app.id, redirectUri, state }), [setNonce(n)]);
+  }
+
+  // callback
+  const st = unsign(c.secret, 'bst', q.state);
+  const origin = returnOrigin(st?.o);
+  const fail = (why) => go(`${origin}/#auth_error=${encodeURIComponent(why)}`, [clearNonce]);
+  if (!st || st.p !== provider) return fail('expired');
+  if (cookieOf(event, NONCE) !== st.n) return fail('cookie');
+  if (q.error || !q.code) return fail(q.error === 'access_denied' ? 'cancelled' : 'denied');
+  let id;
+  try {
+    const tr = await fetch(PROVIDERS[provider].token, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
+      body: new URLSearchParams({ client_id: app.id, client_secret: app.secret, grant_type: 'authorization_code', code: q.code, redirect_uri: redirectUri }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const tj = await tr.json();
+    if (!tr.ok) throw new Error(`token ${tr.status} ${tj.error ?? ''}`);
+    if (provider === 'google') id = googleSub(tj.id_token, app.id);
+    else {
+      const ur = await fetch('https://discord.com/api/users/@me', { headers: { authorization: `Bearer ${tj.access_token}` }, signal: AbortSignal.timeout(8000) });
+      const uj = await ur.json();
+      if (ur.ok && typeof uj.id === 'string' && /^\d{1,30}$/.test(uj.id)) id = uj.id;
+      // the access token isn't needed again: revoke it (best effort)
+      fetch('https://discord.com/api/oauth2/token/revoke', {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ client_id: app.id, client_secret: app.secret, token: tj.access_token }),
+        signal: AbortSignal.timeout(3000),
+      }).catch(() => {});
+    }
+  } catch (e) {
+    console.log('oauth', provider, String(e));
+    return fail('provider');
+  }
+  if (!id) return fail('provider');
+  const uid = `${provider}:${id}`;
+  const now = new Date().toISOString();
+  await ddb.send(
+    new UpdateItemCommand({
+      TableName: TABLE,
+      Key: { pk: { S: `u#${uid}` }, sk: { S: 'p' } },
+      UpdateExpression: 'SET provider = :p, seen = :now, created = if_not_exists(created, :now)',
+      ExpressionAttributeValues: { ':p': { S: provider }, ':now': { S: now } },
+    }),
+  );
+  return go(`${origin}/#auth=${signSession(c.secret, uid)}`, [clearNonce]);
+}
+
+// ---------- JSON routes ----------
+
+async function user(uid) {
+  const r = await ddb.send(new GetItemCommand({ TableName: TABLE, Key: { pk: { S: `u#${uid}` }, sk: { S: 'p' } }, ConsistentRead: true }));
+  return r.Item ?? null;
+}
+
+async function entry(day, uid) {
+  const r = await ddb.send(new GetItemCommand({ TableName: TABLE, Key: { pk: { S: `d#${day}` }, sk: { S: uid } }, ConsistentRead: true }));
+  return r.Item ? { score: Number(r.Item.score.N), grades: JSON.parse(r.Item.grades?.S ?? '[]'), nick: r.Item.nick.S } : null;
+}
+
+const boardCache = new Map();
+async function board(day) {
+  const hit = boardCache.get(day);
+  if (hit && Date.now() - hit.at < 8000) return hit.players;
+  const players = [];
+  let start;
+  do {
+    const r = await ddb.send(
+      new QueryCommand({
+        TableName: TABLE,
+        KeyConditionExpression: 'pk = :pk',
+        ExpressionAttributeValues: { ':pk': { S: `d#${day}` } },
+        ProjectionExpression: 'nick, score',
+        ExclusiveStartKey: start,
+      }),
+    );
+    for (const it of r.Items ?? []) players.push({ nick: it.nick.S, score: Number(it.score.N) });
+    start = r.LastEvaluatedKey;
+  } while (start && players.length < 5000);
+  players.sort((a, b) => b.score - a.score || a.nick.localeCompare(b.nick));
+  const top = players.slice(0, BOARD_CAP);
+  boardCache.set(day, { at: Date.now(), players: top });
+  return top;
+}
+
+async function setNick(uid, u, nick, key, day) {
+  const old = u.nickKey?.S;
+  if (old === key && u.nick?.S === nick) return;
+  try {
+    await ddb.send(
+      new TransactWriteItemsCommand({
+        TransactItems: [
+          {
+            Put: {
+              TableName: TABLE,
+              Item: { pk: { S: `n#${key}` }, sk: { S: 'n' }, uid: { S: uid } },
+              ConditionExpression: 'attribute_not_exists(pk) OR uid = :u',
+              ExpressionAttributeValues: { ':u': { S: uid } },
+            },
+          },
+          {
+            Update: {
+              TableName: TABLE,
+              Key: { pk: { S: `u#${uid}` }, sk: { S: 'p' } },
+              UpdateExpression: 'SET nick = :n, nickKey = :k',
+              ConditionExpression: 'attribute_exists(pk)',
+              ExpressionAttributeValues: { ':n': { S: nick }, ':k': { S: key } },
+            },
+          },
+        ],
+      }),
+    );
+  } catch (e) {
+    if (e.name === 'TransactionCanceledException') return 'That name is taken.';
+    throw e;
+  }
+  if (old && old !== key) {
+    await ddb
+      .send(new DeleteItemCommand({ TableName: TABLE, Key: { pk: { S: `n#${old}` }, sk: { S: 'n' } }, ConditionExpression: 'uid = :u', ExpressionAttributeValues: { ':u': { S: uid } } }))
+      .catch(() => {});
+  }
+  // today's row on the ladder follows the rename
+  await ddb
+    .send(
+      new UpdateItemCommand({
+        TableName: TABLE,
+        Key: { pk: { S: `d#${day}` }, sk: { S: uid } },
+        UpdateExpression: 'SET nick = :n',
+        ConditionExpression: 'attribute_exists(pk)',
+        ExpressionAttributeValues: { ':n': { S: nick } },
+      }),
+    )
+    .then(() => boardCache.delete(day))
+    .catch(() => {});
+}
+
+export async function playerRoute(path, body, { addr, day, bump, questionData, acceptedExtras, tokenSecret }) {
+  const today = todayNumber();
+  if (path === '/board') {
+    const d = Number(body.day);
+    if (!Number.isInteger(d) || d < 1 || d > today) return json(400, { error: 'bad day' });
+    return json(200, { day: d, players: await board(d) });
+  }
+
+  const c = await loadConfig();
+  const uid = verifySession(c.secret, body.session);
+  if (!uid) return json(401, { error: 'signed out' });
+  const u = await user(uid);
+  if (!u) return json(401, { error: 'signed out' });
+  const provider = u.provider?.S ?? uid.split(':')[0];
+
+  if (path === '/me') return json(200, { nick: u.nick?.S ?? null, provider, today: await entry(today, uid) });
+
+  if (path === '/nick') {
+    const chk = checkNick(body.nick);
+    if (!chk.ok) return json(400, { error: chk.error });
+    if ((await bump(`nk:${uid}:${day}`, 2 * 86400)) > NICK_DAY) return json(429, { error: 'Too many renames today.' });
+    const err = await setNick(uid, u, chk.nick, chk.key, today);
+    if (err) return json(409, { error: err });
+    return json(200, { nick: chk.nick });
+  }
+
+  if (path === '/submit') {
+    const nick = u.nick?.S;
+    if (!nick) return json(409, { error: 'pick a nickname first' });
+    if (body.day !== today) return json(400, { error: 'only today’s set goes on the ladder' });
+    const tok = verifyToken(tokenSecret, body.token, { addr, day });
+    if (!tok.ok || tok.t.m !== 'daily') return json(401, { error: 'token', reason: tok.ok ? 'mode' : tok.reason });
+    const have = await entry(today, uid);
+    if (have) return json(200, { ...have, nick: have.nick, already: true });
+    if ((await bump(`sd:${addr}:${day}`, 2 * 86400)) > SUBMIT_DAY) return json(429, { error: 'daily limit' });
+    const data = await questionData();
+    const g = await gradeDay({ questions: data.questions, days: data.days, day: today, ids: body.ids, guesses: body.guesses, extras: (_, q) => acceptedExtras(q) });
+    if (!g.ok) return json(400, { error: g.error });
+    try {
+      await ddb.send(
+        new PutItemCommand({
+          TableName: TABLE,
+          Item: {
+            pk: { S: `d#${today}` },
+            sk: { S: uid },
+            nick: { S: nick },
+            score: { N: String(g.score) },
+            grades: { S: JSON.stringify(g.grades) },
+            at: { S: new Date().toISOString() },
+          },
+          ConditionExpression: 'attribute_not_exists(sk)',
+        }),
+      );
+    } catch (e) {
+      if (e.name !== 'ConditionalCheckFailedException') throw e;
+      const again = await entry(today, uid);
+      return json(200, { ...again, already: true });
+    }
+    boardCache.delete(today);
+    return json(200, { nick, score: g.score, grades: g.grades });
+  }
+  return json(404, { error: 'not found' });
+}

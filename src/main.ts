@@ -29,8 +29,25 @@ import {
   NO_PAUSE_AFTER,
 } from './lib/core.ts';
 import { World, rankFor, ratingFor } from './world.ts';
-import { LANDMARKS } from './lib/ladder.ts';
+import { LANDMARKS, type PlayerScore } from './lib/ladder.ts';
 import type { Team } from './lib/teams.ts';
+import {
+  API_URL,
+  clearPendingSubmit,
+  fetchBoard,
+  fetchMe,
+  nickKey,
+  nickProblem,
+  pendingSubmit,
+  saveNick,
+  session as authSession,
+  signIn,
+  signOut,
+  submitDay,
+  takeAuthFromUrl,
+  type Me,
+  type Provider,
+} from './lib/account.ts';
 import {
   computeStats,
   loadHistory,
@@ -160,6 +177,7 @@ function act(a: string) {
   else if (a === 'unlimited') startUnlimited();
   else if (a === 'daily') startDay(todayNumber(), 'daily');
   else if (a === 'menu') openMenu();
+  else if (a === 'account') openAccount();
 }
 
 // ---------- modals ----------
@@ -217,6 +235,7 @@ function openMenu() {
       <button data-go="stats">Stats</button>
       <button data-go="archive">Archive</button>
       <button data-go="unlimited">Unlimited</button>
+      <button data-go="account">${me?.nick ? `Account<span>${esc(me.nick)}</span>` : me ? 'Pick a nickname' : 'Sign in'}</button>
     </nav>`,
     undefined,
     'narrow',
@@ -256,8 +275,10 @@ function openHelp() {
       <dd>Real team names from past MIT Battlecode, Cambridge, UNSW, Florent Code League and ByteFight ladders, about half of them from deep in the rankings, shuffled into one simulated season. The ratings are made up. The landmarks aren't (much): ${LANDMARKS.map((l) => `${esc(l.name)} at ${l.rating}`).join(', ')}.</dd>
       <dt>How does score turn into rating?</dt>
       <dd>On a curve that gets steeper near the top. You start at ${ratingFor(0)} (#${rankFor(0)}). Six finalist answers (${6 * GRADE_INFO.deepcut.points} points) reach Pantheon at 3201; above that the curve stretches out, and the last thousand or so rating points need champion picks.</dd>
+      <dt>Who are the other players on the ladder?</dt>
+      <dd>People who signed in and put that day's score on the ladder, under their nickname. They show up as rows among the teams while you play. Anyone up in the void with empty rungs below them stays hidden until you've answered the last prompt.</dd>
       <dt>Is my data sent anywhere?</dt>
-      <dd>Progress and stats live in your browser's local storage. Guesses that aren't close to a listed answer are sent to the judge to check, along with a short-lived session token tied to your network address.</dd>
+      <dd>Progress and stats live in your browser's local storage. Guesses that aren't close to a listed answer are sent to the judge to check, along with a short-lived session token tied to your network address. If you sign in (Discord or Google, only to go on the ladder), we keep the account id the provider gives us, your nickname and your daily scores: no email, no name. <a href="/privacy.html">Privacy</a>.</dd>
     </dl>
     <button class="btn primary wide" data-modal-close>Got it</button>`,
     markHelpSeen,
@@ -325,6 +346,8 @@ function goHome() {
   world.setMode('home');
   world.setSeed(`day:${today}`);
   world.setScore(score);
+  world.setReveal(!!done);
+  showPlayers(today);
   if (done) world.compressVoid(false);
   world.setAnswer('');
   world.setLines(done ? null : score);
@@ -377,6 +400,8 @@ function startDay(day: number, mode: Mode) {
   session = makeSession(mode, qs as Question[], p);
   world.setSeed(`day:${day}`);
   world.setScore(totalScore(session));
+  world.setReveal(p.guesses.length >= p.ids.length);
+  showPlayers(day);
   resume();
 }
 
@@ -398,6 +423,8 @@ function startUnlimited() {
   session = makeSession('unlimited', qs, { day: 0, ids: qs.map((q) => q.id), guesses: [], startedAt: null, live: false });
   world.setSeed(`unlimited:${qs.map((q) => q.id).join(',')}`);
   world.setScore(0);
+  world.setReveal(false);
+  showPlayers(null);
   resume();
 }
 
@@ -446,7 +473,7 @@ function paintHud(score: number, rank = rankFor(score)) {
 
 // ---------- judge ----------
 
-const JUDGE_URL = 'https://q76wo44gmzyvpzvxqzsvgmzdhi0fxual.lambda-url.us-east-1.on.aws/';
+const JUDGE_URL = API_URL;
 type Verdict = { idx: number | null; extra?: Answer; note?: string };
 const judged = new Map<string, Verdict>();
 
@@ -576,6 +603,7 @@ function renderAsk() {
   const sec = app.querySelector<HTMLElement>('.sec')!;
   const clock = app.querySelector<HTMLElement>('.timer')!;
   if (s.mode !== 'unlimited') void judgeToken(s.mode); // have a judge token ready before the first guess
+  showPlayers(s.mode === 'unlimited' ? null : s.p.day); // players who finished meanwhile join the ladder
   input.focus({ preventScroll: true });
   const tried = app.querySelector<HTMLElement>('.tried')!;
   const fix = app.querySelector<HTMLElement>('.fix')!;
@@ -835,6 +863,7 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
       pip.className = `g-${g.grade} pop`;
     }
     paintHud(after);
+    if (last) world.setReveal(true);
     if (document.activeElement === document.body || document.activeElement === nextBtn) nextBtn.focus({ preventScroll: true });
     // a beat to take in the landing, then the void compresses
     if (last) window.setTimeout(() => compressUp(true), reducedMotion() ? 0 : 520);
@@ -849,6 +878,7 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
   } else {
     world.setScore(after);
     main.classList.add('landed', 'instant');
+    if (last) world.setReveal(true);
     if (last) compressUp(false);
   }
   let leaving = false;
@@ -984,6 +1014,7 @@ function renderResults() {
   world.setMode('results');
   world.setLines(null);
   world.setScore(score);
+  world.setReveal(true);
   world.compressVoid(false);
   world.setAnswer('');
   let run = 0;
@@ -1038,6 +1069,7 @@ function renderResults() {
         ${s.mode === 'unlimited' ? '<button class="btn" data-act="unlimited">Play again</button>' : '<button class="btn" data-act="unlimited">Unlimited</button>'}
       </div>
       <pre class="share-preview" hidden>${esc(text)}</pre>
+      ${onLadder(s) ? '<div class="lb" aria-live="polite"></div>' : ''}
     </section>
     <section class="block">
       <h2 class="sect"><span class="sn">01</span>Rating climb<span class="sr">rating by round</span></h2>
@@ -1056,6 +1088,7 @@ function renderResults() {
   wireCommon(app);
   setKeys(null);
   countUp(app.querySelector<HTMLElement>('.big-score .num')!, 0, score, 900, 150);
+  paintLadderSlot();
   app.querySelector('.share')!.addEventListener('click', () => copy(text));
   app.querySelectorAll<HTMLAnchorElement>('.c-col').forEach((el) =>
     el.addEventListener('click', (e) => {
@@ -1088,6 +1121,227 @@ async function copy(text: string) {
   }
 }
 
+// ---------- players & accounts ----------
+
+/** who's signed in: undefined while it loads, null when signed out */
+let me: Me | null | undefined = authSession() ? undefined : null;
+
+const boards = new Map<number, { at: number; players: PlayerScore[] }>();
+let boardDay = 0;
+
+/** The day's signed-in players into the ladder (your own row is the "You" row). null: none (Unlimited). */
+function showPlayers(day: number | null, maxAge = 60_000) {
+  boardDay = day ?? 0;
+  if (!day) return world.setPlayers([]);
+  const apply = (ps: PlayerScore[]) => {
+    if (boardDay !== day) return;
+    const mine = me?.nick ? nickKey(me.nick) : null;
+    world.setPlayers(ps.filter((p) => nickKey(p.nick) !== mine));
+  };
+  const hit = boards.get(day);
+  if (hit) apply(hit.players);
+  if (hit && Date.now() - hit.at < maxAge) return;
+  // mark it fresh now so a burst of calls makes one request
+  boards.set(day, { at: Date.now(), players: hit?.players ?? [] });
+  void fetchBoard(day).then((ps) => {
+    boards.set(day, { at: Date.now(), players: ps });
+    apply(ps);
+  });
+}
+
+/** Only a finished daily set, on its own day, goes on the ladder. */
+const onLadder = (s: Session) => s.mode === 'daily' && s.p.day === todayNumber() && s.p.guesses.length >= s.questions.length;
+
+const ICON_DISCORD = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A18 18 0 0 0 15.2 4l-.6 1.1a16.6 16.6 0 0 0-5.2 0L8.8 4a18 18 0 0 0-4.4 1.3C1.6 9.4.9 13.4 1.2 17.4a18 18 0 0 0 5.4 2.7l1.2-1.8a11.6 11.6 0 0 1-1.8-.9l.4-.3a12.9 12.9 0 0 0 11.2 0l.4.3c-.6.4-1.2.7-1.8.9l1.2 1.8a18 18 0 0 0 5.4-2.7c.4-4.6-.7-8.6-3.2-12.1ZM8.5 15c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>`;
+const ICON_GOOGLE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.8 3.3-8.1Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10l3.7-2.9Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4Z"/></svg>`;
+
+function openSignIn(forToday: boolean) {
+  openModal(
+    forToday ? 'Add to leaderboard' : 'Sign in',
+    `<p>${forToday ? 'Sign in, pick a nickname, and today’s score goes on the ladder with the teams.' : 'Sign in to put your daily scores on the ladder under a nickname.'}</p>
+    <div class="signin">
+      <button class="btn wide prov" data-signin="discord">${ICON_DISCORD}<span>Continue with Discord</span></button>
+      <button class="btn wide prov" data-signin="google">${ICON_GOOGLE}<span>Continue with Google</span></button>
+    </div>
+    <p class="small">We keep the account id the provider gives us and the nickname you pick. No email, no name.</p>`,
+    undefined,
+    'narrow',
+  );
+  modalRoot.querySelectorAll<HTMLButtonElement>('[data-signin]').forEach((b) =>
+    b.addEventListener('click', () => {
+      b.disabled = true;
+      signIn(b.dataset.signin as Provider, forToday ? todayNumber() : undefined);
+    }),
+  );
+}
+
+function openNick(first: boolean, then?: () => void) {
+  const close = openModal(
+    first ? 'Pick a nickname' : 'Change nickname',
+    `<p>${first ? 'This is the name your row wears on the ladder, among the teams.' : 'Your row on today’s ladder takes the new name.'}</p>
+    <form class="nick-form" autocomplete="off" novalidate>
+      <input name="nick" type="text" maxlength="20" value="${esc(me?.nick ?? '')}" placeholder="Nickname" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Nickname" />
+      <p class="nick-err" aria-live="polite"><span class="k">2–20 characters: letters, numbers, spaces, _ . -</span></p>
+      <button class="btn primary wide" type="submit">Save</button>
+    </form>`,
+    undefined,
+    'narrow',
+  );
+  const form = modalRoot.querySelector<HTMLFormElement>('.nick-form')!;
+  const input = form.querySelector<HTMLInputElement>('input')!;
+  const err = form.querySelector<HTMLElement>('.nick-err')!;
+  const btn = form.querySelector<HTMLButtonElement>('button')!;
+  input.focus();
+  input.select();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bad = nickProblem(input.value);
+    if (bad) {
+      err.textContent = bad;
+      return;
+    }
+    btn.disabled = input.disabled = true;
+    btn.textContent = 'Saving';
+    const r = await saveNick(input.value);
+    btn.disabled = input.disabled = false;
+    btn.textContent = 'Save';
+    if ('error' in r) {
+      err.textContent = r.error;
+      input.focus();
+      return;
+    }
+    if (me) {
+      me.nick = r.nick;
+      if (me.today) me.today.nick = r.nick;
+    }
+    boards.clear();
+    close();
+    toast(first ? `You’re ${r.nick}` : `Now ${r.nick}`);
+    showPlayers(boardDay || null, 0);
+    then?.();
+    paintLadderSlot();
+  });
+}
+
+function openAccount() {
+  if (!me) return me === null ? openSignIn(false) : toast('Still signing you in');
+  if (!me.nick) return openNick(true, afterNick);
+  const prov = me.provider === 'discord' ? 'Discord' : 'Google';
+  openModal(
+    'Account',
+    `<p>Signed in with ${prov} as <b class="acct-nick">${esc(me.nick)}</b>.</p>
+    ${me.today ? `<p class="small">On today’s ladder with ${me.today.score} points.</p>` : '<p class="small">Finish today’s set and it goes on the ladder automatically.</p>'}
+    <div class="signin">
+      <button class="btn wide" data-acct="nick">Change nickname</button>
+      <button class="btn wide ghost" data-acct="out">Sign out</button>
+    </div>`,
+    undefined,
+    'narrow',
+  );
+  modalRoot.querySelector('[data-acct="nick"]')!.addEventListener('click', () => openNick(false));
+  modalRoot.querySelector('[data-acct="out"]')!.addEventListener('click', () => {
+    signOut();
+    me = null;
+    modalRoot.querySelector<HTMLElement>('[data-close]')?.click();
+    toast('Signed out');
+    showPlayers(boardDay || null, 0);
+    paintLadderSlot();
+  });
+}
+
+let submitting = false;
+let submitError = '';
+
+/** The results screen's ladder line: a button when signed out, otherwise today's entry (submitted on sight). */
+function paintLadderSlot() {
+  const el = app.querySelector<HTMLElement>('.results .lb');
+  const s = session;
+  if (!el || !s || !onLadder(s)) return;
+  let html = '';
+  if (me === undefined) html = '<p class="lb-k">Checking the ladder…</p>';
+  else if (me === null) html = `<button class="btn lb-add">Add to leaderboard</button><p class="lb-k">Sign in and your score goes on today’s ladder with the teams.</p>`;
+  else if (!me.nick) html = `<button class="btn lb-nick">Pick a nickname</button><p class="lb-k">Then your score goes on today’s ladder.</p>`;
+  else if (me.today) html = `<p class="lb-ok"><i aria-hidden="true"></i>On today’s ladder as <b>${esc(me.today.nick)}</b><span class="lb-pts">${me.today.score} pts</span></p><button class="lb-link" data-act="account">Account</button>`;
+  else if (submitting) html = `<p class="lb-k">Adding <b>${esc(me.nick)}</b> to today’s ladder…</p>`;
+  else if (submitError) html = `<p class="lb-err">Couldn’t add it: ${esc(submitError)}</p><button class="btn lb-retry">Try again</button>`;
+  el.innerHTML = html;
+  el.querySelector('.lb-add')?.addEventListener('click', () => openSignIn(true));
+  el.querySelector('.lb-nick')?.addEventListener('click', () => openNick(true, afterNick));
+  el.querySelector('.lb-retry')?.addEventListener('click', () => {
+    submitError = '';
+    void submitToday();
+  });
+  wireCommon(el);
+  if (me && me.nick && !me.today && !submitting && !submitError) void submitToday();
+}
+
+/** Put today's finished set on the ladder under your nickname. The server re-grades it. */
+async function submitToday() {
+  const s = session;
+  if (!s || !onLadder(s) || !me?.nick || me.today || submitting) return;
+  submitting = true;
+  paintLadderSlot();
+  const body = {
+    day: s.p.day,
+    ids: s.p.ids,
+    guesses: s.p.guesses.map((g) => ({ input: g.input, ...(g.extra ? { extra: { answer: g.extra.answer, tier: g.extra.tier } } : {}) })),
+  };
+  let r: Awaited<ReturnType<typeof submitDay>> = { error: 'judge unavailable', status: 0 };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const token = await judgeToken('daily', attempt > 0);
+    if (!token) break;
+    r = await submitDay({ ...body, token });
+    if (!('error' in r) || r.status !== 401) break;
+  }
+  submitting = false;
+  if ('error' in r) {
+    if (r.status === 401 && !authSession()) me = null;
+    submitError = r.error;
+  } else if (me) {
+    me.today = { nick: r.nick, score: r.score };
+    clearPendingSubmit();
+    if (!r.already) toast('You’re on today’s ladder');
+    boards.delete(s.p.day);
+  }
+  paintLadderSlot();
+}
+
+/** Signed in with a nickname: if you left to sign in from today's results, take you back there. */
+function afterNick() {
+  const d = pendingSubmit();
+  if (!d) return;
+  clearPendingSubmit();
+  const today = todayNumber();
+  const prog = loadProgress(today);
+  if (d !== today || !prog || prog.guesses.length < prog.ids.length) return;
+  if (!(session && onLadder(session))) {
+    closeModal();
+    startDay(today, 'daily');
+  } else paintLadderSlot();
+}
+
+const closeModal = () => modalRoot.querySelector<HTMLElement>('.modal-head [data-close]')?.click();
+
+async function loadMe(justSignedIn: boolean) {
+  try {
+    me = await fetchMe();
+  } catch {
+    me = null;
+    if (justSignedIn) toast('Signed in, but the server didn’t answer. Refresh to retry.');
+    paintLadderSlot();
+    return;
+  }
+  paintLadderSlot();
+  if (boardDay) showPlayers(boardDay, 0);
+  if (!me) return;
+  if (!me.nick) {
+    if (justSignedIn || pendingSubmit()) openNick(true, afterNick);
+    return;
+  }
+  if (justSignedIn) toast(`Signed in as ${me.nick}`);
+  afterNick();
+}
+
 // ---------- boot ----------
 
 async function boot() {
@@ -1108,15 +1362,20 @@ async function boot() {
     app.innerHTML = `<main class="screen home"><section class="hero"><h1 class="wordmark">Battallion</h1><p class="err">Couldn't load today's prompts (${esc(String(e))}). Check your connection and refresh.</p></section></main>`;
     return;
   }
+  // back from signing in: #auth=<session> (or #auth_error=<why>) in the address bar
+  const auth = takeAuthFromUrl();
+  if (auth && 'signedIn' in auth) me = undefined;
   // a refresh mid-game drops you straight back in (the clock kept running)
   const t = todayNumber();
   const prog = loadProgress(t);
   if (prog && prog.guesses.length < prog.ids.length && (prog.guesses.length > 0 || prog.startedAt !== null)) {
     startDay(t, 'daily');
-    return;
+  } else {
+    goHome();
+    if (!seenHelp() && !auth) openHelp();
   }
-  goHome();
-  if (!seenHelp()) openHelp();
+  if (auth && 'error' in auth) toast(auth.error === 'cancelled' ? 'Sign-in cancelled' : `Sign-in failed (${auth.error})`);
+  if (authSession()) void loadMe(!!auth && 'signedIn' in auth);
 }
 
 boot();

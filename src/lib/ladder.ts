@@ -287,3 +287,46 @@ export function ladderRows(): { rating: number; rank: number; landmark?: Landmar
   rows.sort((a, b) => b.rating - a.rating);
   return rows;
 }
+
+// ---------- players ----------
+
+/** A signed-in player's result for the day, drawn as a row on the ladder. */
+export interface PlayerScore {
+  nick: string;
+  score: number;
+}
+
+export interface LadderRow {
+  rating: number;
+  rank: number;
+  landmark?: Landmark;
+  player?: PlayerScore;
+}
+
+/**
+ * Players above Pantheon with at least one empty rung of the void between them and Pantheon stay hidden
+ * until you've played the day's last prompt: the void is the reveal.
+ */
+export function hiddenInVoid(score: number): boolean {
+  return ratingAt(score) > voidRungs()[0] + 1e-9;
+}
+
+/**
+ * The ladder with the day's players in it. Each player takes the rank their rating would hold; generic rows
+ * crowding a player step aside (as they do for landmarks), landmarks never do. Players above Pantheon
+ * hold #2 like the void itself. Summit first.
+ */
+export function withPlayers(rows: LadderRow[], players: PlayerScore[]): LadderRow[] {
+  const out = rows.slice();
+  for (const p of players) {
+    const rating = ratingAt(p.score);
+    const rank = rating >= RANK_CURVE[0][0] && rating < TOP_RATING ? 2 : rankAtRatingShown(rating);
+    for (let i = out.length - 1; i >= 0; i--) {
+      const row = out[i];
+      if (!row.landmark && !row.player && row.rank > 2 && (row.rank === rank || Math.abs(row.rating - rating) < ROW_GAP * 0.6)) out.splice(i, 1);
+    }
+    out.push({ rating, rank, player: p });
+  }
+  out.sort((a, b) => b.rating - a.rating);
+  return out;
+}

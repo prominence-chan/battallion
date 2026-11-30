@@ -27,10 +27,13 @@ import {
   scoreAt,
   compressedRows,
   voidRungs,
+  withPlayers,
+  hiddenInVoid,
   type Landmark,
+  type PlayerScore,
 } from './lib/ladder.ts';
 import { VoidField } from './field.ts';
-import { dealNames, type Team } from './lib/teams.ts';
+import { dealNames, type Dealt, type Team } from './lib/teams.ts';
 
 export { rankFor, ratingFor };
 
@@ -83,6 +86,10 @@ interface Seat {
   nameEl: HTMLElement | null;
   tagEl: HTMLElement | null;
   landmark?: Landmark;
+  /** a signed-in player's row for the day */
+  player?: PlayerScore;
+  /** a player high in the void, drawn as an empty rung until the reveal */
+  hidden: boolean;
   ghost: boolean;
   /** visually below you (its overtake has played) */
   passed: boolean;
@@ -186,6 +193,9 @@ export class World {
   private squeeze = 0;
   private squeezeAnim: { t0: number; dur: number } | null = null;
   private knots: number[] | null = null;
+  /** the day's players: applied between climbs (seats are rebuilt, so never mid-animation) */
+  private players: PlayerScore[] = [];
+  private pendingPlayers: PlayerScore[] | null = null;
 
   constructor() {
     this.root = el('div', 'world');
@@ -214,28 +224,33 @@ export class World {
     this.resize();
   }
 
-  private build() {
-    const rows = ladderRows();
-    const out: { rating: number; rank: number; landmark?: Landmark; ghost?: boolean }[] = rows.slice();
-    const pantheon = rows[1].rating;
+  /** The rows: the ladder, the day's players in it, and the empty rungs of the void. Rebuilt when players change. */
+  private buildSeats() {
+    for (const st of this.seats) st.el.remove();
+    const rows = withPlayers(ladderRows(), this.players);
+    const out: { rating: number; rank: number; landmark?: Landmark; player?: PlayerScore; ghost?: boolean }[] = rows.slice();
     for (const r of voidRungs()) out.push({ rating: r, rank: 2, ghost: true });
-    out.sort((a, b) => a.rating - b.rating);
+    // at equal ratings a player sits just below the team (so Pantheon stays the void's floor)
+    out.sort((a, b) => a.rating - b.rating || (b.player ? 1 : 0) - (a.player ? 1 : 0));
     const frag = document.createDocumentFragment();
-    this.seats = out.map(({ rating, rank, landmark, ghost }) => {
+    this.seats = out.map(({ rating, rank, landmark, player, ghost }) => {
       let row: HTMLElement;
+      const hidden = !!player && hiddenInVoid(player.score);
       if (ghost) row = el('div', 'row ghost');
       else {
-        const lm = landmark ? ` lm lm-${landmark.id}` : '';
+        const cls = landmark ? ` lm lm-${landmark.id}` : player ? ` pl${hidden ? ' pl-hid' : ''}` : '';
+        const name = landmark ? landmark.name : player ? player.nick : '';
+        const tag = landmark ? landmark.tag : player ? 'player' : '';
         row = el(
           'div',
-          `row${lm}`,
-          `<span class="r-rank">#${rank}</span><span class="r-name"><span class="r-team">${landmark ? escHtml(landmark.name) : ''}</span><span class="r-tag">${landmark ? escHtml(landmark.tag) : ''}</span></span><span class="r-rt">${Math.round(rating)}</span>${landmark ? `<span class="r-note" aria-hidden="true">${escHtml(landmark.caption)}</span>` : ''}`,
+          `row${cls}`,
+          `<span class="r-rank">#${rank}</span><span class="r-name"><span class="r-team">${escHtml(name)}</span><span class="r-tag">${escHtml(tag)}</span></span><span class="r-rt">${Math.round(rating)}</span>${landmark ? `<span class="r-note" aria-hidden="true">${escHtml(landmark.caption)}</span>` : ''}`,
         );
       }
       if (landmark) row.title = landmark.caption;
       frag.appendChild(row);
       return {
-        s: scoreAt(rating),
+        s: player ? player.score : scoreAt(rating),
         rating,
         rank,
         el: row,
@@ -243,6 +258,8 @@ export class World {
         nameEl: row.querySelector<HTMLElement>('.r-team'),
         tagEl: row.querySelector<HTMLElement>('.r-tag'),
         landmark,
+        player,
+        hidden,
         ghost: !!ghost,
         passed: false,
         bumped: false,
@@ -250,7 +267,12 @@ export class World {
       };
     });
     this.pantheonJ = this.seats.findIndex((st) => st.landmark?.id === 'pantheon');
-    this.rowsEl.appendChild(frag);
+    this.rowsEl.prepend(frag);
+  }
+
+  private build() {
+    const pantheon = ladderRows()[1].rating;
+    this.buildSeats();
     this.rowsEl.appendChild(el('div', 'summit', '<span>Top of the ladder</span>'));
     // the void gets one quiet line of its own
     const voidNote = el('div', 'void-note', '<span>Nobody has been up here legitimately.</span>');
@@ -295,18 +317,60 @@ export class World {
     this.deal();
   }
 
-  private deal() {
-    const open = this.seats.filter((st) => !st.ghost && !st.landmark);
-    const names = dealNames(
-      open.map((st) => st.rank),
-      this.teams,
-      this.seed || 'battallion',
-      LANDMARKS.map((l) => l.name),
-    );
-    open.forEach((st, i) => {
-      st.nameEl!.textContent = names[i].name;
-      st.tagEl!.textContent = names[i].tag;
-    });
+  private names: Map<number, Dealt> | null = null;
+
+  /** Team names by rank, dealt over the ladder without players, so players arriving never reshuffle the teams. */
+  private deal(fresh = true) {
+    if (fresh || !this.names) {
+      const ranks = ladderRows()
+        .filter((r) => !r.landmark)
+        .map((r) => r.rank);
+      const names = dealNames(ranks, this.teams, this.seed || 'battallion', LANDMARKS.map((l) => l.name));
+      this.names = new Map(ranks.map((r, i) => [r, names[i]]));
+    }
+    for (const st of this.seats) {
+      if (st.ghost || st.landmark || st.player) continue;
+      const d = this.names.get(st.rank);
+      st.nameEl!.textContent = d?.name ?? '';
+      st.tagEl!.textContent = d?.tag ?? '';
+    }
+  }
+
+  // ---------- players ----------
+
+  /** The day's signed-in players (your own row excluded by the caller). Applied once nothing is moving. */
+  setPlayers(players: PlayerScore[]) {
+    const same = (a: PlayerScore[]) => a.length === players.length && a.every((p, i) => p.nick === players[i].nick && p.score === players[i].score);
+    if (same(this.pendingPlayers ?? this.players)) return;
+    this.pendingPlayers = players.slice();
+    this.kick();
+  }
+
+  /** Players high in the void show once the day's last prompt is done (and hide again for a fresh day). */
+  setReveal(on: boolean) {
+    this.root.classList.toggle('pl-reveal', on);
+  }
+
+  private get canRebuild() {
+    return !this.climbing && !this.landPending && !this.cur && !this.queue.length && !this.squeezeAnim;
+  }
+
+  private applyPlayers() {
+    this.players = this.pendingPlayers!;
+    this.pendingPlayers = null;
+    const compressed = !!this.knots;
+    const g = this.you.dataset.g;
+    const landed = this.you.classList.contains('landed');
+    this.buildSeats();
+    this.deal(false);
+    // tier lines sit between seats: put them back between the right ones
+    for (const l of this.lines) {
+      if (this.linesBefore !== null) l.y = this.countPassed(this.linesBefore + GRADE_INFO[l.grades[0]].points) - 0.5;
+    }
+    this.setScore(this.score);
+    if (g) this.you.dataset.g = g;
+    if (landed) this.you.classList.add('landed');
+    if (compressed) this.compressVoid(false);
   }
 
   // ---------- geometry ----------
@@ -425,6 +489,18 @@ export class World {
       const m = this.passed;
       const pj = this.pantheonJ;
       const rows = this.seats.map((st, j) => (j >= pj ? compressedRows(st.rating) : 0));
+      // players up here keep at least a row between them and the row below (everything above moves up)
+      let lastRow = 0;
+      let shift = 0;
+      for (let j = pj + 1; j <= T; j++) {
+        rows[j] += shift;
+        if (this.seats[j].ghost) continue;
+        if (rows[j] < lastRow + 1) {
+          shift += lastRow + 1 - rows[j];
+          rows[j] = lastRow + 1;
+        }
+        lastRow = rows[j];
+      }
       const gap = (i: number) => (i >= pj && i < T ? rows[i + 1] - rows[i] : 1);
       const K = [0];
       for (let k = 0; k <= T; k++) {
@@ -471,7 +547,10 @@ export class World {
   }
 
   /** Tier lines for a round starting at `before`; null clears them. */
+  private linesBefore: number | null = null;
+
   setLines(before: number | null) {
+    if (before !== null) this.linesBefore = before;
     const anim = !reduced();
     for (const l of this.lines) {
       l.target = 0;
@@ -730,8 +809,9 @@ export class World {
 
   private loop(now: number) {
     this.raf = 0;
+    if (this.pendingPlayers && this.canRebuild) this.applyPlayers();
     const active = this.frame(now);
-    if (active) this.raf = requestAnimationFrame((t) => this.loop(t));
+    if (active || (this.pendingPlayers && this.canRebuild)) this.raf = requestAnimationFrame((t) => this.loop(t));
   }
 
   private swapProgress(now: number): number {
@@ -789,7 +869,7 @@ export class World {
       if (p >= 0.5 && !st.bumped) {
         st.bumped = true;
         if (st.rankEl) st.rankEl.textContent = `#${st.rank + 1}`;
-        if (!st.ghost) this.bumpStreak();
+        if (!st.ghost && !(st.hidden && !this.root.classList.contains('pl-reveal'))) this.bumpStreak();
         if (st.landmark) {
           this.caption(st.landmark);
           st.el.classList.add('lm-hit');

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1322" />
+    <title>Privacy · Battallion</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; background: #0b1322; color: #a4b2c6; font: 15px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+      main { max-width: 640px; margin: 0 auto; padding: 56px 24px 80px; }
+      h1 { color: #f1f5fc; font-size: 28px; letter-spacing: -0.02em; margin: 0 0 4px; }
+      h2 { color: #f1f5fc; font-size: 15px; margin: 32px 0 6px; }
+      p, li { margin: 0 0 10px; }
+      a { color: #8db4ff; }
+      .k { font: 11px ui-monospace, Menlo, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #6b7a91; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="k">Battallion</p>
+      <h1>Privacy</h1>
+      <p>Battallion is a free daily trivia game about Battlecode. This page says what it keeps about you.</p>
+      <h2>Playing without an account</h2>
+      <p>Your progress, history and stats live in your browser's local storage and never leave it. Guesses that don't match a listed answer are sent to our judge to check, with a short-lived session token tied to your network address. We use the address only for rate limits; it isn't stored with your guesses.</p>
+      <h2>Signing in</h2>
+      <p>Signing in (with Discord or Google) is optional and only puts your daily score on the public ladder. We keep:</p>
+      <ul>
+        <li>the account id the provider gives us (a number), and which provider it was;</li>
+        <li>the nickname you choose;</li>
+        <li>your score and per-prompt tiers for each daily set you put on the ladder, with the time you submitted it.</li>
+      </ul>
+      <p>We don't receive or keep your email, real name, avatar, friends or servers. Discord is asked only for the <code>identify</code> scope and Google only for <code>openid</code>; the access token is discarded straight after sign-in.</p>
+      <h2>Who sees it</h2>
+      <p>Your nickname and daily score are public on the ladder. Nothing is sold or shared with anyone else. Data is stored on Amazon Web Services in the US.</p>
+      <h2>Deleting it</h2>
+      <p>To delete your account and scores, open an issue at <a href="https://github.com/prominence-chan/battallion/issues">github.com/prominence-chan/battallion</a> or message the maintainer, and it'll be removed.</p>
+      <p><a href="/">Back to the game</a></p>
+    </main>
+  </body>
+</html>

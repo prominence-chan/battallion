@@ -128,6 +128,21 @@ button:disabled { cursor: default; }
 .world.fx-charge .row.lm .r-team, .world.fx-go .row.lm .r-team { animation: glint 0.9s var(--ease); }
 @keyframes glint { 25% { opacity: 1; text-shadow: 0 0 10px var(--lc); } }
 
+/* players: today's signed-in players, a soft "you" blue so they read as people, not teams */
+.row.pl { --pc: #b9cdf2; }
+.row.pl .r-team { color: var(--pc); font-weight: 560; opacity: 0.5; transition: opacity 0.4s; }
+.row.pl.mid .r-team { opacity: 0.72; }
+.row.pl.near .r-team, .row.pl.passing .r-team { opacity: 1; }
+.row.pl .r-tag { color: var(--you); opacity: 0.45; }
+.row.pl::before { content: ''; position: absolute; left: 0; top: 11px; bottom: 11px; width: 2px; border-radius: 2px; background: var(--you); opacity: 0.32; }
+/* high in the void: an empty rung until the day's last prompt is done */
+.row.pl.pl-hid > *, .row.pl.pl-hid::before { opacity: 0; transition: opacity 0.9s var(--ease) 0.25s; }
+.row.pl.pl-hid::after { background: linear-gradient(90deg, transparent, rgba(160, 182, 212, 0.025) 38%, rgba(160, 182, 212, 0.025) 62%, transparent); }
+.world.pl-reveal .row.pl.pl-hid > * { opacity: 1; }
+.world.pl-reveal .row.pl.pl-hid::before { opacity: 0.32; }
+.world.pl-reveal .row.pl.pl-hid .r-team { animation: pl-in 1.6s var(--ease) 0.25s both; }
+@keyframes pl-in { 0% { opacity: 0; text-shadow: 0 0 14px var(--you); } 40% { opacity: 1; text-shadow: 0 0 10px var(--you); } 100% { opacity: 0.9; text-shadow: none; } }
+
 .summit, .void-note { position: absolute; top: -10px; left: var(--colL); right: var(--colR); max-width: 720px; margin: 0 auto; text-align: center; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(164, 178, 198, 0.4); }
 .void-note { color: #7889a3; font-family: var(--sans); font-size: 12px; letter-spacing: 0; text-transform: none; }
 
@@ -721,3 +736,28 @@ button:disabled { cursor: default; }
 /* the reveal card steps up out of the way so test's row and blurb stay visible above you */
 .reveal.lifted .readout { transform: translateY(calc(-1 * var(--lift, 0px))); transition-duration: 0.45s, 0.65s; }
 .reveal.lifted.instant .readout { transition: none; }
+
+/* ---------- accounts: the ladder line on results, sign-in and nickname dialogs ---------- */
+.lb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hair); min-height: 46px; font-size: 13.5px; color: var(--dim); }
+.lb:empty { display: none; }
+.lb .btn { height: 40px; padding: 0 16px; font-size: 14px; }
+.lb p { margin: 0; }
+.lb b { color: var(--text); font-weight: 600; }
+.lb-k { color: var(--faint); }
+.lb-ok { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.lb-ok i { width: 7px; height: 7px; border-radius: 50%; background: var(--you); box-shadow: 0 0 8px var(--you); align-self: center; }
+.lb-pts { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.lb-err { color: var(--warn); }
+.lb-link { margin-left: auto; border: 0; background: none; padding: 4px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.lb-link:hover { color: var(--text); }
+.signin { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 6px; }
+.modal-body .signin .btn.wide { margin-top: 0; }
+.btn.prov { justify-content: center; }
+.btn.prov svg { width: 18px; height: 18px; flex: none; }
+.nick-form { margin-top: 14px; }
+.nick-form input { width: 100%; height: 46px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 6px; background: rgba(255, 255, 255, 0.04); color: var(--text); font: inherit; font-size: 16px; font-weight: 500; }
+.nick-form input:focus { outline: none; border-color: rgba(141, 180, 255, 0.6); box-shadow: 0 0 0 3px rgba(141, 180, 255, 0.16); }
+.nick-err { min-height: 20px; margin: 8px 0 0; font-size: 13px; color: var(--warn); }
+.nick-err .k { color: var(--faint); }
+.modal-body .nick-form .btn.wide { margin-top: 10px; }
+.acct-nick { color: var(--text); }
