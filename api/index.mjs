@@ -9,10 +9,14 @@
 // refuses Unlimited (local matching only). Limits count uncached verdicts per address bucket (IPv4 address
 // or IPv6 /64) per battallion day (New York midnight), per minute, per token, and globally per day.
 //
-// Deploy: cd api && zip -q /tmp/judge.zip index.mjs lib.mjs &&
+// Player accounts live here too (see players.mjs): GET /auth/<discord|google> starts a sign-in, POST /me, /nick,
+// /submit and /board read and write the daily player ladder.
+//
+// Deploy: node scripts/sync_api_core.mjs && cd api && zip -q /tmp/judge.zip index.mjs lib.mjs core.mjs accounts.mjs score.mjs players.mjs &&
 //   aws lambda update-function-code --function-name battallion-judge --zip-file fileb:///tmp/judge.zip --region us-east-1
 import { DynamoDBClient, UpdateItemCommand, GetItemCommand, PutItemCommand } from '@aws-sdk/client-dynamodb';
 import { addrKey, judgeMode, nyDay, signToken, verifyToken } from './lib.mjs';
+import { playerRoute, oauthGet } from './players.mjs';
 
 const TABLE = 'battallion-judge';
 const WORKER = process.env.WORKER_URL; // http://<eip>:8787/
@@ -32,13 +36,21 @@ const TIERS = ['schooler', 'rare', 'deepcut'];
 const ddb = new DynamoDBClient({ region: 'us-east-1' });
 
 let pool = null;
+let poolData = null;
 let poolAt = 0;
-async function questions() {
-  if (pool && Date.now() - poolAt < 10 * 60 * 1000) return pool;
+/** questions.json, refetched every 10 minutes: {questions, days} */
+async function questionData() {
+  if (poolData && Date.now() - poolAt < 10 * 60 * 1000) return poolData;
   const r = await fetch(DATA_URL);
   if (!r.ok) throw new Error(`data ${r.status}`);
-  pool = new Map((await r.json()).questions.map((q) => [q.id, q]));
+  const d = await r.json();
+  poolData = { questions: d.questions, days: d.days ?? {} };
+  pool = new Map(d.questions.map((q) => [q.id, q]));
   poolAt = Date.now();
+  return poolData;
+}
+async function questions() {
+  await questionData();
   return pool;
 }
 
@@ -73,7 +85,17 @@ async function mint(body, addr, day) {
   return reply(200, { token: signToken(TOKEN_SECRET, { addr, day, mode: body.mode, exp }), exp });
 }
 
+/** judge-accepted new answers for a question (x:<qid>:<listed count>), shared with players.mjs for grading */
+export async function acceptedExtras(q) {
+  const xr = await ddb.send(new GetItemCommand({ TableName: TABLE, Key: { pk: { S: `x:${q.id}:${q.answers.length}` } }, ConsistentRead: true }));
+  return xr.Item?.list ? JSON.parse(xr.Item.list.S) : [];
+}
+
 export const handler = async (event) => {
+  if (event.requestContext?.http?.method === 'GET') {
+    if (event.rawPath?.startsWith('/auth/')) return oauthGet(event, { bump });
+    return reply(404, { error: 'not found' });
+  }
   let body;
   try {
     body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, 'base64').toString() : event.body ?? '');
@@ -85,6 +107,9 @@ export const handler = async (event) => {
   const addr = addrKey(event.requestContext?.http?.sourceIp);
   const day = nyDay();
   if (event.rawPath === '/token') return mint(body, addr, day);
+  if (['/me', '/nick', '/submit', '/board'].includes(event.rawPath)) {
+    return playerRoute(event.rawPath, body, { addr, day, bump, questionData, acceptedExtras, tokenSecret: TOKEN_SECRET });
+  }
 
   if (!judgeMode(body.mode)) return reply(403, { error: 'no judge in this mode' });
   const tok = verifyToken(TOKEN_SECRET, body.token, { addr, day });
@@ -97,8 +122,7 @@ export const handler = async (event) => {
 
   // judge-accepted new answers for this question (fed back to the worker)
   const xkey = `x:${qid}:${q.answers.length}`;
-  const xr = await ddb.send(new GetItemCommand({ TableName: TABLE, Key: { pk: { S: xkey } }, ConsistentRead: true }));
-  const extra = xr.Item?.list ? JSON.parse(xr.Item.list.S) : [];
+  const extra = await acceptedExtras(q);
   // list sizes in the key so edits to a question's list (or a newly accepted answer) don't serve stale verdicts
   const key = `m:${qid}:${q.answers.length}:${extra.length}:${norm(guess)}`;
   const hit = await cached(key);
