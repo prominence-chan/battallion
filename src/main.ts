@@ -31,6 +31,7 @@ import {
 import { World, rankFor, ratingFor } from './world.ts';
 import { LANDMARKS, type PlayerScore } from './lib/ladder.ts';
 import type { Team } from './lib/teams.ts';
+import { sfx, soundOn, setSound } from './lib/sfx.ts';
 import {
   API_URL,
   clearPendingSubmit,
@@ -221,6 +222,10 @@ function openModal(title: string, body: string, onClose?: () => void, cls = '') 
       act(el.dataset.go!);
     }),
   );
+  modalRoot.querySelector<HTMLElement>('[data-sound]')?.addEventListener('click', (e) => {
+    setSound(!soundOn());
+    (e.currentTarget as HTMLElement).querySelector('span')!.textContent = soundOn() ? 'on' : 'off';
+  });
   modalRoot.querySelector<HTMLElement>('.modal-head .icon-btn')?.focus();
   return close;
 }
@@ -236,6 +241,7 @@ function openMenu() {
       <button data-go="archive">Archive</button>
       <button data-go="unlimited">Unlimited</button>
       <button data-go="account">${me?.nick ? `Account<span>${esc(me.nick)}</span>` : me ? 'Pick a nickname' : 'Sign in'}</button>
+      <button data-sound>Sound<span>${soundOn() ? 'on' : 'off'}</span></button>
     </nav>`,
     undefined,
     'narrow',
@@ -619,6 +625,7 @@ function renderAsk() {
     form.classList.remove('shake');
     void form.offsetWidth;
     form.classList.add('shake', 'bad');
+    sfx.wrong();
     window.clearTimeout(badT);
     badT = window.setTimeout(() => form.classList.remove('bad'), 700);
   };
@@ -718,6 +725,7 @@ function renderAsk() {
       fix.innerHTML = '<span class="k">Type an answer first</span>';
       return shake();
     }
+    sfx.submit();
     void submit(false);
   });
   function tick() {
@@ -727,7 +735,10 @@ function renderAsk() {
     arc.style.strokeDashoffset = String(RING * (1 - frac));
     const secs = String(Math.ceil(left / 1000));
     clock.classList.toggle('crit', left <= 5000);
-    if (sec.textContent !== secs) sec.textContent = secs;
+    if (sec.textContent !== secs) {
+      if (sec.textContent && left > 0 && left <= 5000) sfx.tick(Math.ceil(left / 1000));
+      sec.textContent = secs;
+    }
     // out of time mid-check (clock running): the verdict still lands first, then this locks whatever's in the box
     if (left <= 0 && !checking) void submit(true);
   }
@@ -759,6 +770,7 @@ function grade(input: string, timedOut: boolean, extra?: { typed: string; a: Ans
   if (s.p.guesses.length >= s.questions.length && s.mode !== 'unlimited') {
     recordResult({ day: s.p.day, score: totalScore(s), grades: s.p.guesses.map((x) => x.grade), live: s.p.live });
   }
+  sfx.grade(g.grade);
   renderReveal(i, true, from);
 }
 
@@ -888,6 +900,7 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
     // first press during the climb just lands it
     if (world.busy) return world.finish();
     leaving = true;
+    sfx.click();
     if (last) renderResults();
     else renderAsk();
   };
@@ -1012,6 +1025,7 @@ function renderResults() {
   const band = bandFor(score);
   const grades = s.p.guesses.map((g) => g.grade);
   const text = shareText(sessionLabel(s), score, grades);
+  if (s.p.guesses.length) sfx.done(score / MAX_SCORE);
   world.setMode('results');
   world.setLines(null);
   world.setScore(score);
