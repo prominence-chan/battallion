@@ -364,6 +364,7 @@ function goHome() {
         <button data-act="archive">Archive</button>
         <button data-act="stats">Stats</button>
         <button data-act="help">How to play</button>
+        <button data-act="account" class="acct-link">${accountLabel()}</button>
       </nav>
     </section>
   </main>`;
@@ -1126,6 +1127,9 @@ async function copy(text: string) {
 /** who's signed in: undefined while it loads, null when signed out */
 let me: Me | null | undefined = authSession() ? undefined : null;
 
+const accountLabel = () => (me?.nick ? esc(me.nick) : me ? 'Account' : 'Sign in');
+const paintAccountLink = () => app.querySelectorAll<HTMLElement>('.acct-link').forEach((b) => (b.innerHTML = accountLabel()));
+
 const boards = new Map<number, { at: number; players: PlayerScore[] }>();
 let boardDay = 0;
 
@@ -1253,6 +1257,7 @@ let submitError = '';
 
 /** The results screen's ladder line: a button when signed out, otherwise today's entry (submitted on sight). */
 function paintLadderSlot() {
+  paintAccountLink(); // the home link's label follows who's signed in
   const el = app.querySelector<HTMLElement>('.results .lb');
   const s = session;
   if (!el || !s || !onLadder(s)) return;
