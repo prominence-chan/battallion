@@ -47724,13 +47724,76 @@
    "bc-data-structure"
   ],
   "3": [
-   "bc-data-structure",
+   "cambc-2026a-map-things",
+   "cambc-2026a-champion-method",
+   "discord-midseason-bug-fix",
+   "bc-communication-method",
+   "unsw-2026-helper-method",
+   "unsw-2026-game-term",
+   "cross-shared-unit"
+  ],
+  "4": [
+   "unsw-2026-tournament-team",
    "bytefight-2025-snake-mechanic",
-   "bc-strategy-archetype",
+   "mit-sponsor",
+   "cross-champion",
+   "cross-resource-non-mit",
+   "game-action-exception-type",
+   "cambc-april-fools-2026"
+  ],
+  "5": [
+   "cross-game-title",
+   "cross-terrain",
+   "cambc-2026-spring-lore",
+   "cross-competition",
+   "cross-win-condition",
+   "cambc-2026-spring-entities",
+   "discord-prize-perk"
+  ],
+  "6": [
+   "cross-tournament-stage",
+   "discord-custom-emoji",
+   "bytefight-2025-snake-playerboard-method",
+   "cambc-2026a-champions",
+   "discord-midseason-addition",
+   "cross-bot-language",
+   "cross-compute-limit"
+  ],
+  "7": [
    "mit-resource-any-year",
-   "mit-champion",
-   "mit-unit-any-year",
+   "discord-nerfed",
+   "bc-symmetry",
+   "fcl-ladder-top30",
+   "discord-nickname",
+   "bc-named-strategy",
+   "cambc-2026a-finalists"
+  ],
+  "8": [
+   "cross-sponsor",
+   "cambc-sponsors",
+   "bc-jargon",
+   "cambc-2026a-finals-maps",
+   "cambc-2026-spring-map",
+   "bytefight-map",
    "mit-structure-any-year"
+  ],
+  "9": [
+   "fcl-controller-method",
+   "cambc-2026a-emblem-families",
+   "bytefight-2026-paint-mechanic",
+   "discord-tournament-mishap",
+   "fcl-ladder-map",
+   "discord-meme",
+   "discord-ai-moment"
+  ],
+  "10": [
+   "cambc-2026a-passive-ability-buff",
+   "fcl-entity-tile-resource",
+   "cross-host",
+   "unsw-2026-map",
+   "discord-map-talk",
+   "discord-buffed",
+   "battlecode-announcers"
   ]
  }
 }
