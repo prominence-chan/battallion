@@ -1225,20 +1225,19 @@ function openNick(first: boolean, then?: () => void) {
 
 function openAccount() {
   if (!me) return me === null ? openSignIn(false) : toast('Still signing you in');
-  if (!me.nick) return openNick(true, afterNick);
   const prov = me.provider === 'discord' ? 'Discord' : 'Google';
   openModal(
     'Account',
-    `<p>Signed in with ${prov} as <b class="acct-nick">${esc(me.nick)}</b>.</p>
+    `<p>Signed in with ${prov}${me.nick ? ` as <b class="acct-nick">${esc(me.nick)}</b>` : ', no nickname yet'}.</p>
     ${me.today ? `<p class="small">On today’s ladder with ${me.today.score} points.</p>` : '<p class="small">Finish today’s set and it goes on the ladder automatically.</p>'}
     <div class="signin">
-      <button class="btn wide" data-acct="nick">Change nickname</button>
+      <button class="btn wide" data-acct="nick">${me.nick ? 'Change nickname' : 'Pick a nickname'}</button>
       <button class="btn wide ghost" data-acct="out">Sign out</button>
     </div>`,
     undefined,
     'narrow',
   );
-  modalRoot.querySelector('[data-acct="nick"]')!.addEventListener('click', () => openNick(false));
+  modalRoot.querySelector('[data-acct="nick"]')!.addEventListener('click', () => (me?.nick ? openNick(false) : openNick(true, afterNick)));
   modalRoot.querySelector('[data-acct="out"]')!.addEventListener('click', () => {
     signOut();
     me = null;
