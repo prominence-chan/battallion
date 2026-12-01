@@ -39,20 +39,21 @@ export const SCORE_CURVE: [score: number, rating: number][] = [
 
 /**
  * Rating -> how many teams sit above that rating (continuous). Above Pantheon
- * there is only test: the void. Below, the ladder thickens fast.
+ * there is only test: the void. Below, the ladder thickens fast; the top hundred
+ * is kept sparse (each step up thinner than the last) so climbing it is reachable.
  */
 export const RANK_CURVE: [rating: number, above: number][] = [
   [3201, 1], // Pantheon is #2
   [3099, 2],
   [3026, 3], // Intercontinental Fish #4
   [2960, 4],
-  [2800, 6],
-  [2600, 11],
-  [2400, 22],
-  [2200, 42],
-  [2000, 80],
-  [1800, 150],
-  [1600, 280],
+  [2800, 5],
+  [2600, 8], // the top thins out more the higher you go, so top 100/50/25/10 are reachable
+  [2400, 14],
+  [2200, 27],
+  [2000, 55],
+  [1800, 110],
+  [1600, 260],
   [1500, 390],
   [1400, 540],
   [1300, 720],
