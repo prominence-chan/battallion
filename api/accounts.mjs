@@ -58,10 +58,11 @@ export const PROVIDERS = {
 export const RETURN_ORIGINS = ['https://battallion.pantheonofducks.com', 'http://localhost:5173'];
 export const returnOrigin = (o) => (RETURN_ORIGINS.includes(o) ? o : RETURN_ORIGINS[0]);
 
-export function authorizeUrl(provider, { clientId, redirectUri, state }) {
+/** `pick`: show Discord's consent screen (with its "Not you?") even when approved before: linking another account. */
+export function authorizeUrl(provider, { clientId, redirectUri, state, pick = false }) {
   const p = PROVIDERS[provider];
   const q = new URLSearchParams({ client_id: clientId, redirect_uri: redirectUri, response_type: 'code', scope: p.scope, state });
-  if (provider === 'discord') q.set('prompt', 'none'); // skip the consent screen when they've already approved
+  if (provider === 'discord') q.set('prompt', pick ? 'consent' : 'none'); // none: skip the consent screen when they've already approved
   if (provider === 'google') q.set('prompt', 'select_account');
   return `${p.authorize}?${q}`;
 }

@@ -784,3 +784,16 @@ button:disabled { cursor: default; }
   .acct-btn.in { padding-right: 5px; }
   .acct-btn.in .nm { display: none; }
 }
+/* nickname taken: maybe it's yours under the other sign-in */
+.nick-link { margin: 2px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--faint); }
+.nick-link button { padding: 0; border: 0; background: none; font: inherit; color: var(--you); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.nick-link button:hover { color: var(--text); }
+.nick-link button:disabled { opacity: 0.5; cursor: default; }
+/* account dialog: which sign-ins open this account */
+.acct-provs { display: flex; gap: 8px; margin: 14px 0 0; }
+.acct-prov { flex: 1; display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--hair); border-radius: 6px; font-size: 13px; color: var(--faint); }
+.acct-prov svg { width: 15px; height: 15px; flex: none; opacity: 0.45; filter: grayscale(1); }
+.acct-prov i { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+.acct-prov.on { color: var(--text); border-color: var(--rule); }
+.acct-prov.on svg { opacity: 1; filter: none; }
+.acct-prov.on i { color: var(--you); }
