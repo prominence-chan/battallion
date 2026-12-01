@@ -1292,7 +1292,7 @@ function openAccount() {
     `<p>Signed in with ${name(me.provider)}${me.nick ? ` as <b class="acct-nick">${esc(me.nick)}</b>` : ', no nickname yet'}.</p>
     ${me.today ? `<p class="small">On today’s ladder with ${me.today.score} points.</p>` : '<p class="small">Finish today’s set and it goes on the ladder automatically.</p>'}
     <div class="acct-provs" aria-label="Linked sign-ins">${(['discord', 'google'] as Provider[])
-      .map((p) => `<span class="acct-prov${me!.providers.includes(p) ? ' on' : ''}">${p === 'discord' ? ICON_DISCORD : ICON_GOOGLE}<span>${name(p)}</span><i>${me!.providers.includes(p) ? 'linked' : 'not linked'}</i></span>`)
+      .map((p) => `<span class="acct-prov${me!.providers.includes(p) ? ' on' : ''}">${p === 'discord' ? ICON_DISCORD : ICON_GOOGLE}<span>${name(p)}</span>${me!.providers.includes(p) ? '<i>linked</i>' : ''}</span>`)
       .join('')}</div>
     <div class="signin">
       <button class="btn wide" data-acct="nick">${me.nick ? 'Change nickname' : 'Pick a nickname'}</button>
