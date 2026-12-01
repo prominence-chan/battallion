@@ -440,8 +440,12 @@ function resume() {
   const s = session!;
   const n = s.p.guesses.length;
   if (n >= s.questions.length) return renderResults();
-  if (s.p.startedAt === null && n > 0) return renderReveal(n - 1);
-  renderAsk();
+  if (s.p.startedAt === null && n > 0) {
+    sfx.start();
+    return renderReveal(n - 1);
+  }
+  sfx.start();
+  renderAsk(0.27);
 }
 
 function sessionLabel(s: Session): string {
@@ -566,11 +570,13 @@ async function judgeGuess(mode: Mode, qid: string, guess: string): Promise<Verdi
 
 const RING = 2 * Math.PI * 19;
 
-function renderAsk() {
+/** @param promptSfxDelay when the "new prompt" sound plays (after the start sound on entry) */
+function renderAsk(promptSfxDelay = 0) {
   const s = session!;
   const i = s.p.guesses.length;
   const q = s.questions[i];
   if (s.p.startedAt === null) {
+    sfx.prompt(promptSfxDelay);
     s.p.startedAt = Date.now();
     persist();
   }
@@ -903,7 +909,7 @@ function renderReveal(i: number, animate = false, from?: DOMRect) {
     leaving = true;
     sfx.click();
     if (last) renderResults();
-    else renderAsk();
+    else renderAsk(0.04);
   };
   nextBtn.addEventListener('click', next);
   // a held Enter auto-repeats clicks on a focused button: don't let it skip rounds
