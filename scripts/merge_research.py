@@ -88,7 +88,7 @@ byid = {q["id"]: q for q in qs}
 def taken_keys(q):
     return {cnorm(x) for ans in q["answers"] + q.get("more", []) for x in [ans["answer"], *ans.get("aliases", [])]}
 # later additions files go last so answers already out keep their indices (the judge and verdict cache use them)
-ADD_LAST = ["additions_aic.json"]
+ADD_LAST = ["additions_aic.json", "additions_winners.json"]
 for f in sorted(R.glob("additions_*.json"), key=lambda f: (ADD_LAST.index(f.name) if f.name in ADD_LAST else -1, f.name)):
     for a in json.load(open(f)).get("add", []):
         q = byid.get(a.get("qid"))

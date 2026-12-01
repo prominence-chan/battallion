@@ -67,7 +67,7 @@ Totals: 2470 → 6693 answers.
 | `cross-shared-unit` | researched | 31 → 36 | needs cross-game matching |
 | `cross-resource-non-mit` | researched | 42 → 45 | live list already built from the enums |
 | `cross-game-title` | researched | 39 → 51 | titles spread over blogs/repos (battlecode.org/past.html part already listed) |
-| `cross-champion` | researched | 46 → 50 | results spread over many sites |
+| `cross-champion` | researched | 46 → 50 → 122 | results spread over many sites; see "Tournament winners sweep" below |
 | `cross-win-condition` | researched | 45 → 58 | needs judgement; specs |
 | `cross-terrain` | researched | 42 → 47 | needs judgement; specs |
 | `cross-host` | researched | 22 → 27 | open-ended |
@@ -113,3 +113,16 @@ come from the official spec PDFs (/api/tournaments/aicYYYY/description/{en,ca}),
 pool names from the public /api/tournaments/aicYYYY/leagues/global/ranking (live ladder, so ranks past the Hall of Fame's
 frozen top 4 are current, not final). Not found in any public source, so not added: an AIC 2026 edition, an AIC meme
 tournament (the closest is AIC2021's Eduard Khil Tournament), named sponsors, a ~5k EUR prize (every edition says >€1000).
+
+Tournament winners sweep (cross-champion, 68 → 122, research/additions_winners.json, appended after the AIC answers):
+- cambc spring 2026 (game.battlecode.cam is gone, so from the Wayback copies of its ladder/tournament server
+  functions, the stream captions and #announcements): Sprint 1 The Rational Merlin; Sprints 2, 3, 5 and pong
+  Blue Dragon; Sprint 4 and International Qualifiers Kessoku Band; UK Qualifiers randomusergroup; Novice Clankers;
+  Grand Finals Pantheon; meme tournament something else; meme (exploit) tournament test (tiered tooclever).
+- MIT sprint / HS / newbie / qualifier / mystery winners 2019-2026 from challonge brackets (/module view),
+  api.battlecode.org and #announcements; FCL sprint and Nordic-final winners; ByteFight 2025/2026 finals.
+- players on winning teams where a public roster exists (MIT 2026 champion from api.battlecode.org, cambc spring
+  and 2026a winners from the platform ladders), plus XSquare (MIT 2020, Java Best Waifu).
+- not added: om nom, The Complex Merlin, cin to win (no tournament win found); brackets whose final was played live
+  and never recorded (MIT 2022 HS/newbie, 2023 HS, 2025 python final/US quals); ByteFight CS 3600 class rounds.
+teams.json: +223 cambc spring 2026 teams from the archived spring ladder (rated teams only; places say "spring").
