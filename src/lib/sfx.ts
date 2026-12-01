@@ -6,6 +6,9 @@ import type { Grade } from './core.ts';
 const KEY = 'battallion.sound';
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
+// no sound until the player has clicked or pressed a key (autoplay rules; also keeps a
+// refresh mid-round from queueing ticks on a suspended context that all fire on the first click)
+let gestured = false;
 let on = (() => {
   try {
     return localStorage.getItem(KEY) !== 'off';
@@ -27,7 +30,7 @@ export function setSound(v: boolean) {
 }
 
 function ac(): AudioContext | null {
-  if (!on) return null;
+  if (!on || !gestured) return null;
   if (!ctx) {
     const C = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!C) return null;
@@ -42,13 +45,15 @@ function ac(): AudioContext | null {
 }
 
 // browsers only start audio after a user gesture: wake the context on the first one
+// (capture phase, so it runs before the game's own handlers for that same press)
 const unlock = () => {
+  gestured = true;
   ac();
-  window.removeEventListener('pointerdown', unlock);
-  window.removeEventListener('keydown', unlock);
+  window.removeEventListener('pointerdown', unlock, true);
+  window.removeEventListener('keydown', unlock, true);
 };
-window.addEventListener('pointerdown', unlock);
-window.addEventListener('keydown', unlock);
+window.addEventListener('pointerdown', unlock, true);
+window.addEventListener('keydown', unlock, true);
 
 /** one enveloped oscillator note */
 function tone(freq: number, start: number, dur: number, type: OscillatorType = 'sine', vol = 1, slideTo?: number) {
@@ -95,6 +100,19 @@ function noise(start: number, dur: number, vol: number, cutoff: number) {
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 export const sfx = {
+  /** entering a run (daily, archive, unlimited): a quick power-up */
+  start() {
+    noise(0, 0.14, 0.1, 2600);
+    tone(220, 0, 0.2, 'sawtooth', 0.1, 520);
+    tone(523, 0.07, 0.07, 'square', 0.14);
+    tone(784, 0.13, 0.07, 'square', 0.14);
+    tone(1047, 0.19, 0.18, 'triangle', 0.32);
+  },
+  /** a new prompt lands on screen */
+  prompt(delay = 0) {
+    tone(880, delay, 0.07, 'triangle', 0.24);
+    tone(1319, delay + 0.05, 0.14, 'sine', 0.18);
+  },
   /** menu / next-round button */
   click() {
     blip(1320, 0.035, 'square', 0.12);
