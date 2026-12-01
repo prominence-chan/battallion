@@ -32618,6 +32618,30 @@
      "tier": "deepcut",
      "gem": false,
      "note": "2026 Kaggle simulation competition: fleets capture planets orbiting a sun (2 or 4 players)"
+    },
+    {
+     "answer": "AI Coliseum",
+     "aliases": [
+      "aic",
+      "coliseum.ai",
+      "ai coliseum 2025",
+      "aic2025",
+      "coliseum"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "XSquare and Grassmann's Java competition in Barcelona (UPC students and alumni), yearly since 2018"
+    },
+    {
+     "answer": "Repte IA",
+     "aliases": [
+      "oicat ai challenge",
+      "ai challenge oicat",
+      "repte d'ia"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum's sister contest for Catalan high-school students, with OIcat (SlimeRoyale, Golems, Paintball, Stratego...)"
     }
    ],
    "sources": [
@@ -32646,7 +32670,9 @@
     "https://github.com/CoderOneHQ/bomberland",
     "https://www.codecup.nl/intro.php",
     "https://botzone.org.cn/",
-    "https://github.com/Kaggle/kaggle-environments/blob/master/kaggle_environments/envs/orbit_wars/README.md"
+    "https://github.com/Kaggle/kaggle-environments/blob/master/kaggle_environments/envs/orbit_wars/README.md",
+    "https://coliseum.ai/",
+    "https://coliseum.ai/api/tournaments"
    ]
   },
   {
@@ -33297,6 +33323,48 @@
      "tier": "deepcut",
      "gem": false,
      "note": "microRTS Barracks and StarCraft Terran Barracks (SSCAIT/AIIDE bots)"
+    },
+    {
+     "answer": "Knight",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AI Coliseum 2018, 2019 and 2022"
+    },
+    {
+     "answer": "Archer",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AI Coliseum 2018 and 2019"
+    },
+    {
+     "answer": "Mage",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum 2019 and 2022"
+    },
+    {
+     "answer": "Explorer",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum 2019, 2021 and 2022"
+    },
+    {
+     "answer": "Settlement",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum 2021 and 2024"
+    },
+    {
+     "answer": "Farm",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum 2020 and 2021"
     }
    ],
    "sources": [
@@ -33315,7 +33383,11 @@
     "https://github.com/TSP66/BattleCode",
     "https://github.com/battlecode/battlehack20/blob/HEAD/specs/specs.md",
     "https://github.com/Kaggle/kaggle-environments/blob/master/kaggle_environments/envs/planet_wars/planet_wars.json",
-    "https://github.com/santiontanon/microrts/blob/master/src/rts/units/UnitTypeTable.java"
+    "https://github.com/santiontanon/microrts/blob/master/src/rts/units/UnitTypeTable.java",
+    "https://coliseum.ai/api/tournaments/aic2022/description/en",
+    "https://coliseum.ai/api/tournaments/aic2019/description/ca",
+    "https://coliseum.ai/api/tournaments/aic2021/description/en",
+    "https://coliseum.ai/api/tournaments/aic2024/description/en"
    ]
   },
   {
@@ -33674,6 +33746,90 @@
      "tier": "deepcut",
      "gem": false,
      "note": "Screeps: Game.cpu.generatePixel() turns 10,000 bucket CPU into 1 pixel"
+    },
+    {
+     "answer": "Toilet paper",
+     "aliases": [
+      "toilet roll",
+      "loo roll",
+      "tp"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2020 Pandemic's only resource"
+    },
+    {
+     "answer": "Stone",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2021, AIC2025"
+    },
+    {
+     "answer": "Iron",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2019, AIC2025"
+    },
+    {
+     "answer": "Crystal",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2019"
+    },
+    {
+     "answer": "Reputation",
+     "aliases": [
+      "rep"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2022, AIC2023"
+    },
+    {
+     "answer": "Diamond",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2025 Minecraft"
+    },
+    {
+     "answer": "Copper",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2025 Minecraft"
+    },
+    {
+     "answer": "Potato",
+     "aliases": [
+      "potatoes"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2025 Minecraft"
+    },
+    {
+     "answer": "Experience",
+     "aliases": [
+      "exp",
+      "xp"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2018 combat units level up with EXP"
+    },
+    {
+     "answer": "Victory points",
+     "aliases": [
+      "vp",
+      "punts de victoria"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2018 (2000 to win), AIC2019"
     }
    ],
    "sources": [
@@ -33696,7 +33852,13 @@
     "https://github.com/Kaggle/kaggle-environments (halite, kore_fleets)",
     "https://github.com/correlation-one/C1GamesStarterKit",
     "https://docs.screeps.com/api/",
-    "https://docs.screeps.com/resources.html"
+    "https://docs.screeps.com/resources.html",
+    "https://coliseum.ai/api/tournaments/aic2020/description/en",
+    "https://coliseum.ai/api/tournaments/aic2021/description/en",
+    "https://coliseum.ai/api/tournaments/aic2025/description/en",
+    "https://coliseum.ai/api/tournaments/aic2019/description/ca",
+    "https://coliseum.ai/api/tournaments/aic2022/description/en",
+    "https://coliseum.ai/api/tournaments/aic2018/description/ca"
    ]
   },
   {
@@ -34113,6 +34275,75 @@
      "tier": "rare",
      "gem": false,
      "note": "The game behind SSCAIT and the AIIDE/CoG StarCraft AI competitions (BWAPI bots)"
+    },
+    {
+     "answer": "Pandemic",
+     "aliases": [
+      "aic pandemic"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AI Coliseum 2020: zombies, PCR tests, toilet paper"
+    },
+    {
+     "answer": "Minecraft",
+     "aliases": [
+      "aic minecraft"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AI Coliseum 2025: crafters racing to 4 beacons"
+    },
+    {
+     "answer": "The RPG",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum 2022: heroes, dungeons and reputation"
+    },
+    {
+     "answer": "Home Run",
+     "aliases": [
+      "baseball"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum 2023: pitchers, batters and catchers"
+    },
+    {
+     "answer": "Space Games",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum 2024: astronauts and oxygen"
+    },
+    {
+     "answer": "BugWars",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum's practice game (2017)"
+    },
+    {
+     "answer": "SlimeRoyale",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Repte IA 2019 (AI Coliseum's high-school contest)"
+    },
+    {
+     "answer": "Golems",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Repte IA 2020/21 (AI Coliseum's high-school contest)"
+    },
+    {
+     "answer": "ExplosiveMiners",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Repte IA 2022 (AI Coliseum's high-school contest)"
     }
    ],
    "sources": [
@@ -34143,7 +34374,8 @@
     "https://www.codecup.nl/intro.php",
     "https://www.codecup.nl/archives.php",
     "https://github.com/Kaggle/kaggle-environments/blob/master/kaggle_environments/envs/orbit_wars/README.md",
-    "https://davechurchill.ca/starcraft/"
+    "https://davechurchill.ca/starcraft/",
+    "https://coliseum.ai/api/tournaments"
    ]
   },
   {
@@ -34534,6 +34766,134 @@
      "tier": "deepcut",
      "gem": false,
      "note": "CodeCup 2025 (Box) winner, bot cuadrado_7 in C"
+    },
+    {
+     "answer": "mentoriadonjose",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won AI Coliseum 2018"
+    },
+    {
+     "answer": "Felix",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won the AI Coliseum 2018 Sprint"
+    },
+    {
+     "answer": "caterpie",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won the AI Coliseum 2018 kickoff Challenge"
+    },
+    {
+     "answer": "Rand al Thor",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won AI Coliseum 2019"
+    },
+    {
+     "answer": "Ickmar",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won the AI Coliseum 2019 Sprint"
+    },
+    {
+     "answer": "Rosa M.Elmeua",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won AI Coliseum 2020"
+    },
+    {
+     "answer": "AntiVaxx Kids",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won the AI Coliseum 2020 Sprint"
+    },
+    {
+     "answer": "Tactical Tomatoes",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won the AI Coliseum 2020 kickoff Challenge"
+    },
+    {
+     "answer": "ForcefullyVaxxedKids",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won AI Coliseum 2021"
+    },
+    {
+     "answer": "TheViper",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won the AI Coliseum 2021 kickoff Challenge"
+    },
+    {
+     "answer": "Spires",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won AI Coliseum 2022"
+    },
+    {
+     "answer": "1 Musketeer",
+     "aliases": [
+      "one musketeer"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Won AI Coliseum 2023"
+    },
+    {
+     "answer": "BatMan",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won the AI Coliseum 2023 kickoff Challenge"
+    },
+    {
+     "answer": "kyuu_chan",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won AI Coliseum 2024"
+    },
+    {
+     "answer": "nullplayer",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won the AI Coliseum 2024 kickoff Challenge"
+    },
+    {
+     "answer": "__kyuu",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Won AI Coliseum 2025"
+    },
+    {
+     "answer": "DarkJaslo",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won the AI Coliseum 2025 Sprint"
+    },
+    {
+     "answer": "BFS Enjoyers",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Won the AI Coliseum 2025 kickoff Challenge"
     }
    ],
    "sources": [
@@ -34550,7 +34910,8 @@
     "https://habr.com/ru/company/mailru/blog/240975/",
     "https://sscaitournament.com/",
     "https://archive.codecup.nl/2026/22/competition_qcomp_e344.html",
-    "https://archive.codecup.nl/2025/42/competition_qcomp_e322.html"
+    "https://archive.codecup.nl/2025/42/competition_qcomp_e322.html",
+    "https://coliseum.ai/hall-of-fame"
    ]
   },
   {
@@ -35120,6 +35481,79 @@
      "tier": "deepcut",
      "gem": false,
      "note": "AIIDE StarCraft AI Competition: games stop at 86400 frames (one hour) and the in-game score decides"
+    },
+    {
+     "answer": "Research the wheel",
+     "aliases": [
+      "the wheel",
+      "discover the wheel",
+      "wheel",
+      "tech victory"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2021: researching THE WHEEL wins the game"
+    },
+    {
+     "answer": "Build 4 beacons",
+     "aliases": [
+      "beacons",
+      "four beacons",
+      "build beacons"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2025 Minecraft: 4 beacons in 2500 rounds"
+    },
+    {
+     "answer": "Capture all towns",
+     "aliases": [
+      "conquer all towns",
+      "towns"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2019: conquer every neutral town"
+    },
+    {
+     "answer": "Sabotage all enemy HQs",
+     "aliases": [
+      "sabotage hqs",
+      "sabotage"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2024 Space Games: instant win"
+    },
+    {
+     "answer": "Most oxygen",
+     "aliases": [
+      "oxygen collected",
+      "collect oxygen"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2024: most oxygen after 1000 rounds"
+    },
+    {
+     "answer": "5000 reputation",
+     "aliases": [
+      "gather 5000 reputation",
+      "reputation"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2022 The RPG"
+    },
+    {
+     "answer": "Destroy all beds",
+     "aliases": [
+      "destroy beds",
+      "beds"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2025: destroy every enemy bed and unit"
     }
    ],
    "sources": [
@@ -35142,7 +35576,12 @@
     "https://github.com/Lux-AI-Challenge/Lux-Design-S3/blob/main/docs/specs.md",
     "https://github.com/HaliteChallenge/Halite-III/blob/master/starter_kits/CSharp/Halite3/docs/game-overview.md",
     "https://github.com/Kaggle/kaggle-environments/blob/master/kaggle_environments/envs/orbit_wars/README.md",
-    "https://davechurchill.ca/starcraft/aiide/"
+    "https://davechurchill.ca/starcraft/aiide/",
+    "https://coliseum.ai/api/tournaments/aic2021/description/en",
+    "https://coliseum.ai/api/tournaments/aic2025/description/en",
+    "https://coliseum.ai/api/tournaments/aic2019/description/ca",
+    "https://coliseum.ai/api/tournaments/aic2024/description/en",
+    "https://coliseum.ai/api/tournaments/aic2022/description/en"
    ]
   },
   {
@@ -35558,6 +35997,75 @@
      "tier": "deepcut",
      "gem": false,
      "note": "Lux AI S2: lichen tiles grown around factories (and the score)"
+    },
+    {
+     "answer": "Mountain",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2019, AIC2021, AIC2022 tile"
+    },
+    {
+     "answer": "Forest",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2021/2022 tile, AIC2025 biome"
+    },
+    {
+     "answer": "Plains",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2019/AIC2022 tile"
+    },
+    {
+     "answer": "Dungeon",
+     "aliases": [
+      "dungeon entrance"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2022 The RPG"
+    },
+    {
+     "answer": "Shrine",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2022 The RPG"
+    },
+    {
+     "answer": "Hot Zone",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2024: care packages land more often here"
+    },
+    {
+     "answer": "Cave",
+     "aliases": [
+      "cave biome"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2025 biome"
+    },
+    {
+     "answer": "Infected tile",
+     "aliases": [
+      "strongly infected"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2020 Pandemic"
+    },
+    {
+     "answer": "Stadium",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2023 Home Run"
     }
    ],
    "sources": [
@@ -35577,7 +36085,12 @@
     "https://docs.battlesnake.com/maps",
     "https://github.com/HaliteChallenge/Halite-II/blob/master/website/learn-programming-challenge/basic-game-rules/index.md",
     "https://github.com/Kaggle/kaggle-environments/blob/master/kaggle_environments/envs/orbit_wars/README.md",
-    "https://github.com/Lux-AI-Challenge/Lux-Design-S2/blob/main/specs.md"
+    "https://github.com/Lux-AI-Challenge/Lux-Design-S2/blob/main/specs.md",
+    "https://coliseum.ai/api/tournaments/aic2022/description/en",
+    "https://coliseum.ai/api/tournaments/aic2024/description/en",
+    "https://coliseum.ai/api/tournaments/aic2025/description/en",
+    "https://coliseum.ai/api/tournaments/aic2020/description/en",
+    "https://coliseum.ai/api/tournaments/aic2023/description/en"
    ]
   },
   {
@@ -35836,6 +36349,20 @@
      "tier": "deepcut",
      "gem": false,
      "note": "Runs Bomberland (and its AI Sports challenges)"
+    },
+    {
+     "answer": "Universitat Politècnica de Catalunya",
+     "aliases": [
+      "UPC",
+      "FIB",
+      "FME",
+      "upc barcelona",
+      "facultat d'informatica de barcelona",
+      "polytechnic university of catalonia"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AI Coliseum is run by FIB/UPC students and alumni; in-person events at FME, Barcelona"
     }
    ],
    "sources": [
@@ -35855,7 +36382,8 @@
     "https://davechurchill.ca/starcraft/",
     "https://botzone.org.cn/",
     "https://www.codecup.nl/contact.php",
-    "https://github.com/CoderOneHQ/bomberland"
+    "https://github.com/CoderOneHQ/bomberland",
+    "https://www.fib.upc.edu/en/news/ai-coliseum-2025"
    ]
   },
   {
@@ -36128,6 +36656,41 @@
      "tier": "deepcut",
      "gem": false,
      "note": "AIIDE StarCraft: you lose if 1 frame takes 10 s, 10 frames take 1 s, or 320 frames take 55 ms"
+    },
+    {
+     "answer": "No static variables",
+     "aliases": [
+      "static ban",
+      "banned statics",
+      "no statics",
+      "no switch statements",
+      "switch ban",
+      "static variables banned"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AI Coliseum anti-cheat: static fields are forbidden, switch statements included (they compile to statics)"
+    },
+    {
+     "answer": "Energy",
+     "aliases": [
+      "energy limit",
+      "aic energy"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AI Coliseum's bytecode budget: 15000 energy per unit per turn (20k in 2020, 30k in 2022)"
+    },
+    {
+     "answer": "Manual code review",
+     "aliases": [
+      "code review",
+      "finalists checked manually",
+      "manual review"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum checks finalists' code by hand"
     }
    ],
    "sources": [
@@ -36144,7 +36707,8 @@
     "https://github.com/Lux-AI-Challenge/Lux-Design-S1/blob/master/specs.md",
     "https://docs.screeps.com/cpu-limit.html",
     "https://docs.battlesnake.com/api/objects/game",
-    "https://davechurchill.ca/starcraft/aiide/"
+    "https://davechurchill.ca/starcraft/aiide/",
+    "https://coliseum.ai/api/tournaments/aic2025/description/en"
    ]
   },
   {
@@ -36448,6 +37012,32 @@
      "tier": "deepcut",
      "gem": false,
      "note": "AIIDE StarCraft AI 2019 side tournament on unseen maps"
+    },
+    {
+     "answer": "Eduard Khil Tournament",
+     "aliases": [
+      "eduard khil",
+      "trololo tournament",
+      "khil tournament"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AI Coliseum 2021's optional single-elimination tourney under 'extreme circumstances' (won by ForcefullyVaxxedKids)"
+    },
+    {
+     "answer": "Challenge 8h",
+     "aliases": [
+      "8h challenge",
+      "8 hour challenge",
+      "challenge 24h",
+      "24h challenge",
+      "challenge 10h",
+      "aic challenge",
+      "kickoff challenge"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AI Coliseum's kickoff contest at FME: 10h (2018), 8h (2019, 2022-25), 24h online (2020-21)"
     }
    ],
    "sources": [
@@ -36459,7 +37049,9 @@
     "https://youtubesummary.com/summary/XVrtk1Y58Ws (UNSW Qualifiers stream summary)",
     "https://battlecode.org/assets/files/postmortem-2023-4-musketeers.pdf",
     "https://game.battlecode.au/ (rank tiers in the site JS bundle: Plankton 0 ... Leviathan 2700, Fishing Boat 3000)",
-    "https://davechurchill.ca/starcraft/results/"
+    "https://davechurchill.ca/starcraft/results/",
+    "https://coliseum.ai/bundle.js (AIColiseum2021 page)",
+    "https://coliseum.ai/bundle.js"
    ]
   },
   {
@@ -47702,6 +48294,2833 @@
    "sources": [
     "Discord: Cambridge Battlecode #announcements 2026-03-31"
    ]
+  },
+  {
+   "id": "aic-unit-any-year",
+   "prompt": "Name a unit or building type from any AI Coliseum (AIC) game, 2018–2025",
+   "category": "aic",
+   "blurb": "AI Coliseum is XSquare's Barcelona Battlecode: a new Java game every summer since 2018, from medieval nations to Minecraft.",
+   "answers": [
+    {
+     "answer": "Worker",
+     "aliases": [
+      "workers",
+      "treballador",
+      "WORKER"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "AIC2018, AIC2019, AIC2021: gathers resources"
+    },
+    {
+     "answer": "Soldier",
+     "aliases": [
+      "soldiers",
+      "soldat",
+      "SOLDIER"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "AIC2018, AIC2019, AIC2020 Pandemic"
+    },
+    {
+     "answer": "Base",
+     "aliases": [
+      "BASE",
+      "home base"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "AIC2019, AIC2020 Pandemic, AIC2021, AIC2022 The RPG: destroy it to win"
+    },
+    {
+     "answer": "Barracks",
+     "aliases": [
+      "BARRACKS",
+      "caserna",
+      "quarter"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2018, AIC2019, AIC2020 Pandemic, AIC2021"
+    },
+    {
+     "answer": "Knight",
+     "aliases": [
+      "knights",
+      "cavaller",
+      "KNIGHT"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2018, AIC2019, AIC2022 The RPG"
+    },
+    {
+     "answer": "Archer",
+     "aliases": [
+      "archers",
+      "arquer",
+      "ARCHER"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2018, AIC2019"
+    },
+    {
+     "answer": "Explorer",
+     "aliases": [
+      "explorers",
+      "EXPLORER"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2019, AIC2021, AIC2022 The RPG"
+    },
+    {
+     "answer": "Mage",
+     "aliases": [
+      "mages",
+      "MAGE"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2019, AIC2022 The RPG"
+    },
+    {
+     "answer": "HQ",
+     "aliases": [
+      "headquarters",
+      "hq"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2023 Home Run, AIC2024 Space Games"
+    },
+    {
+     "answer": "Crafter",
+     "aliases": [
+      "crafters"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2025 Minecraft: the only unit in Minecraft: 30 per team, respawning on beds"
+    },
+    {
+     "answer": "Zombie",
+     "aliases": [
+      "zombies",
+      "ZOMBIE"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2020 Pandemic: infected units that die turn into zombies"
+    },
+    {
+     "answer": "Settlement",
+     "aliases": [
+      "settlements",
+      "SETTLEMENT"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2021, AIC2024 Space Games"
+    },
+    {
+     "answer": "Batter",
+     "aliases": [
+      "batters",
+      "BATTER"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2023 Home Run"
+    },
+    {
+     "answer": "Pitcher",
+     "aliases": [
+      "pitchers",
+      "PITCHER"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2023 Home Run: scores points/reputation standing on bases and stadiums"
+    },
+    {
+     "answer": "Astronaut",
+     "aliases": [
+      "astronauts"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC2024 Space Games: the one unit type; enlisted with oxygen and a care package"
+    },
+    {
+     "answer": "Catcher",
+     "aliases": [
+      "catchers",
+      "CATCHER"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2023 Home Run"
+    },
+    {
+     "answer": "Catapult",
+     "aliases": [
+      "catapults",
+      "CATAPULT"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2019"
+    },
+    {
+     "answer": "Tower",
+     "aliases": [
+      "towers",
+      "torre",
+      "TOWER"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2019"
+    },
+    {
+     "answer": "Ballista",
+     "aliases": [
+      "ballistae",
+      "ballistas",
+      "ballesta"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2018"
+    },
+    {
+     "answer": "Farm",
+     "aliases": [
+      "farms",
+      "FARM"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2020 Pandemic, AIC2021: built with buildFarm in 2020, a UnitType in 2021"
+    },
+    {
+     "answer": "Hospital",
+     "aliases": [
+      "hospitals",
+      "HOSPITAL"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2020 Pandemic"
+    },
+    {
+     "answer": "Laboratory",
+     "aliases": [
+      "lab",
+      "labs",
+      "LABORATORY"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2020 Pandemic"
+    },
+    {
+     "answer": "Market",
+     "aliases": [
+      "markets",
+      "MARKET"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2020 Pandemic"
+    },
+    {
+     "answer": "Fumigator",
+     "aliases": [
+      "fumigators",
+      "FUMIGATOR"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2020 Pandemic: disinfects tiles"
+    },
+    {
+     "answer": "Infecter",
+     "aliases": [
+      "infecters",
+      "infector",
+      "INFECTER"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2020 Pandemic"
+    },
+    {
+     "answer": "Barricade",
+     "aliases": [
+      "barricades",
+      "BARRICADE"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2020 Pandemic"
+    },
+    {
+     "answer": "Assassin",
+     "aliases": [
+      "assassins",
+      "ASSASSIN"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2022 The RPG: hero class"
+    },
+    {
+     "answer": "Barbarian",
+     "aliases": [
+      "barbarians",
+      "BARBARIAN"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2022 The RPG: hero class"
+    },
+    {
+     "answer": "Cleric",
+     "aliases": [
+      "clerics",
+      "CLERIC"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2022 The RPG: hero class"
+    },
+    {
+     "answer": "Ranger",
+     "aliases": [
+      "rangers",
+      "RANGER"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2022 The RPG: hero class"
+    },
+    {
+     "answer": "Axeman",
+     "aliases": [
+      "axemen",
+      "AXEMAN"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2021"
+    },
+    {
+     "answer": "Spearman",
+     "aliases": [
+      "spearmen",
+      "SPEARMAN"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2021"
+    },
+    {
+     "answer": "Wolf",
+     "aliases": [
+      "wolves",
+      "WOLF"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2021: a team's own unit, tamed in the stone age"
+    },
+    {
+     "answer": "Trapper",
+     "aliases": [
+      "trappers",
+      "TRAPPER"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2021: sets traps"
+    },
+    {
+     "answer": "Sawmill",
+     "aliases": [
+      "sawmills",
+      "SAWMILL"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2021"
+    },
+    {
+     "answer": "Quarry",
+     "aliases": [
+      "quarries",
+      "QUARRY"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2021"
+    },
+    {
+     "answer": "Beacon",
+     "aliases": [
+      "beacons",
+      "BEACON"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2025 Minecraft: build 4 to win"
+    },
+    {
+     "answer": "Bed",
+     "aliases": [
+      "beds",
+      "BED"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2025 Minecraft: crafters spawn on them; lose them all and you lose"
+    },
+    {
+     "answer": "Turret",
+     "aliases": [
+      "turrets",
+      "TURRET"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2025 Minecraft"
+    },
+    {
+     "answer": "Chest",
+     "aliases": [
+      "chests",
+      "CHEST"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2025 Minecraft: storage; in 2022 treasure chests on the map instead"
+    },
+    {
+     "answer": "Dome",
+     "aliases": [
+      "domes",
+      "DOME"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC2024 Space Games: built from a care package"
+    },
+    {
+     "answer": "Hyperjump",
+     "aliases": [
+      "hyperjumps",
+      "HYPERJUMP"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2024 Space Games: built from a care package"
+    },
+    {
+     "answer": "Composter",
+     "aliases": [
+      "composters",
+      "COMPOSTER"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2025 Minecraft"
+    },
+    {
+     "answer": "Road",
+     "aliases": [
+      "roads",
+      "ROAD"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2025 Minecraft"
+    },
+    {
+     "answer": "Bridge",
+     "aliases": [
+      "bridges",
+      "BRIDGE"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2025 Minecraft"
+    },
+    {
+     "answer": "Deer",
+     "aliases": [
+      "DEER"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "AIC2021: neutral units you hunt for extra food",
+     "gem_reason": "The stone-age year had neutral deer wandering the map for your hunters to eat."
+    },
+    {
+     "answer": "Essential Worker",
+     "aliases": [
+      "essential workers",
+      "ESSENTIAL_WORKER"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "AIC2020 Pandemic: the Pandemic year's worker",
+     "gem_reason": "The Pandemic game's worker: out there gathering food while everyone else stockpiles toilet paper."
+    },
+    {
+     "answer": "Town",
+     "aliases": [
+      "towns",
+      "poble",
+      "neutral town"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC2019: neutral towns you conquer (loyalty over 50)"
+    }
+   ],
+   "sources": [
+    "https://coliseum.ai/api/tournaments/aic2018/description/ca",
+    "https://coliseum.ai/api/tournaments/aic2019/description/ca",
+    "https://coliseum.ai/api/tournaments/aic2020/description/en",
+    "https://coliseum.ai/api/tournaments/aic2021/description/en",
+    "https://coliseum.ai/api/tournaments/aic2022/description/en",
+    "https://coliseum.ai/api/tournaments/aic2023/description/en",
+    "https://coliseum.ai/api/tournaments/aic2024/description/en",
+    "https://coliseum.ai/api/tournaments/aic2025/description/en",
+    "https://coliseum.ai/api/doc/aic2019/en/index.html",
+    "https://coliseum.ai/api/doc/aic2020/en/index.html",
+    "https://coliseum.ai/api/doc/aic2021/en/index.html",
+    "https://coliseum.ai/api/doc/aic2022/en/index.html",
+    "https://coliseum.ai/api/doc/aic2023/en/index.html",
+    "https://coliseum.ai/api/doc/aic2024/en/index.html",
+    "https://coliseum.ai/api/doc/aic2025/en/index.html"
+   ]
+  },
+  {
+   "id": "aic-unitcontroller-method",
+   "prompt": "Name a method on the AI Coliseum UnitController (any AIC game, 2019–2025)",
+   "category": "aic",
+   "blurb": "Every AIC bot drives its unit through a UnitController, Battlecode's RobotController under another name.",
+   "answers": [
+    {
+     "answer": "canSenseLocation",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "getEnergyLeft",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "getEnergyUsed",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "getLocation",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "getOpponent",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "getPercentageOfEnergyLeft",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "getPercentageOfEnergyUsed",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "getRound",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "getTeam",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "isOutOfMap",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "println",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "yield",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "every AIC game 2019-2025"
+    },
+    {
+     "answer": "canMove",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022, 2023, 2025"
+    },
+    {
+     "answer": "getType",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022, 2023, 2024"
+    },
+    {
+     "answer": "move",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022, 2023, 2025"
+    },
+    {
+     "answer": "senseUnits",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022, 2023, 2025 / senseUnit also exists"
+    },
+    {
+     "answer": "canSpawn",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022, 2025"
+    },
+    {
+     "answer": "drawLineDebug",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC 2021, 2022, 2023, 2024, 2025"
+    },
+    {
+     "answer": "drawPointDebug",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC 2021, 2022, 2023, 2024, 2025"
+    },
+    {
+     "answer": "getInfo",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022, 2023"
+    },
+    {
+     "answer": "getRandomDouble",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC 2021, 2022, 2023, 2024, 2025"
+    },
+    {
+     "answer": "senseUnitAtLocation",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC 2020, 2021, 2022, 2023, 2025"
+    },
+    {
+     "answer": "spawn",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022, 2025"
+    },
+    {
+     "answer": "attack",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022"
+    },
+    {
+     "answer": "canAttack",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022"
+    },
+    {
+     "answer": "getVisibleLocations",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022"
+    },
+    {
+     "answer": "isObstructed",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2022"
+    },
+    {
+     "answer": "killSelf",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2021, 2022, 2023, 2024"
+    },
+    {
+     "answer": "read",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021, 2023"
+    },
+    {
+     "answer": "canDeposit",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021"
+    },
+    {
+     "answer": "deposit",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021"
+    },
+    {
+     "answer": "isAccessible",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2021"
+    },
+    {
+     "answer": "write",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2020, 2023"
+    },
+    {
+     "answer": "canAct",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2023, 2025"
+    },
+    {
+     "answer": "canGather",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2025"
+    },
+    {
+     "answer": "cleanBroadcastBuffer",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2024, 2025"
+    },
+    {
+     "answer": "drawLine",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2020"
+    },
+    {
+     "answer": "drawPoint",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2020"
+    },
+    {
+     "answer": "eraseBroadcastBuffer",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2024, 2025"
+    },
+    {
+     "answer": "gather",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2025"
+    },
+    {
+     "answer": "getID",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2024, 2025"
+    },
+    {
+     "answer": "getMapHeight",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2024, 2025"
+    },
+    {
+     "answer": "getMapWidth",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2024, 2025"
+    },
+    {
+     "answer": "getReputation",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2022, 2023"
+    },
+    {
+     "answer": "pollBroadcast",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2024, 2025"
+    },
+    {
+     "answer": "senseObjectAtLocation",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2023, 2024"
+    },
+    {
+     "answer": "senseObjects",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2023, 2024"
+    },
+    {
+     "answer": "senseResources",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019, 2021 / senseResource also exists"
+    },
+    {
+     "answer": "senseStructures",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2024, 2025 / senseStructure also exists"
+    },
+    {
+     "answer": "bat",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "broadcastMessage",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "buildFarm",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "canBat",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "canBroadcastMessage",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "canBuildFarm",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "canConstructBall",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "canCraft",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "canDisarm",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "canDonate",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "canDraw",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "canEnlistAstronaut",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "canEnterDungeon",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "canGatherFood",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "canGatherResources",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "canGiveArtifact",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "canLevelUp",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "canLightTorch",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "canMakeSmokeSignal",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "canMoveBall",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "canMoveItemFromChest",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "canOpenChest",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "canPerformAction",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "canPerformPCR",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "canRead",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "canReadSmokeSignals",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "canRecruitUnit",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "canRepair",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "canResearchTechnology",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "canSchedule",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "canThrowTorch",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "canTrade",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "canUpgrade",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "canUseArtifact",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "canUseCraftable",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "canUseFirstAbility",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "canUseSecondAbility",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "constructBall",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "craft",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "destroyCraftable",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "destroyMaterial",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "disarm",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "donate",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "draw",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "enlistAstronaut",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "enterDungeon",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "gatherFood",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "gatherResources",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "getAllBedsInfo",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getArtifacts",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "getArtifactsUsed",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "getAstronautInfo",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "getBeacons",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getBed",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getBedInfo",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getCraftablesAtChest",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getCraftablesAtChestList",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getCraftedBeacons",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getCrystal",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "getFoodCarried",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "getGold",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "getInitialLocation",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "getIron",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "getMaterialsAtChest",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getMaxTotalUnits",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "getNumberOfMaterials",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getParent",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "getPoints",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "getResource",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "getResourcesCarried",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "getStructureInfo",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "getTechLevel",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "getToiletPaper",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "getTotalUnits",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "getTowns",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "getUnitInfo",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getUpgrade",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getVisionRange",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "getWood",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "giveArtifact",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "hasCraftable",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "hasMountain",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "hasNearbyComposter",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "hasResearched",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "hasTrap",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "hasWater",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "isCity",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "isDomed",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "isInfected",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "isOnMap",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "isPassable",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "isResearched",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "isStronglyInfected",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "isStructure",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "isTerraformed",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "levelUp",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "lightTorch",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "makeSmokeSignal",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "moveBall",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "moveItemFromChest",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "openChest",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "performAction",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "performPCR",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "AIC 2020",
+     "gem_reason": "The Pandemic year let a unit pay a roll of toilet paper for a PCR test to find out if it was infected."
+    },
+    {
+     "answer": "readOnSharedArray",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "readSmokeSignals",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "recruitUnit",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "repair",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "researchTechnology",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "schedule",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2023"
+    },
+    {
+     "answer": "senseAstronaut",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024 / senseAstronauts also exists"
+    },
+    {
+     "answer": "senseCarePackage",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024 / senseCarePackages also exists"
+    },
+    {
+     "answer": "senseChestAtLocation",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "senseChests",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "senseCities",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "senseFarmAtLocation",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "senseFarms",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "senseFireAtLocation",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "senseFires",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "senseIllumination",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "senseImpact",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "senseMaterialAtLocation",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "senseMaterials",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "senseMountains",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "senseObstacles",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "senseResourceInfo",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "senseShrineAtLocation",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "senseShrines",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "senseStructureAtLocation",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "senseTerrain",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "senseTileType",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2024"
+    },
+    {
+     "answer": "senseTileTypeAtLocation",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "senseTown",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2019 / senseTowns also exists"
+    },
+    {
+     "answer": "senseTraps",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "senseVisibleTiles",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "senseWater",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2021"
+    },
+    {
+     "answer": "setOrientation",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "throwTorch",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "AIC 2021",
+     "gem_reason": "Stone-age AIC: you could set the map on fire by throwing a torch."
+    },
+    {
+     "answer": "toiletPaperDonated",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "trade",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "tradeOutput",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2019"
+    },
+    {
+     "answer": "upgrade",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "useArtifact",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "useCraftable",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2025"
+    },
+    {
+     "answer": "useFirstAbility",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "useSecondAbility",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    },
+    {
+     "answer": "vaccinated",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2020"
+    },
+    {
+     "answer": "writeOnSharedArray",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "AIC 2022"
+    }
+   ],
+   "sources": [
+    "https://coliseum.ai/api/doc/aic2019/en/index.html",
+    "https://coliseum.ai/api/doc/aic2020/en/index.html",
+    "https://coliseum.ai/api/doc/aic2021/en/index.html",
+    "https://coliseum.ai/api/doc/aic2022/en/index.html",
+    "https://coliseum.ai/api/doc/aic2023/en/index.html",
+    "https://coliseum.ai/api/doc/aic2024/en/index.html",
+    "https://coliseum.ai/api/doc/aic2025/en/index.html"
+   ]
+  },
+  {
+   "id": "aic-2025-minecraft-item",
+   "prompt": "Name a material, craftable item, structure or biome in AI Coliseum 2025 (Minecraft)",
+   "category": "aic",
+   "blurb": "AIC2025 was Minecraft: 30 crafters per team racing to build 4 beacons in 2500 rounds.",
+   "answers": [
+    {
+     "answer": "Copper",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Material in AIC2025"
+    },
+    {
+     "answer": "Diamond",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "Material / Upgrade in AIC2025"
+    },
+    {
+     "answer": "Dirt",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Material in AIC2025"
+    },
+    {
+     "answer": "Gold",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Material / Upgrade in AIC2025"
+    },
+    {
+     "answer": "Grass",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Material in AIC2025"
+    },
+    {
+     "answer": "Iron",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "Material / Upgrade in AIC2025"
+    },
+    {
+     "answer": "Leather",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Material in AIC2025"
+    },
+    {
+     "answer": "Potato",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Material in AIC2025"
+    },
+    {
+     "answer": "Stone",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Material in AIC2025"
+    },
+    {
+     "answer": "String",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Material in AIC2025"
+    },
+    {
+     "answer": "Water",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Material in AIC2025"
+    },
+    {
+     "answer": "Wood",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "Material in AIC2025"
+    },
+    {
+     "answer": "Armor",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Axe",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Baked Potato",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Beacon",
+     "aliases": [
+      "BEACON_BLUEPRINT",
+      "beacon blueprint"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Craftable blueprint / StructureType in AIC2025"
+    },
+    {
+     "answer": "Bed",
+     "aliases": [
+      "BED_BLUEPRINT",
+      "bed blueprint"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Craftable blueprint / StructureType in AIC2025"
+    },
+    {
+     "answer": "Boat",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Boots",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Bow",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Bridge",
+     "aliases": [
+      "BRIDGE_BLUEPRINT",
+      "bridge blueprint"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable blueprint / StructureType in AIC2025"
+    },
+    {
+     "answer": "Bundle",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Chest",
+     "aliases": [
+      "CHEST_BLUEPRINT",
+      "chest blueprint"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Craftable blueprint / StructureType in AIC2025"
+    },
+    {
+     "answer": "Composter",
+     "aliases": [
+      "COMPOSTER_BLUEPRINT",
+      "composter blueprint"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "Craftable blueprint / StructureType in AIC2025",
+     "gem_reason": "A whole structure type for turning potatoes into dirt-tier progress."
+    },
+    {
+     "answer": "Ender Pearl",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Firework",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Fishing Rod",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Grindstone",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Pickaxe",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Respawn Anchor",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "Craftable in AIC2025",
+     "gem_reason": "The deepest item in AIC's Minecraft: a craftable respawn anchor."
+    },
+    {
+     "answer": "Road",
+     "aliases": [
+      "ROAD_BLUEPRINT",
+      "road blueprint"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable blueprint / StructureType in AIC2025"
+    },
+    {
+     "answer": "Shield",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Shovel",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Snowball",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Spyglass",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Sword",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "TNT",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "Craftable in AIC2025"
+    },
+    {
+     "answer": "Turret",
+     "aliases": [
+      "TURRET_BLUEPRINT",
+      "turret blueprint"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "Craftable blueprint / StructureType in AIC2025"
+    },
+    {
+     "answer": "Cave",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Biome in AIC2025"
+    },
+    {
+     "answer": "Forest",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "Biome in AIC2025"
+    }
+   ],
+   "sources": [
+    "https://coliseum.ai/api/doc/aic2025/en/index.html",
+    "https://coliseum.ai/api/tournaments/aic2025/description/en"
+   ]
+  },
+  {
+   "id": "aic-hall-of-fame-team",
+   "prompt": "Name a team in the AI Coliseum (AIC) Hall of Fame: a final top 12 or a side-tournament winner, 2018–2025",
+   "category": "aic",
+   "blurb": "Sprint, Challenge, the Eduard Khil Tournament and the Final: AIC's Hall of Fame keeps every top 12 since 2018.",
+   "answers": [
+    {
+     "answer": "1 Musketeer",
+     "aliases": [
+      "1Musketeer",
+      "one musketeer"
+     ],
+     "tier": "plankton",
+     "gem": false,
+     "note": "won AIC2023; Sprint winner AIC2023; 7th-8th AIC2024"
+    },
+    {
+     "answer": "__kyuu",
+     "aliases": [],
+     "tier": "plankton",
+     "gem": false,
+     "note": "won AIC2025"
+    },
+    {
+     "answer": "ForcefullyVaxxedKids",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "won AIC2021; Eduard Khil Tournament winner AIC2021; Sprint winner AIC2021"
+    },
+    {
+     "answer": "kyuu_chan",
+     "aliases": [
+      "kyuu chan"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "won AIC2024; Sprint winner AIC2024"
+    },
+    {
+     "answer": "mentoriadonjose",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "won AIC2018"
+    },
+    {
+     "answer": "Rand al Thor",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "won AIC2019"
+    },
+    {
+     "answer": "Rosa M.Elmeua",
+     "aliases": [
+      "Rosa M Elmeua",
+      "Rosa M. Elmeua"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "won AIC2020; 4th AIC2021"
+    },
+    {
+     "answer": "Spires",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "won AIC2022; Challenge 8h winner AIC2022; Sprint winner AIC2022"
+    },
+    {
+     "answer": "BatMan",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "2nd AIC2023; Challenge winner AIC2023"
+    },
+    {
+     "answer": "DarkJaslo",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "2nd AIC2025; Sprint winner AIC2025"
+    },
+    {
+     "answer": "Elk",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "2nd AIC2018"
+    },
+    {
+     "answer": "Ickmar",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "2nd AIC2019; Sprint winner AIC2019"
+    },
+    {
+     "answer": "JordiGran",
+     "aliases": [
+      "Jordi Gran"
+     ],
+     "tier": "schooler",
+     "gem": false,
+     "note": "2nd AIC2020; 2nd AIC2022"
+    },
+    {
+     "answer": "object disoriented",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "2nd AIC2024"
+    },
+    {
+     "answer": "TheViper",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "2nd AIC2021; Challenge 24h winner AIC2021"
+    },
+    {
+     "answer": "AntiVaxx Kids",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "3rd AIC2020; Sprint winner AIC2020"
+    },
+    {
+     "answer": "caterpie",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "3rd AIC2018; Challenge 10h winner AIC2018"
+    },
+    {
+     "answer": "Jasper",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "3rd AIC2023"
+    },
+    {
+     "answer": "pastanaga",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "3rd AIC2019"
+    },
+    {
+     "answer": "supersonicdandelion",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "3rd AIC2024"
+    },
+    {
+     "answer": "Tastosis",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "3rd AIC2021"
+    },
+    {
+     "answer": "The Realest Merlin",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "3rd AIC2025"
+    },
+    {
+     "answer": "Tim Tofu",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "3rd AIC2022"
+    },
+    {
+     "answer": "BFS Enjoyers",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "5th-6th AIC2023; top 12 AIC2024; 4th AIC2025; Challenge winner AIC2025"
+    },
+    {
+     "answer": "bitreeset",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "4th AIC2023"
+    },
+    {
+     "answer": "Felix",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "4th AIC2018; Sprint winner AIC2018; top 12 AIC2019; Challenge 8h winner AIC2019; top 12 AIC2020; 7th-8th AIC2021"
+    },
+    {
+     "answer": "guapo_",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "4th AIC2022"
+    },
+    {
+     "answer": "Kayne2020",
+     "aliases": [
+      "Kanye2020"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "4th AIC2020"
+    },
+    {
+     "answer": "Terraformbyte",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "4th AIC2024"
+    },
+    {
+     "answer": ":eggplant:",
+     "aliases": [
+      "eggplant"
+     ],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2019"
+    },
+    {
+     "answer": "ABCDEFGH",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2022"
+    },
+    {
+     "answer": "Boston Colleges",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2021"
+    },
+    {
+     "answer": "cameros",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2025"
+    },
+    {
+     "answer": "Care Package Crew",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2024"
+    },
+    {
+     "answer": "Cerberus53",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2020"
+    },
+    {
+     "answer": "Club de la Ducha",
+     "aliases": [
+      "El club de la ducha"
+     ],
+     "tier": "rare",
+     "gem": false,
+     "note": "top 12 AIC2021; 5th-6th AIC2022"
+    },
+    {
+     "answer": "fraret",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2018"
+    },
+    {
+     "answer": "kyuuketsuki_chan",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2023"
+    },
+    {
+     "answer": "Nombre muy original",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2021"
+    },
+    {
+     "answer": "nullplayer",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2024; Challenge winner AIC2024"
+    },
+    {
+     "answer": "oroneta",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2018"
+    },
+    {
+     "answer": "Shadow",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2019"
+    },
+    {
+     "answer": "trucha",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2025"
+    },
+    {
+     "answer": "Vector2",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "5th-6th AIC2020"
+    },
+    {
+     "answer": "BoaSnake",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "7th-8th AIC2025"
+    },
+    {
+     "answer": "Brave Puppies",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "7th-8th AIC2022"
+    },
+    {
+     "answer": "ENTERrA2",
+     "aliases": [],
+     "tier": "rare",
+     "gem": false,
+     "note": "7th-8th AIC2019; top 12 AIC2020"
+    },
+    {
+     "answer": "esomer",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "7th-8th AIC2023; OIcat (Catalan high-school) tournament winner AIC2023"
+    },
+    {
+     "answer": "ftefme",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "7th-8th AIC2023"
+    },
+    {
+     "answer": "fvlabc",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "7th-8th AIC2020"
+    },
+    {
+     "answer": "hyperion",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "7th-8th AIC2024"
+    },
+    {
+     "answer": "mentoriaDamia",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "7th-8th AIC2018"
+    },
+    {
+     "answer": "MinceRaft",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "7th-8th AIC2025"
+    },
+    {
+     "answer": "oddry",
+     "aliases": [],
+     "tier": "schooler",
+     "gem": false,
+     "note": "7th-8th AIC2018; 7th-8th AIC2019; 7th-8th AIC2021; 7th-8th AIC2022; top 12 AIC2023"
+    },
+    {
+     "answer": "StarbugsCrusaders",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "7th-8th AIC2020"
+    },
+    {
+     "answer": "ALEJAWS10",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2024"
+    },
+    {
+     "answer": "avanger",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2018"
+    },
+    {
+     "answer": "Carbassots",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2021"
+    },
+    {
+     "answer": "Death Wish",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2022"
+    },
+    {
+     "answer": "Flu Fighters",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2021"
+    },
+    {
+     "answer": "frayLuisDeLeon",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2018"
+    },
+    {
+     "answer": "Gladiators",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2023"
+    },
+    {
+     "answer": "Isaac",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2018"
+    },
+    {
+     "answer": "JoelElTemible",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2024"
+    },
+    {
+     "answer": "Kalamity",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2023"
+    },
+    {
+     "answer": "laurio",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2022"
+    },
+    {
+     "answer": "lckmar",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2019"
+    },
+    {
+     "answer": "Melon98",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2019"
+    },
+    {
+     "answer": "Pere Marc",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2022"
+    },
+    {
+     "answer": "PerezReverteBot",
+     "aliases": [
+      "PerezReverteBot Infected RAE",
+      "PerezReverteBot: Infected RAE",
+      "Perez Reverte Bot"
+     ],
+     "tier": "deepcut",
+     "gem": true,
+     "note": "top 12 AIC2019; top 12 AIC2020",
+     "gem_reason": "Top 12 twice, the second time as 'PerezReverteBot Infected RAE' in the Pandemic year."
+    },
+    {
+     "answer": "pierdoSolo",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2025"
+    },
+    {
+     "answer": "Polar Bears",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2022"
+    },
+    {
+     "answer": "programjames",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2020"
+    },
+    {
+     "answer": "Rampj????",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2025"
+    },
+    {
+     "answer": "The Real Merlin",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2024"
+    },
+    {
+     "answer": "TheNotRookies",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2025"
+    },
+    {
+     "answer": "ThreeNetheriteIngots",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2025"
+    },
+    {
+     "answer": "Trempat",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2023"
+    },
+    {
+     "answer": "Vash",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2018"
+    },
+    {
+     "answer": "Wololo",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "top 12 AIC2021"
+    },
+    {
+     "answer": "Tactical Tomatoes",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "Challenge 24h winner AIC2020"
+    },
+    {
+     "answer": "XxPaccoJonessxX69420",
+     "aliases": [],
+     "tier": "deepcut",
+     "gem": false,
+     "note": "OIcat (Catalan high-school) tournament winner AIC2024"
+    }
+   ],
+   "sources": [
+    "https://coliseum.ai/hall-of-fame",
+    "https://coliseum.ai/bundle.js (Hall of Fame data)"
+   ]
   }
  ],
  "days": {
@@ -47794,6 +51213,15 @@
    "discord-map-talk",
    "discord-buffed",
    "battlecode-announcers"
+  ],
+  "11": [
+   "aic-unit-any-year",
+   "aic-unitcontroller-method",
+   "aic-2025-minecraft-item",
+   "aic-hall-of-fame-team",
+   "bc2011-component",
+   "bc-symmetry",
+   "discord-buffed"
   ]
  }
 }

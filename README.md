@@ -10,7 +10,7 @@ the rarer your answer, the higher you climb<br><br>
 <img src="https://img.shields.io/badge/AWS-Lambda%20%C2%B7%20EC2-FF9900?style=for-the-badge&labelColor=1f1f1f&logo=amazonwebservices&logoColor=white" alt="AWS">
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3a3a3a?style=for-the-badge&labelColor=1f1f1f" alt="MIT"></a>
 
-<p>seven prompts a day about mit battlecode, cambridge battlecode and the rest of the competitive bot-programming scene. name a unit, a team, an algorithm, a bit of lore. obvious answers barely move you, deep cuts launch you up a live ladder of real teams</p>
+<p>seven prompts a day about mit battlecode, cambridge battlecode, ai coliseum and the rest of the competitive bot-programming scene. name a unit, a team, an algorithm, a bit of lore. obvious answers barely move you, deep cuts launch you up a live ladder of real teams</p>
 
 <table>
 <tr>
@@ -47,7 +47,7 @@ the rarer your answer, the higher you climb<br><br>
 | | |
 |---|---|
 | `src/` | the site (vite + typescript, no framework): the ladder world, round flow, reveal animations |
-| `public/data/questions.json` | 70 prompts and about 6.7k graded answers with aliases, tiers and sources |
+| `public/data/questions.json` | 74 prompts and about 7.1k graded answers with aliases, tiers and sources |
 | `api/` | aws lambda front door: session tokens, rate limits, verdict cache, accounts, nicknames, the daily ladder, server-side re-grading |
 | `judge/` | the judge worker on ec2 that decides whether an unlisted guess matches a listed answer |
 | `research/`, `scripts/` | how the question set was scraped, researched, merged and validated |
