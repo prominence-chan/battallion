@@ -3,9 +3,10 @@
 // Sign-in: GET /auth/<provider>?o=<site origin> sets a short nonce cookie and redirects to Discord or
 // Google; GET /auth/<provider>/callback checks the signed state against that cookie, swaps the code for
 // the provider's user id, upserts the user, and sends the browser back to <origin>/#auth=<session>.
-// We keep only the provider and its user id (no email, no name), plus the nickname you pick.
+// We keep only the provider, its user id and the avatar URL (no email, no name), plus the nickname you pick.
+// The avatar is refreshed on every sign-in.
 //
-// POST /me {session}                       -> {nick, provider, today}
+// POST /me {session}                       -> {nick, provider, avatar, today}
 // POST /nick {session, nick}               -> {nick} (unique, checked, case/punctuation-insensitive)
 // POST /submit {session, token, day, ids, guesses} -> {nick, score, grades, already?}
 //      today's set only; needs the judge session token (same address, same day); the score is re-graded here
@@ -24,7 +25,7 @@ import {
   TransactWriteItemsCommand,
 } from '@aws-sdk/client-dynamodb';
 import { SSMClient, GetParametersByPathCommand } from '@aws-sdk/client-ssm';
-import { PROVIDERS, authorizeUrl, checkNick, googleSub, returnOrigin, sign, signSession, unsign, verifySession, STATE_TTL } from './accounts.mjs';
+import { PROVIDERS, authorizeUrl, checkNick, cleanAvatar, discordAvatar, googlePicture, googleSub, returnOrigin, sign, signSession, unsign, verifySession, STATE_TTL } from './accounts.mjs';
 import { addrKey, verifyToken } from './lib.mjs';
 import { gradeDay } from './score.mjs';
 import { todayNumber } from './core.mjs';
@@ -101,6 +102,7 @@ export async function oauthGet(event, { bump }) {
   if (cookieOf(event, NONCE) !== st.n) return fail('cookie');
   if (q.error || !q.code) return fail(q.error === 'access_denied' ? 'cancelled' : 'denied');
   let id;
+  let avatar = null;
   try {
     const tr = await fetch(PROVIDERS[provider].token, {
       method: 'POST',
@@ -110,11 +112,16 @@ export async function oauthGet(event, { bump }) {
     });
     const tj = await tr.json();
     if (!tr.ok) throw new Error(`token ${tr.status} ${tj.error ?? ''}`);
-    if (provider === 'google') id = googleSub(tj.id_token, app.id);
-    else {
+    if (provider === 'google') {
+      id = googleSub(tj.id_token, app.id);
+      avatar = googlePicture(tj.id_token);
+    } else {
       const ur = await fetch('https://discord.com/api/users/@me', { headers: { authorization: `Bearer ${tj.access_token}` }, signal: AbortSignal.timeout(8000) });
       const uj = await ur.json();
-      if (ur.ok && typeof uj.id === 'string' && /^\d{1,30}$/.test(uj.id)) id = uj.id;
+      if (ur.ok && typeof uj.id === 'string' && /^\d{1,30}$/.test(uj.id)) {
+        id = uj.id;
+        avatar = discordAvatar(uj);
+      }
       // the access token isn't needed again: revoke it (best effort)
       fetch('https://discord.com/api/oauth2/token/revoke', {
         method: 'POST',
@@ -134,8 +141,8 @@ export async function oauthGet(event, { bump }) {
     new UpdateItemCommand({
       TableName: TABLE,
       Key: { pk: { S: `u#${uid}` }, sk: { S: 'p' } },
-      UpdateExpression: 'SET provider = :p, seen = :now, created = if_not_exists(created, :now)',
-      ExpressionAttributeValues: { ':p': { S: provider }, ':now': { S: now } },
+      UpdateExpression: `SET provider = :p, seen = :now, created = if_not_exists(created, :now)${avatar ? ', avatar = :a' : ''}`,
+      ExpressionAttributeValues: { ':p': { S: provider }, ':now': { S: now }, ...(avatar ? { ':a': { S: avatar } } : {}) },
     }),
   );
   return go(`${origin}/#auth=${signSession(c.secret, uid)}`, [clearNonce]);
@@ -244,7 +251,7 @@ export async function playerRoute(path, body, { addr, day, bump, questionData, a
   if (!u) return json(401, { error: 'signed out' });
   const provider = u.provider?.S ?? uid.split(':')[0];
 
-  if (path === '/me') return json(200, { nick: u.nick?.S ?? null, provider, today: await entry(today, uid) });
+  if (path === '/me') return json(200, { nick: u.nick?.S ?? null, provider, avatar: cleanAvatar(u.avatar?.S), today: await entry(today, uid) });
 
   if (path === '/nick') {
     const chk = checkNick(body.nick);

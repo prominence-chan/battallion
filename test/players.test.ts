@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 // @ts-ignore: plain JS modules shipped with the Lambda
-import { sign, unsign, signSession, verifySession, checkNick, nickKey, rude, googleSub, returnOrigin, authorizeUrl } from '../api/accounts.mjs';
+import { sign, unsign, signSession, verifySession, checkNick, nickKey, rude, googleSub, googlePicture, discordAvatar, cleanAvatar, returnOrigin, authorizeUrl } from '../api/accounts.mjs';
 // @ts-ignore
 import { gradeDay, dayIds } from '../api/score.mjs';
 // @ts-ignore
@@ -45,7 +45,7 @@ test('oauth helpers', () => {
   assert.equal(returnOrigin('https://evil.example'), 'https://battallion.pantheonofducks.com');
   assert.equal(returnOrigin(undefined), 'https://battallion.pantheonofducks.com');
   const u = new URL(authorizeUrl('google', { clientId: 'cid', redirectUri: 'https://x/cb', state: 'st' }));
-  assert.equal(u.searchParams.get('scope'), 'openid');
+  assert.equal(u.searchParams.get('scope'), 'openid profile');
   assert.equal(u.searchParams.get('state'), 'st');
   assert.equal(new URL(authorizeUrl('discord', { clientId: 'cid', redirectUri: 'https://x/cb', state: 'st' })).searchParams.get('scope'), 'identify');
   const tok = (c: object) => `h.${Buffer.from(JSON.stringify(c)).toString('base64url')}.s`;
@@ -53,6 +53,26 @@ test('oauth helpers', () => {
   assert.equal(googleSub(tok({ iss: 'https://accounts.google.com', aud: 'other', sub: '1' }), 'cid'), null);
   assert.equal(googleSub(tok({ iss: 'https://evil', aud: 'cid', sub: '1' }), 'cid'), null);
   assert.equal(googleSub('garbage', 'cid'), null);
+});
+
+test('avatars: provider CDN URLs only, Discord default when there is none', () => {
+  const tok = (c: object) => `h.${Buffer.from(JSON.stringify(c)).toString('base64url')}.s`;
+  assert.equal(googlePicture(tok({ sub: '1', picture: 'https://lh3.googleusercontent.com/a/ACg8oc=s96-c' })), 'https://lh3.googleusercontent.com/a/ACg8oc=s96-c');
+  assert.equal(googlePicture(tok({ sub: '1' })), null);
+  assert.equal(googlePicture(tok({ sub: '1', picture: 'https://evil.example/x.png' })), null);
+  assert.equal(googlePicture('garbage'), null);
+  const hash = 'a'.repeat(32);
+  assert.equal(discordAvatar({ id: '80351110224678912', avatar: hash }), `https://cdn.discordapp.com/avatars/80351110224678912/${hash}.png?size=64`);
+  assert.equal(discordAvatar({ id: '80351110224678912', avatar: `a_${hash}` }), `https://cdn.discordapp.com/avatars/80351110224678912/a_${hash}.png?size=64`);
+  // (80351110224678912 >> 22) % 6 = 5; legacy name#1337 -> 1337 % 5 = 2
+  assert.equal(discordAvatar({ id: '80351110224678912', avatar: null, discriminator: '0' }), 'https://cdn.discordapp.com/embed/avatars/5.png');
+  assert.equal(discordAvatar({ id: '80351110224678912', avatar: null, discriminator: '1337' }), 'https://cdn.discordapp.com/embed/avatars/2.png');
+  assert.equal(discordAvatar({ id: '80351110224678912', avatar: '../../x' }), 'https://cdn.discordapp.com/embed/avatars/5.png');
+  assert.equal(discordAvatar({ id: 'nope' }), null);
+  assert.equal(cleanAvatar('http://cdn.discordapp.com/a.png'), null);
+  assert.equal(cleanAvatar('https://cdn.discordapp.com.evil.example/a.png'), null);
+  assert.equal(cleanAvatar('javascript:alert(1)'), null);
+  assert.equal(cleanAvatar(undefined), null);
 });
 
 test('nicknames: length, charset, reserved names, unique key, rude words', () => {
