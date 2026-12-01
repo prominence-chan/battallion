@@ -15,6 +15,8 @@ export type Provider = 'discord' | 'google';
 export interface Me {
   nick: string | null;
   provider: Provider;
+  /** profile picture URL from the provider (captured at sign-in; null until the next sign-in for older accounts) */
+  avatar: string | null;
   /** today's entry on the ladder, if any */
   today: { nick: string; score: number } | null;
 }
@@ -106,7 +108,8 @@ export async function fetchMe(): Promise<Me | null> {
     return null;
   }
   if (status !== 200) throw new Error(j.error ?? `HTTP ${status}`);
-  return { nick: j.nick ?? null, provider: j.provider, today: j.today ? { nick: j.today.nick, score: j.today.score } : null };
+  const avatar = typeof j.avatar === 'string' && /^https:\/\/(cdn\.discordapp\.com|[a-z0-9-]+\.googleusercontent\.com)\//.test(j.avatar) ? j.avatar : null;
+  return { nick: j.nick ?? null, provider: j.provider, avatar, today: j.today ? { nick: j.today.nick, score: j.today.score } : null };
 }
 
 export async function saveNick(nick: string): Promise<{ nick: string } | { error: string }> {

@@ -50,7 +50,7 @@ export const PROVIDERS = {
   google: {
     authorize: 'https://accounts.google.com/o/oauth2/v2/auth',
     token: 'https://oauth2.googleapis.com/token',
-    scope: 'openid',
+    scope: 'openid profile', // profile only for the picture; the name that comes with it isn't kept
   },
 };
 
@@ -76,6 +76,39 @@ export function googleSub(idToken, clientId) {
   } catch {
     return null;
   }
+}
+
+/** The `picture` claim of that id_token (needs the profile scope), if it's an https Google image URL. */
+export function googlePicture(idToken) {
+  try {
+    const c = JSON.parse(Buffer.from(String(idToken).split('.')[1], 'base64url').toString());
+    return cleanAvatar(c.picture);
+  } catch {
+    return null;
+  }
+}
+
+/** A Discord user's avatar (from /users/@me): their own, or the default one Discord would show. */
+export function discordAvatar(u) {
+  if (!u || typeof u.id !== 'string' || !/^\d{1,30}$/.test(u.id)) return null;
+  if (typeof u.avatar === 'string' && /^(a_)?[0-9a-f]{32}$/.test(u.avatar)) return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`;
+  // default avatars: new usernames by id, legacy name#1234 accounts by discriminator
+  const legacy = u.discriminator && u.discriminator !== '0' && /^\d{1,4}$/.test(u.discriminator);
+  const i = legacy ? Number(u.discriminator) % 5 : Number((BigInt(u.id) >> 22n) % 6n);
+  return `https://cdn.discordapp.com/embed/avatars/${i}.png`;
+}
+
+/** Only https image URLs on the providers' own CDNs are kept (and shown), and not absurdly long ones. */
+export function cleanAvatar(url) {
+  if (typeof url !== 'string' || url.length > 400) return null;
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'https:') return null;
+    if (u.hostname === 'cdn.discordapp.com' || /^[a-z0-9-]+\.googleusercontent\.com$/.test(u.hostname)) return u.href;
+  } catch {
+    /* not a URL */
+  }
+  return null;
 }
 
 // ---------- nicknames ----------

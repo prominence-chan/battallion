@@ -284,7 +284,7 @@ function openHelp() {
       <dt>Who are the other players on the ladder?</dt>
       <dd>People who signed in and put that day's score on the ladder, under their nickname. They show up as rows among the teams while you play. Anyone up in the void with empty rungs below them stays hidden until you've answered the last prompt.</dd>
       <dt>Is my data sent anywhere?</dt>
-      <dd>Progress and stats live in your browser's local storage. Guesses that aren't close to a listed answer are sent to the judge to check, along with a short-lived session token tied to your network address. If you sign in (Discord or Google, only to go on the ladder), we keep the account id the provider gives us, your nickname and your daily scores: no email, no name. <a href="/privacy.html">Privacy</a>.</dd>
+      <dd>Progress and stats live in your browser's local storage. Guesses that aren't close to a listed answer are sent to the judge to check, along with a short-lived session token tied to your network address. If you sign in (Discord or Google, only to go on the ladder), we keep the account id the provider gives us, your profile picture's URL, your nickname and your daily scores: no email, no name. <a href="/privacy.html">Privacy</a>.</dd>
     </dl>
     <button class="btn primary wide" data-modal-close>Got it</button>`,
     markHelpSeen,
@@ -370,10 +370,11 @@ function goHome() {
         <button data-act="archive">Archive</button>
         <button data-act="stats">Stats</button>
         <button data-act="help">How to play</button>
-        <button data-act="account" class="acct-link">${accountLabel()}</button>
       </nav>
     </section>
+    <button class="acct-btn" data-act="account">${accountButton()}</button>
   </main>`;
+  paintAccountLink();
   wireCommon(app);
   setKeys((e) => {
     if (e.key === 'Enter' && !e.repeat && !modalRoot.innerHTML && !(e.target instanceof HTMLButtonElement)) {
@@ -1141,8 +1142,25 @@ async function copy(text: string) {
 /** who's signed in: undefined while it loads, null when signed out */
 let me: Me | null | undefined = authSession() ? undefined : null;
 
+const ICON_PERSON = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.2 19.4c1.2-3 3.8-4.6 6.8-4.6s5.6 1.6 6.8 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const accountLabel = () => (me?.nick ? esc(me.nick) : me ? 'Account' : 'Sign in');
-const paintAccountLink = () => app.querySelectorAll<HTMLElement>('.acct-link').forEach((b) => (b.innerHTML = accountLabel()));
+/** The home screen's top-right profile button: avatar (or initial, or a person icon) and the nickname. */
+function accountButton() {
+  const initial = me?.nick ? esc(me.nick.replace(/[^A-Za-z0-9]/g, '').charAt(0).toUpperCase()) : '';
+  const face = initial ? `<span class="init">${initial}</span>` : ICON_PERSON;
+  const pic = me?.avatar ? `<img src="${esc(me.avatar)}" alt="" referrerpolicy="no-referrer" decoding="async" />` : '';
+  return `<span class="av">${face}${pic}</span>${me === undefined ? '' : `<span class="nm">${accountLabel()}</span>`}`;
+}
+function paintAccountLink() {
+  app.querySelectorAll<HTMLElement>('.acct-btn').forEach((b) => {
+    b.innerHTML = accountButton();
+    b.setAttribute('aria-label', me?.nick ? `Account: ${me.nick}` : me ? 'Account' : 'Sign in');
+    b.classList.toggle('in', !!me);
+    b.classList.toggle('pic', !!me?.avatar);
+    // a broken or expired picture falls back to the initial or icon underneath
+    b.querySelector('img')?.addEventListener('error', (e) => (e.currentTarget as HTMLElement).remove());
+  });
+}
 
 const boards = new Map<number, { at: number; players: PlayerScore[] }>();
 let boardDay = 0;
@@ -1181,7 +1199,7 @@ function openSignIn(forToday: boolean) {
       <button class="btn wide prov" data-signin="discord">${ICON_DISCORD}<span>Continue with Discord</span></button>
       <button class="btn wide prov" data-signin="google">${ICON_GOOGLE}<span>Continue with Google</span></button>
     </div>
-    <p class="small">We keep the account id the provider gives us and the nickname you pick. No email, no name.</p>`,
+    <p class="small">We keep the account id the provider gives us, your profile picture’s URL and the nickname you pick. No email, no name.</p>`,
     undefined,
     'narrow',
   );

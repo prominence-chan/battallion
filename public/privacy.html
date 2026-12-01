@@ -28,10 +28,11 @@
       <p>Signing in (with Discord or Google) is optional and only puts your daily score on the public ladder. We keep:</p>
       <ul>
         <li>the account id the provider gives us (a number), and which provider it was;</li>
+        <li>the web address of your profile picture on Discord's or Google's servers (refreshed each time you sign in), shown next to your nickname on the home screen;</li>
         <li>the nickname you choose;</li>
         <li>your score and per-prompt tiers for each daily set you put on the ladder, with the time you submitted it.</li>
       </ul>
-      <p>We don't receive or keep your email, real name, avatar, friends or servers. Discord is asked only for the <code>identify</code> scope and Google only for <code>openid</code>; the access token is discarded straight after sign-in.</p>
+      <p>We don't receive or keep your email, friends or servers, and we don't keep your real name. Discord is asked only for the <code>identify</code> scope; Google for <code>openid</code> and <code>profile</code>, which comes with your name and picture: only the picture's address is kept, the name is dropped. The access token is discarded straight after sign-in.</p>
       <h2>Who sees it</h2>
       <p>Your nickname and daily score are public on the ladder. Nothing is sold or shared with anyone else. Data is stored on Amazon Web Services in the US.</p>
       <h2>Deleting it</h2>
