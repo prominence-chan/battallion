@@ -101,3 +101,15 @@ Totals: 2470 → 6693 answers.
 | `discord-midseason-addition` | researched | 25 → 39 | Discord-only; spec changelogs |
 | `discord-custom-emoji` | not scrapeable | 29 → 29 | Discord-only; unchanged |
 | `cambc-april-fools-2026` | not scrapeable | 14 → 14 | Discord-only; the Mar 31/Apr 2 wheels only hold real balance changes; unchanged |
+| `aic-unit-any-year` | scraped (partly) | new → 48 | AI Coliseum (coliseum.ai): UnitType/StructureType enums in the public javadoc 2019-2025 (coliseum.ai/api/doc/aicYYYY), 2018-2019 from the Catalan spec PDFs |
+| `aic-unitcontroller-method` | scraped | new → 196 | UnitController methods in the AIC javadoc 2019-2025; singular/plural pairs folded; tier by how many years have the method |
+| `aic-2025-minecraft-item` | scraped | new → 40 | Material, Craftable (blueprints folded into their structure), StructureType, Biome and Upgrade enums in the AIC2025 javadoc |
+| `aic-hall-of-fame-team` | scraped | new → 82 | coliseum.ai/hall-of-fame (static data in the site bundle): final top 12 per year 2018-2025 + Sprint / Challenge / Eduard Khil / OIcat winners |
+
+AI Coliseum (AIC, coliseum.ai): XSquare and Grassmann's Java competition run by FIB/UPC students and alumni in Barcelona,
+yearly since 2018 (AIC2018-AIC2025 on the platform's own /api/tournaments). Researched additions to the cross prompts
+(competition, game title, champion, host, compute limit, tournament stage, win condition, terrain, resource, shared unit)
+come from the official spec PDFs (/api/tournaments/aicYYYY/description/{en,ca}), the Hall of Fame and FIB news; ladder
+pool names from the public /api/tournaments/aicYYYY/leagues/global/ranking (live ladder, so ranks past the Hall of Fame's
+frozen top 4 are current, not final). Not found in any public source, so not added: an AIC 2026 edition, an AIC meme
+tournament (the closest is AIC2021's Eduard Khil Tournament), named sponsors, a ~5k EUR prize (every edition says >€1000).

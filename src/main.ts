@@ -91,6 +91,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   fcl: 'FCL',
   unsw: 'UNSW',
   bytefight: 'Bytefight',
+  aic: 'AI Coliseum',
 };
 const catLabel = (c?: string) => (c ? (CATEGORY_LABELS[c] ?? c.charAt(0).toUpperCase() + c.slice(1)) : '');
 
@@ -280,7 +281,7 @@ function openHelp() {
       <dt>Can I replay?</dt>
       <dd>The daily set is locked once you start: refreshing won't reroll it. Use Archive for past days or Unlimited for random practice rounds drawn from prompts that already went out (no judge there, so it's listed answers only).</dd>
       <dt>Who's on the ladder?</dt>
-      <dd>Real team names from past MIT Battlecode, Cambridge, UNSW, Florent Code League and ByteFight ladders, about half of them from deep in the rankings, shuffled into one simulated season. The ratings are made up. The landmarks aren't (much): ${LANDMARKS.map((l) => `${esc(l.name)} at ${l.rating}`).join(', ')}.</dd>
+      <dd>Real team names from past MIT Battlecode, Cambridge, UNSW, Florent Code League, ByteFight and AI Coliseum ladders, about half of them from deep in the rankings, shuffled into one simulated season. The ratings are made up. The landmarks aren't (much): ${LANDMARKS.map((l) => `${esc(l.name)} at ${l.rating}`).join(', ')}.</dd>
       <dt>How does score turn into rating?</dt>
       <dd>On a curve that gets steeper near the top. You start at ${ratingFor(0)} (#${rankFor(0)}). Six finalist answers (${6 * GRADE_INFO.deepcut.points} points) reach Pantheon at 3201; above that the curve stretches out, and the last thousand or so rating points need champion picks.</dd>
       <dt>Who are the other players on the ladder?</dt>

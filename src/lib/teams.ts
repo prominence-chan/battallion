@@ -5,7 +5,7 @@
 
 export interface Team {
   name: string;
-  comp: 'mit' | 'cambc' | 'unsw' | 'fcl' | 'bytefight' | string;
+  comp: 'mit' | 'cambc' | 'unsw' | 'fcl' | 'bytefight' | 'aic' | string;
   year?: number | null;
   top50: boolean;
   place?: string | null;
@@ -31,7 +31,7 @@ export const FILLER: string[] = [
   'not even close baby', 'farming elo', 'qualifier tourists', 'fog of war', 'last minute submit', 'resignation letter',
 ];
 
-const COMP_LABEL: Record<string, string> = { mit: 'MIT', cambc: 'cambc', unsw: 'UNSW', fcl: 'FCL', bytefight: 'ByteFight' };
+const COMP_LABEL: Record<string, string> = { mit: 'MIT', cambc: 'cambc', unsw: 'UNSW', fcl: 'FCL', bytefight: 'ByteFight', aic: 'AIC' };
 
 export function tagFor(t: Pick<Team, 'comp' | 'year'>): string {
   const c = COMP_LABEL[t.comp] ?? t.comp;

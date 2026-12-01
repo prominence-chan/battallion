@@ -8,7 +8,7 @@ def norm(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]", "", s)
 qs, seen = [], set()
-for f in ["mit_history", "algorithms_meta", "cambc_lore", "cross_comp", "other_comps", "discord_lore"]:
+for f in ["mit_history", "algorithms_meta", "cambc_lore", "cross_comp", "other_comps", "discord_lore", "aic"]:
     d = json.load(open(R / f"{f}.json"))
     fix = json.load(open(R / f"luna_{f}.json")) if (R / f"luna_{f}.json").exists() else {}
     byid = {q["id"]: q for q in d["questions"]}
@@ -87,7 +87,9 @@ INLINE_MAX = 300  # past this many answers, scraped extras go to q["more"]: matc
 byid = {q["id"]: q for q in qs}
 def taken_keys(q):
     return {cnorm(x) for ans in q["answers"] + q.get("more", []) for x in [ans["answer"], *ans.get("aliases", [])]}
-for f in sorted(R.glob("additions_*.json")):
+# later additions files go last so answers already out keep their indices (the judge and verdict cache use them)
+ADD_LAST = ["additions_aic.json"]
+for f in sorted(R.glob("additions_*.json"), key=lambda f: (ADD_LAST.index(f.name) if f.name in ADD_LAST else -1, f.name)):
     for a in json.load(open(f)).get("add", []):
         q = byid.get(a.get("qid"))
         if not q or a.get("tier") not in TIER_OK: continue
