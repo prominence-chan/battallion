@@ -14,7 +14,10 @@ export type Provider = 'discord' | 'google';
 
 export interface Me {
   nick: string | null;
+  /** the one you signed in with this time */
   provider: Provider;
+  /** every sign-in that opens this account (Discord and Google once linked) */
+  providers: Provider[];
   /** profile picture URL from the provider (captured at sign-in; null until the next sign-in for older accounts) */
   avatar: string | null;
   /** today's entry on the ladder, if any */
@@ -57,28 +60,67 @@ export function nickProblem(raw: string): string | null {
   return null;
 }
 
+const keepSession = (s: string) => {
+  memSession = s;
+  put(SESSION_KEY, s);
+};
+
+export type AuthTrip = { signedIn: true } | { linkProof: string } | { error: string; link: boolean };
+
 /**
  * Picks up the result of a sign-in trip from the URL fragment (and clears it from the address bar).
- * Returns {signedIn} when a session arrived, {error} when the trip failed, or null.
+ * {signedIn} when a session arrived, {linkProof} when a link trip came back (redeem it with redeemLink),
+ * {error} when the trip failed (link: it was a link trip, and you're still signed in as before), or null.
  */
-export function takeAuthFromUrl(): { signedIn: true } | { error: string } | null {
+export function takeAuthFromUrl(): AuthTrip | null {
   const h = location.hash;
-  if (!h.startsWith('#auth')) return null;
+  if (!h.startsWith('#auth') && !h.startsWith('#link')) return null;
   const q = new URLSearchParams(h.slice(1));
   history.replaceState(null, '', location.pathname + location.search);
   const s = q.get('auth');
   if (s && /^bs1\.[\w-]+\.[\w-]+$/.test(s)) {
-    memSession = s;
-    put(SESSION_KEY, s);
+    keepSession(s);
     return { signedIn: true };
   }
-  return { error: q.get('auth_error') ?? 'failed' };
+  const l = q.get('link');
+  if (l && /^blp\.[\w-]+\.[\w-]+$/.test(l)) return { linkProof: l };
+  return { error: q.get('auth_error') ?? 'failed', link: q.get('link') === '1' };
 }
 
 /** Leave for the provider. `submitDay` is remembered so the result goes on the ladder once you're back. */
 export function signIn(provider: Provider, submitDay?: number) {
   if (submitDay) put(PENDING_KEY, String(submitDay));
   location.href = `${AUTH_URL}auth/${provider}?o=${encodeURIComponent(location.origin)}`;
+}
+
+/**
+ * Sign in with another provider to join that account to this one. `keep`: 'them' when you're claiming a name
+ * another account has (theirs is kept), 'me' from the account dialog (yours is kept when both have names).
+ * Leaves the page, or returns an error.
+ */
+export async function startLink(provider: Provider, keep: 'them' | 'me'): Promise<{ error: string }> {
+  try {
+    const { status, j } = await post<{ link: string }>('link/start', { session: session(), keep });
+    if (status !== 200 || typeof j.link !== 'string') return { error: status === 401 ? 'signed out' : j.error ?? `HTTP ${status}` };
+    location.href = `${AUTH_URL}auth/${provider}?o=${encodeURIComponent(location.origin)}&link=${encodeURIComponent(j.link)}`;
+    return { error: '' };
+  } catch {
+    return { error: 'couldn’t reach the server' };
+  }
+}
+
+export type LinkResult = { result: 'linked' | 'same' | 'switched'; nick: string | null } | { error: string };
+
+/** Back from a link trip: join the accounts (needs this page's session, the one that started it). */
+export async function redeemLink(proof: string): Promise<LinkResult> {
+  try {
+    const { status, j } = await post<{ result: 'linked' | 'same' | 'switched'; nick: string | null; session?: string }>('link', { session: session(), proof });
+    if (status !== 200) return { error: j.error ?? `HTTP ${status}` };
+    if (j.result === 'switched' && typeof j.session === 'string' && /^bs1\.[\w-]+\.[\w-]+$/.test(j.session)) keepSession(j.session);
+    return { result: j.result, nick: j.nick ?? null };
+  } catch {
+    return { error: 'couldn’t reach the server' };
+  }
 }
 
 export function pendingSubmit(): number | null {
@@ -109,13 +151,17 @@ export async function fetchMe(): Promise<Me | null> {
   }
   if (status !== 200) throw new Error(j.error ?? `HTTP ${status}`);
   const avatar = typeof j.avatar === 'string' && /^https:\/\/(cdn\.discordapp\.com|[a-z0-9-]+\.googleusercontent\.com)\//.test(j.avatar) ? j.avatar : null;
-  return { nick: j.nick ?? null, provider: j.provider, avatar, today: j.today ? { nick: j.today.nick, score: j.today.score } : null };
+  const known = (p: unknown): p is Provider => p === 'discord' || p === 'google';
+  const providers = Array.isArray(j.providers) ? j.providers.filter(known) : [];
+  if (!providers.includes(j.provider)) providers.push(j.provider);
+  return { nick: j.nick ?? null, provider: j.provider, providers, avatar, today: j.today ? { nick: j.today.nick, score: j.today.score } : null };
 }
 
-export async function saveNick(nick: string): Promise<{ nick: string } | { error: string }> {
+/** `taken`: another account has that name (maybe yours, signed in with the other provider: link it). */
+export async function saveNick(nick: string): Promise<{ nick: string } | { error: string; taken?: boolean }> {
   try {
-    const { status, j } = await post<{ nick: string }>('nick', { session: session(), nick });
-    return status === 200 ? { nick: j.nick } : { error: j.error ?? 'Could not save that.' };
+    const { status, j } = await post<{ nick: string; taken?: boolean }>('nick', { session: session(), nick });
+    return status === 200 ? { nick: j.nick } : { error: j.error ?? 'Could not save that.', taken: status === 409 && j.taken === true };
   } catch {
     return { error: 'Couldn’t reach the server. Try again.' };
   }

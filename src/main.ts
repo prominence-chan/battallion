@@ -40,10 +40,12 @@ import {
   nickKey,
   nickProblem,
   pendingSubmit,
+  redeemLink,
   saveNick,
   session as authSession,
   signIn,
   signOut,
+  startLink,
   submitDay,
   takeAuthFromUrl,
   type Me,
@@ -1224,6 +1226,7 @@ function openNick(first: boolean, then?: () => void) {
     <form class="nick-form" autocomplete="off" novalidate>
       <input name="nick" type="text" maxlength="20" value="${esc(me?.nick ?? '')}" placeholder="Nickname" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Nickname" />
       <p class="nick-err" aria-live="polite"><span class="k">2–20 characters: letters, numbers, spaces, _ . -</span></p>
+      <p class="nick-link" hidden>Is this you? Log in with your existing account to link: <button type="button" data-link="discord">Discord</button> · <button type="button" data-link="google">Google</button></p>
       <button class="btn primary wide" type="submit">Save</button>
     </form>`,
     undefined,
@@ -1232,11 +1235,25 @@ function openNick(first: boolean, then?: () => void) {
   const form = modalRoot.querySelector<HTMLFormElement>('.nick-form')!;
   const input = form.querySelector<HTMLInputElement>('input')!;
   const err = form.querySelector<HTMLElement>('.nick-err')!;
-  const btn = form.querySelector<HTMLButtonElement>('button')!;
+  const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  // the name is someone's: maybe yours, under the other sign-in. Log in with that one and the two join up.
+  const linkLine = form.querySelector<HTMLElement>('.nick-link')!;
+  linkLine.querySelectorAll<HTMLButtonElement>('[data-link]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      linkLine.querySelectorAll<HTMLButtonElement>('[data-link]').forEach((x) => (x.disabled = true));
+      const r = await startLink(b.dataset.link as Provider, 'them');
+      if (r.error) {
+        err.textContent = `Couldn’t start that: ${r.error}.`;
+        linkLine.querySelectorAll<HTMLButtonElement>('[data-link]').forEach((x) => (x.disabled = false));
+      }
+    }),
+  );
+  input.addEventListener('input', () => (linkLine.hidden = true));
   input.focus();
   input.select();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    linkLine.hidden = true;
     const bad = nickProblem(input.value);
     if (bad) {
       err.textContent = bad;
@@ -1249,6 +1266,7 @@ function openNick(first: boolean, then?: () => void) {
     btn.textContent = 'Save';
     if ('error' in r) {
       err.textContent = r.error;
+      linkLine.hidden = !r.taken;
       input.focus();
       return;
     }
@@ -1267,19 +1285,34 @@ function openNick(first: boolean, then?: () => void) {
 
 function openAccount() {
   if (!me) return me === null ? openSignIn(false) : toast('Still signing you in');
-  const prov = me.provider === 'discord' ? 'Discord' : 'Google';
+  const name = (p: Provider) => (p === 'discord' ? 'Discord' : 'Google');
+  const missing = (['discord', 'google'] as Provider[]).filter((p) => !me!.providers.includes(p));
   openModal(
     'Account',
-    `<p>Signed in with ${prov}${me.nick ? ` as <b class="acct-nick">${esc(me.nick)}</b>` : ', no nickname yet'}.</p>
+    `<p>Signed in with ${name(me.provider)}${me.nick ? ` as <b class="acct-nick">${esc(me.nick)}</b>` : ', no nickname yet'}.</p>
     ${me.today ? `<p class="small">On today’s ladder with ${me.today.score} points.</p>` : '<p class="small">Finish today’s set and it goes on the ladder automatically.</p>'}
+    <div class="acct-provs" aria-label="Linked sign-ins">${(['discord', 'google'] as Provider[])
+      .map((p) => `<span class="acct-prov${me!.providers.includes(p) ? ' on' : ''}">${p === 'discord' ? ICON_DISCORD : ICON_GOOGLE}<span>${name(p)}</span><i>${me!.providers.includes(p) ? 'linked' : 'not linked'}</i></span>`)
+      .join('')}</div>
     <div class="signin">
       <button class="btn wide" data-acct="nick">${me.nick ? 'Change nickname' : 'Pick a nickname'}</button>
+      ${missing.map((p) => `<button class="btn wide prov" data-acct-link="${p}">${p === 'discord' ? ICON_DISCORD : ICON_GOOGLE}<span>Link ${name(p)}</span></button>`).join('')}
       <button class="btn wide ghost" data-acct="out">Sign out</button>
     </div>`,
     undefined,
     'narrow',
   );
   modalRoot.querySelector('[data-acct="nick"]')!.addEventListener('click', () => (me?.nick ? openNick(false) : openNick(true, afterNick)));
+  modalRoot.querySelectorAll<HTMLButtonElement>('[data-acct-link]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      b.disabled = true;
+      const r = await startLink(b.dataset.acctLink as Provider, 'me');
+      if (r.error) {
+        b.disabled = false;
+        toast(`Couldn’t link: ${r.error}`);
+      }
+    }),
+  );
   modalRoot.querySelector('[data-acct="out"]')!.addEventListener('click', () => {
     signOut();
     me = null;
@@ -1406,7 +1439,7 @@ async function boot() {
   }
   // back from signing in: #auth=<session> (or #auth_error=<why>) in the address bar
   const auth = takeAuthFromUrl();
-  if (auth && 'signedIn' in auth) me = undefined;
+  if (auth && !('error' in auth)) me = undefined;
   // a refresh mid-game drops you straight back in (the clock kept running)
   const t = todayNumber();
   const prog = loadProgress(t);
@@ -1416,8 +1449,31 @@ async function boot() {
     goHome();
     if (!seenHelp() && !auth) openHelp();
   }
-  if (auth && 'error' in auth) toast(auth.error === 'cancelled' ? 'Sign-in cancelled' : `Sign-in failed (${auth.error})`);
+  if (auth && 'error' in auth) toast(authErrorText(auth.error, auth.link));
+  if (auth && 'linkProof' in auth) return void finishLink(auth.linkProof);
   if (authSession()) void loadMe(!!auth && 'signedIn' in auth);
+}
+
+function authErrorText(why: string, link: boolean) {
+  if (!link) return why === 'cancelled' ? 'Sign-in cancelled' : `Sign-in failed (${why})`;
+  if (why === 'cancelled') return 'Linking cancelled';
+  if (why === 'link_expired' || why === 'expired') return 'That link expired. Try again';
+  return `Linking failed (${why})`;
+}
+
+/** Back from logging in with the other account: join the two, then carry on as the joined account. */
+async function finishLink(proof: string) {
+  const r = await redeemLink(proof);
+  boards.clear();
+  if ('error' in r) toast(r.error === 'expired' ? 'That link expired. Try again' : r.error === 'mismatch' ? 'Linking failed (signed in as someone else)' : `Linking failed (${r.error})`);
+  else if (r.result === 'linked') toast(r.nick ? `Linked. You’re ${r.nick}` : 'Linked');
+  else if (r.result === 'same') toast('Already linked to this account');
+  else toast(r.nick ? `Signed in as ${r.nick}` : 'Signed in');
+  if (authSession()) await loadMe(false);
+  else {
+    me = null;
+    paintLadderSlot();
+  }
 }
 
 boot();

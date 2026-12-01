@@ -10,9 +10,9 @@
 // or IPv6 /64) per battallion day (New York midnight), per minute, per token, and globally per day.
 //
 // Player accounts live here too (see players.mjs): GET /auth/<discord|google> starts a sign-in, POST /me, /nick,
-// /submit and /board read and write the daily player ladder.
+// /submit and /board read and write the daily player ladder, POST /link/start and /link join two sign-ins (link.mjs).
 //
-// Deploy: node scripts/sync_api_core.mjs && cd api && zip -q /tmp/judge.zip index.mjs lib.mjs core.mjs accounts.mjs score.mjs players.mjs &&
+// Deploy: node scripts/sync_api_core.mjs && cd api && zip -q /tmp/judge.zip index.mjs lib.mjs core.mjs accounts.mjs score.mjs players.mjs link.mjs &&
 //   aws lambda update-function-code --function-name battallion-judge --zip-file fileb:///tmp/judge.zip --region us-east-1
 import { DynamoDBClient, UpdateItemCommand, GetItemCommand, PutItemCommand } from '@aws-sdk/client-dynamodb';
 import { addrKey, judgeMode, nyDay, signToken, verifyToken } from './lib.mjs';
@@ -107,7 +107,7 @@ export const handler = async (event) => {
   const addr = addrKey(event.requestContext?.http?.sourceIp);
   const day = nyDay();
   if (event.rawPath === '/token') return mint(body, addr, day);
-  if (['/me', '/nick', '/submit', '/board'].includes(event.rawPath)) {
+  if (['/me', '/nick', '/submit', '/board', '/link/start', '/link'].includes(event.rawPath)) {
     return playerRoute(event.rawPath, body, { addr, day, bump, questionData, acceptedExtras, tokenSecret: TOKEN_SECRET });
   }
 
