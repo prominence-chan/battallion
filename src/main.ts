@@ -938,7 +938,7 @@ function fullList(q: Question, g: Guess): string {
   const hitIdx = g.idx;
   const extra = g.extra;
   const groups = GRADE_ORDER.map((gr) => {
-    const add = extra && extra.tier === gr ? `<li class="you" title="${esc(extra.note ?? '')}">${esc(extra.answer)}<span class="new">new</span></li>` : '';
+    const add = extra && extra.tier === gr ? `<li class="you"${extra.note ? ` data-tip="${esc(extra.note)}" tabindex="0"` : ''}>${esc(extra.answer)}<span class="new">new</span></li>` : '';
     const inTier = q.answers.map((a, idx) => ({ a, idx })).filter(({ a }) => gradeOf(a) === gr);
     if (!inTier.length && !add) return '';
     // the notes live in tooltips: the open round is a dense board of chips, not a page of prose
@@ -950,7 +950,7 @@ function fullList(q: Question, g: Guess): string {
       shown
         .map(({ a, idx }) => {
           const tip = gr === 'gem' ? a.gem_reason || a.note : a.note;
-          return `<li${idx === hitIdx ? ' class="you"' : ''}${tip ? ` title="${esc(tip)}"` : ''}>${esc(a.answer)}</li>`;
+          return `<li${idx === hitIdx ? ' class="you"' : ''}${tip ? ` data-tip="${esc(tip)}" tabindex="0"` : ''}>${esc(a.answer)}</li>`;
         })
         .join('') +
       (hidden ? `<li class="more">+${hidden} more</li>` : '');
@@ -1476,5 +1476,56 @@ async function finishLink(proof: string) {
     paintLadderSlot();
   }
 }
+
+// Instant floating tooltip for answer chips (especially champion reasons)
+(() => {
+  const tipEl = document.createElement('div');
+  tipEl.className = 'chip-tip';
+  tipEl.setAttribute('role', 'tooltip');
+  document.body.appendChild(tipEl);
+  let active: HTMLElement | null = null;
+
+  function show(target: HTMLElement) {
+    const text = target.getAttribute('data-tip');
+    if (!text) return hide();
+    active = target;
+    tipEl.textContent = text;
+    const tc = getComputedStyle(target).getPropertyValue('--tc').trim();
+    if (tc) tipEl.style.setProperty('--tip-c', tc);
+    else tipEl.style.removeProperty('--tip-c');
+    tipEl.classList.add('on');
+    const r = target.getBoundingClientRect();
+    const tr = tipEl.getBoundingClientRect();
+    const pad = 12;
+    let left = r.left + r.width / 2 - tr.width / 2;
+    left = Math.max(pad, Math.min(window.innerWidth - tr.width - pad, left));
+    const above = r.top - tr.height - 8;
+    const top = above >= pad ? above : Math.min(window.innerHeight - tr.height - pad, r.bottom + 8);
+    tipEl.style.left = `${Math.round(left)}px`;
+    tipEl.style.top = `${Math.round(top)}px`;
+  }
+
+  function hide() {
+    active = null;
+    tipEl.classList.remove('on');
+  }
+
+  document.addEventListener('pointerover', (e) => {
+    const el = (e.target as HTMLElement | null)?.closest?.('[data-tip]') as HTMLElement | null;
+    if (el) show(el);
+    else if (active) hide();
+  });
+  document.addEventListener('pointerout', (e) => {
+    if (!active) return;
+    const next = (e.relatedTarget as HTMLElement | null)?.closest?.('[data-tip]');
+    if (next !== active) hide();
+  });
+  document.addEventListener('focusin', (e) => {
+    const el = (e.target as HTMLElement | null)?.closest?.('[data-tip]') as HTMLElement | null;
+    if (el) show(el);
+  });
+  document.addEventListener('focusout', () => hide());
+  window.addEventListener('scroll', hide, { passive: true, capture: true });
+})();
 
 boot();
