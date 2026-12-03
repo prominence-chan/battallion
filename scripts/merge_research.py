@@ -2,7 +2,11 @@
 import json, re, unicodedata, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 R = root / "research"
-DROP = {"mit-bc25-finalists", "mit-bc26-finalists"}  # covered by mit-finalist-2023-2026
+DROP = {
+    "mit-bc25-finalists", "mit-bc26-finalists",  # covered by mit-finalist-2023-2026
+    "bytefight-2026-paint-mechanic", "bytefight-2025-snake-mechanic",
+    "bytefight-2025-snake-playerboard-method", "bytefight-map",
+}
 KEEP_DESPITE_LUNA = {("mit-resource-any-year", "Bytecodes"), ("cross-tournament-stage", "Postmortem")}  # intentional loophole answer
 def norm(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
