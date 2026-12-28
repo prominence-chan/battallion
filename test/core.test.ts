@@ -129,7 +129,7 @@ test('share text and scoring constants', () => {
   assert.equal(GRADE_INFO.gem.points, 100);
   assert.equal(GRADE_INFO.tooclever.points, 15);
   const s = shareText('#3', 245, ['gem', 'miss', 'plankton', 'rare', 'deepcut', 'schooler', 'tooclever']);
-  assert.equal(s, 'Battallion #3 🤖\n245\n\n🏆⬛🫧📡🛰️🔧🔓\nhttps://battallion.pantheonofducks.com');
+  assert.equal(s, 'Battallion #3 🤖\n245\n\n🏆⬛🫧📡🛰️🔧🔓\nhttps://battallion.skyenxt.com');
   assert.equal(bandFor(700).title, 'Flawless Victory');
   assert.equal(bandFor(0).title, 'Died on Turn 1');
 });

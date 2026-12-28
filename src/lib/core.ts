@@ -74,7 +74,7 @@ export function judgePauses(fails: number): boolean {
 }
 
 export const LAUNCH_DATE = '2026-11-28';
-export const SITE_URL = 'https://battallion.pantheonofducks.com';
+export const SITE_URL = 'https://battallion.skyenxt.com';
 
 export function gradeOf(a: Answer): Grade {
   return a.gem ? 'gem' : a.tier;

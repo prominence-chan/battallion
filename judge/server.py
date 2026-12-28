@@ -10,7 +10,7 @@ so Codex runs read-only in an empty dir with shell/web/apps off, and only an int
 import hmac, json, os, re, subprocess, tempfile, threading, time, unicodedata, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-DATA_URL = "https://battallion.pantheonofducks.com/data/questions.json"
+DATA_URL = "https://battallion.skyenxt.com/data/questions.json"
 HOME = os.environ.get("CODEX_HOME", os.path.expanduser("~/.codex-judge"))
 WORK = os.path.join(HOME, "work")  # stays empty: nothing for the model to read
 SCHEMA = os.path.join(HOME, "schema.json")

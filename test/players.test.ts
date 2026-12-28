@@ -40,10 +40,10 @@ test('login sessions and oauth state: signed, typed, expiring', () => {
 });
 
 test('oauth helpers', () => {
-  assert.equal(returnOrigin('https://battallion.pantheonofducks.com'), 'https://battallion.pantheonofducks.com');
+  assert.equal(returnOrigin('https://battallion.skyenxt.com'), 'https://battallion.skyenxt.com');
   assert.equal(returnOrigin('http://localhost:5173'), 'http://localhost:5173');
-  assert.equal(returnOrigin('https://evil.example'), 'https://battallion.pantheonofducks.com');
-  assert.equal(returnOrigin(undefined), 'https://battallion.pantheonofducks.com');
+  assert.equal(returnOrigin('https://evil.example'), 'https://battallion.skyenxt.com');
+  assert.equal(returnOrigin(undefined), 'https://battallion.skyenxt.com');
   const u = new URL(authorizeUrl('google', { clientId: 'cid', redirectUri: 'https://x/cb', state: 'st' }));
   assert.equal(u.searchParams.get('scope'), 'openid profile');
   assert.equal(u.searchParams.get('state'), 'st');
