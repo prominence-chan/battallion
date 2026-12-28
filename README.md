@@ -37,7 +37,7 @@ the rarer your answer, the higher you climb<br><br>
 
 - 7 prompts a day, 255 points each, 700 max. everyone gets the same daily set
 - each answer is graded by how rare it is among competitive battlecode players, and your rank animates up a ladder seeded with real teams and the lecture bots
-- unlisted spellings and synonyms go to a judge that maps them onto listed answers, so "rat king" and "the king of rats" both count
+- generous autocorrect: typos, partial names, reordered and extra words map onto listed answers when only one could be meant
 - unlimited mode, an archive of past days, stats, and a daily player ladder with discord/google sign-in
 
 <img src="assets/results.png" alt="results" width="100%">
@@ -49,7 +49,7 @@ the rarer your answer, the higher you climb<br><br>
 | `src/` | the site (vite + typescript, no framework): the ladder world, round flow, reveal animations |
 | `public/data/questions.json` | 74 prompts and about 7.1k graded answers with aliases, tiers and sources |
 | `api/` | aws lambda front door: session tokens, rate limits, verdict cache, accounts, nicknames, the daily ladder, server-side re-grading |
-| `judge/` | the judge worker on ec2 that decides whether an unlisted guess matches a listed answer |
+| `judge/` | the llm judge worker on ec2 (paused), which decided whether an unlisted guess matches a listed answer |
 | `research/`, `scripts/` | how the question set was scraped, researched, merged and validated |
 
 ## run it

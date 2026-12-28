@@ -45,12 +45,14 @@ test('typo tolerance', () => {
   assert.equal(m('soldeir')?.name, 'Soldier'); // swapped letters count as one edit
   assert.equal(m('soldir')?.name, 'Soldier'); // 1 edit, len 7
   assert.equal(m('enlightenmint centr')?.name, 'Enlightenment Center'); // 2 edits, long
-  assert.equal(m('enlitenmint centr'), null); // 3 edits
+  assert.equal(m('enlitenmint centr')?.name, 'Enlightenment Center'); // 3 edits, long
+  assert.equal(m('enltnmnt cntr'), null); // too far gone
   assert.equal(m('delivery droen')?.name, 'Delivery Drone');
-  assert.equal(m('coww'), null); // key "cow" len 3: no fuzz
+  assert.equal(m('coww')?.name, 'Cow'); // a whole word, one letter off
   assert.equal(m('sage')?.name, 'Sage'); // exact preferred over Mage
   assert.equal(m('mage')?.name, 'Mage');
-  assert.equal(m('sag'), null); // short input: no fuzz
+  assert.equal(m('sag')?.name, 'Sage'); // start of exactly one answer
+  assert.equal(m('age'), null); // short and not a start: nothing
   assert.equal(m('xyz'), null);
   assert.equal(m(''), null);
 });

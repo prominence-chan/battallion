@@ -271,15 +271,15 @@ function openHelp() {
     <h3>FAQ</h3>
     <dl class="faq">
       <dt>Do I need exact spelling?</dt>
-      <dd>No. Case, punctuation, spaces, accents, a leading "the" and plurals are ignored, and small typos are forgiven on longer names. If we read your answer as something else, the result says so.</dd>
+      <dd>No. Case, punctuation, spaces, accents, a leading "the" and plurals are ignored, and typos, partial names and extra words are forgiven where only one answer could be meant. If we read your answer as something else, the result says so.</dd>
       <dt>What's a test answer?</dt>
       <dd>A clever answer that technically gets around the question: correct on a technicality. It scores a little, and most prompts don't have one.</dd>
       <dt>My answer is right but not on the list?</dt>
-      <dd>Guesses that don't match get sent to an AI judge, and the clock pauses while it thinks. Very occasionally, if it's sure the answer is correct, it accepts it as new and grades how obscure it is. Unlimited skips the judge: spelling matches only.</dd>
+      <dd>There's no AI judge right now, so only listed answers count. Spelling is matched generously.</dd>
       <dt>Who decides the tiers?</dt>
       <dd>Tiers are hand-graded guesses at how many Battlecode players would think of each answer. Champion picks are chosen for being satisfying to land.</dd>
       <dt>Can I replay?</dt>
-      <dd>The daily set is locked once you start: refreshing won't reroll it. Use Archive for past days or Unlimited for random practice rounds drawn from prompts that already went out (no judge there, so it's listed answers only).</dd>
+      <dd>The daily set is locked once you start: refreshing won't reroll it. Use Archive for past days or Unlimited for random practice rounds drawn from prompts that already went out.</dd>
       <dt>Who's on the ladder?</dt>
       <dd>Real team names from past MIT Battlecode, Cambridge, UNSW, Florent Code League, ByteFight and AI Coliseum ladders, about half of them from deep in the rankings, shuffled into one simulated season. The ratings are made up. The landmarks aren't (much): ${LANDMARKS.map((l) => `${esc(l.name)} at ${l.rating}`).join(', ')}.</dd>
       <dt>How does score turn into rating?</dt>
@@ -287,7 +287,7 @@ function openHelp() {
       <dt>Who are the other players on the ladder?</dt>
       <dd>People who signed in and put that day's score on the ladder, under their nickname. They show up as rows among the teams while you play. Anyone up in the void with empty rungs below them stays hidden until you've answered the last prompt.</dd>
       <dt>Is my data sent anywhere?</dt>
-      <dd>Progress and stats live in your browser's local storage. Guesses that aren't close to a listed answer are sent to the judge to check, along with a short-lived session token tied to your network address. If you sign in (Discord or Google, only to go on the ladder), we keep the account id the provider gives us, your profile picture's URL, your nickname and your daily scores: no email, no name. <a href="/privacy.html">Privacy</a>.</dd>
+      <dd>Progress and stats live in your browser's local storage. Playing the daily fetches a short-lived session token tied to your network address, used for the ladder. If you sign in (Discord or Google, only to go on the ladder), we keep the account id the provider gives us, your profile picture's URL, your nickname and your daily scores: no email, no name. <a href="/privacy.html">Privacy</a>.</dd>
     </dl>
     <button class="btn primary wide" data-modal-close>Got it</button>`,
     markHelpSeen,
@@ -489,6 +489,8 @@ function paintHud(score: number, rank = rankFor(score)) {
 // ---------- judge ----------
 
 const JUDGE_URL = API_URL;
+/** The AI judge is paused: matching is spelling-only. The session token is still fetched, the ladder needs it. */
+const JUDGE_ON: boolean = false;
 type Verdict = { idx: number | null; extra?: Answer; note?: string };
 const judged = new Map<string, Verdict>();
 
@@ -665,7 +667,7 @@ function renderAsk(promptSfxDelay = 0) {
   const miss = (t: string) => {
     const ms = penalize();
     if (!misses.some((x) => x.toLowerCase() === t.toLowerCase())) misses.push(t);
-    const nopause = s.mode !== 'unlimited' && !judgePauses(s.p.fails ?? 0) ? ' · clock no longer pauses' : '';
+    const nopause = JUDGE_ON && s.mode !== 'unlimited' && !judgePauses(s.p.fails ?? 0) ? ' · clock no longer pauses' : '';
     tried.innerHTML = `Not on the list: ${misses.map((x) => `<s>${esc(x)}</s>`).join(', ')} <span class="k pen">−${(ms / 1000).toFixed(1)}s${nopause}</span>`;
     fix.textContent = '';
     input.value = '';
@@ -696,8 +698,8 @@ function renderAsk(promptSfxDelay = 0) {
     if (m && m.exact) return lock(input.value, false);
     if (pendingNew && normalize(t) === normalize(pendingNew.a.answer)) return lock(input.value, false);
     if (m) return autocorrect(t, m.idx);
-    // Unlimited is spelling-only: no judge
-    if (s.mode === 'unlimited') return miss(t);
+    // Unlimited is spelling-only, and so is everything while the judge is paused
+    if (s.mode === 'unlimited' || !JUDGE_ON) return miss(t);
     // nothing close by spelling: ask the judge whether it's one of the listed answers said differently.
     // the clock pauses while it thinks, unless you've already missed a lot in a row
     checking = true;

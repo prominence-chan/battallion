@@ -128,6 +128,9 @@ export const handler = async (event) => {
   const hit = await cached(key);
   if (hit) return reply(200, hit); // cached verdicts don't count against any limit
 
+  // the LLM judge is paused (its EC2 box is stopped): cached verdicts above still answer
+  if (process.env.JUDGE_ON !== '1') return reply(503, { error: 'judge paused' });
+
   // the token's own budget first: when it's spent the page mints a new one and retries, without having
   // burned the address's minute/day budget on the rejected attempt
   if ((await bump(`t:${tok.t.i}`, TOKEN_TTL + 600)) > TOKEN_CAP) return reply(401, { error: 'token', reason: 'spent' });

@@ -114,8 +114,10 @@ export function levenshtein(a        , b        , max = Infinity)         {
 
 /** Typo budget for a key of this length. */
 export function fuzzBudget(len        )         {
-  if (len >= 9) return 2;
-  if (len >= 5) return 1;
+  if (len >= 12) return 4;
+  if (len >= 8) return 3;
+  if (len >= 5) return 2;
+  if (len >= 4) return 1;
   return 0;
 }
 
@@ -161,8 +163,8 @@ function only(hits                         )                               {
 /**
  * Exact (normalized) first; then, as autocorrect suggestions, in order: same words in another order,
  * small typos (incl. swapped letters, also on the reordered form), a part of exactly one answer's name
- * ("voronoi" -> voronoi_core), and an answer's name plus one extra word. Anything that could mean
- * two different answers is left alone (the judge can sort it out).
+ * ("voronoi" -> voronoi_core), and an answer's name plus one extra word. It's generous on purpose (no judge
+ * behind it), but anything that could mean two different answers is left alone, and numbers must agree.
  */
 export function matchAnswer(index            , input        )                     {
   const r = matchInner(index, input);
@@ -187,13 +189,14 @@ function matchInner(index            , input        )                     {
     const r = only(index.keys.filter((k) => k.bag === bag).map((k) => ({ k, d: 0 })));
     if (r) return fuzzy(r.k, 0);
   }
-  if (n.length < 4) return null;
+  if (n.length < 3) return null;
 
   // 2. typos, on the plain and the reordered form
   const typos                          = [];
   for (const k of index.keys) {
     const budget = Math.min(fuzzBudget(k.key.length), fuzzBudget(Math.max(n.length, 5)));
-    if (budget === 0) continue;
+    // a different number is a different answer, not a typo
+    if (budget === 0 || digits(n) !== digits(k.key)) continue;
     let d = levenshtein(n, k.key, budget);
     if (words.length > 1 && k.words.length > 1) d = Math.min(d, levenshtein(bag, k.bag, budget));
     if (d <= budget) typos.push({ k, d });
@@ -206,23 +209,33 @@ function matchInner(index            , input        )                     {
   // 3. part of exactly one answer: whole words of it, or a chunk of its name (4+ chars, a decent share of it)
   const parts = index.keys.filter((k) => {
     if (words.length && words.every((w) => k.words.includes(w)) && words.length < k.words.length) return true;
-    return n.length >= 4 && k.key.includes(n) && n.length * 2.5 >= k.key.length;
+    if (n.length >= 3 && k.key.startsWith(n)) return true;
+    if (n.length >= 4 && k.key.includes(n) && n.length * 4 >= k.key.length) return true;
+    // initials: "jps" -> Jump Point Search
+    if (k.words.length >= 3 && n === k.words.map((w) => w[0]).join('')) return true;
+    // every typed word is (nearly) one of the answer's words: "voronio" -> voronoi_core
+    return words.length > 0 && words.every((w) => w.length >= 4 && k.words.some((x) => digits(w) === digits(x) && levenshtein(w, x, 2) <= (w.length >= 7 ? 2 : 1)));
   });
   if (new Set(parts.map((k) => k.idx)).size === 1) return fuzzy(parts[0], 1);
   if (parts.length) return null;
 
-  // 4. an answer's whole name plus one extra word ("bugnav algorithm")
+  // 4. an answer's whole name with extra words around it ("some bugnav algorithm"); the longest name wins
   if (words.length > 1) {
-    const more = new Set        ();
-    words.forEach((_, i) => {
-      const rest = words.filter((_, j) => j !== i);
-      const hitRest = index.exact.get(rest.join('')) ?? index.keys.find((k) => k.bag === [...rest].sort().join(''));
-      if (hitRest && rest.join('').length >= 4) more.add(hitRest.idx);
-    });
-    if (more.size === 1) return fuzzy(index.keys.find((k) => k.idx === [...more][0]) , 1);
+    const inside                          = [];
+    for (let from = 0; from < words.length; from++) {
+      for (let to = from + 1; to <= words.length; to++) {
+        const run = words.slice(from, to).join('');
+        const k = run.length >= 4 ? index.exact.get(run) : undefined;
+        if (k) inside.push({ k, d: -run.length });
+      }
+    }
+    const r = only(inside);
+    if (r) return fuzzy(r.k, 1);
   }
   return null;
 }
+
+const digits = (s        ) => s.replace(/\D+/g, ' ').trim();
 
 // ---------- dates & daily selection ----------
 
