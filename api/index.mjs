@@ -21,7 +21,7 @@ import { playerRoute, oauthGet } from './players.mjs';
 const TABLE = 'battallion-judge';
 const WORKER = process.env.WORKER_URL; // http://<eip>:8787/
 const SECRET = process.env.WORKER_SECRET;
-const DATA_URL = 'https://battallion.pantheonofducks.com/data/questions.json';
+const DATA_URL = 'https://battallion.skyenxt.com/data/questions.json';
 const TOKEN_SECRET = process.env.TOKEN_SECRET;
 const IP_MIN = Number(process.env.IP_MIN ?? 10); // judged guesses per address bucket per minute
 const IP_DAY = Number(process.env.IP_DAY ?? 250); // per address bucket per battallion day

@@ -5,7 +5,7 @@
 
 <b>a daily battlecode trivia game</b><br>
 the rarer your answer, the higher you climb<br><br>
-<a href="https://battallion.pantheonofducks.com"><img src="https://img.shields.io/badge/play-battallion.pantheonofducks.com-7aa2ff?style=for-the-badge&labelColor=1f1f1f" alt="play"></a>
+<a href="https://battallion.skyenxt.com"><img src="https://img.shields.io/badge/play-battallion.skyenxt.com-7aa2ff?style=for-the-badge&labelColor=1f1f1f" alt="play"></a>
 <img src="https://img.shields.io/badge/TypeScript-Vite-3178C6?style=for-the-badge&labelColor=1f1f1f&logo=typescript&logoColor=white" alt="TypeScript + Vite">
 <img src="https://img.shields.io/badge/AWS-Lambda%20%C2%B7%20EC2-FF9900?style=for-the-badge&labelColor=1f1f1f&logo=amazonwebservices&logoColor=white" alt="AWS">
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3a3a3a?style=for-the-badge&labelColor=1f1f1f" alt="MIT"></a>

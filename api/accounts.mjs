@@ -55,7 +55,7 @@ export const PROVIDERS = {
 };
 
 /** Where the site may ask to be sent back to after signing in. */
-export const RETURN_ORIGINS = ['https://battallion.pantheonofducks.com', 'http://localhost:5173'];
+export const RETURN_ORIGINS = ['https://battallion.skyenxt.com', 'http://localhost:5173'];
 export const returnOrigin = (o) => (RETURN_ORIGINS.includes(o) ? o : RETURN_ORIGINS[0]);
 
 /** `pick`: show Discord's consent screen (with its "Not you?") even when approved before: linking another account. */
